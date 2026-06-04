@@ -1,0 +1,28 @@
+# Beroenden
+node_modules
+
+# Byggutdata
+dist
+dist-ssr
+
+# Lokala miljövariabler (innehåller lösenord – ska inte checkas in)
+.env
+.env.local
+.env.*.local
+
+# Loggar
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,11 @@
+# Netlify-konfiguration för enkel deploy utan backend.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# HashRouter gör att inga rewrite-regler behövs, men vi lägger ändå
+# en fallback så att direktbesök på rot fungerar.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

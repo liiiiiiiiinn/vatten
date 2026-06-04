@@ -1,0 +1,226 @@
+// Exempeldata som förfyller localStorage vid första besöket.
+// Datan bygger på Helsingborgs stads vattenrelaterade innovationsinitiativ.
+// Varje initiativ följer datamodellen i README/kravspecifikationen.
+
+export const initialData = [
+  // ───── Trend: Cirkulära vatten- och resurssystem ─────
+  {
+    id: 'recolab',
+    namn: 'RecoLab / Tre-rör-ut (Oceanhamnen)',
+    beskrivning:
+      'Ett av Europas mest avancerade källsorterande avloppssystem där tre separata ledningar (toalett, bad/disk/tvätt samt matavfall) möjliggör återvinning av näring, energi och vatten. RecoLab fungerar som utvecklingsanläggning och testbädd i den nya stadsdelen Oceanhamnen.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Etablerat projekt',
+    status: 'Aktivt',
+    fas: 'Skalning',
+    partners: ['NSVA'],
+    kontaktperson: 'Stadsbyggnadsförvaltningen',
+    startår: 2020,
+    länk: 'https://recolab.se',
+    anteckningar:
+      'Internationellt uppmärksammad testbädd för cirkulära vattensystem.',
+  },
+  {
+    id: 'hydrosym',
+    namn: 'Hydrosym',
+    beskrivning:
+      'Forsknings- och innovationsprojekt om symbiotiska vattensystem som kopplar samman olika aktörers vatten-, energi- och resursflöden för ökad cirkularitet och robusthet.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Pilot',
+    partners: ['IVL', 'LTH'],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2022,
+    länk: '',
+    anteckningar:
+      'Berör även trenden Säkerhet, beredskap och digitalisering.',
+  },
+  {
+    id: 'biocommons',
+    namn: 'Biocommons',
+    beskrivning:
+      'Initiativ som utforskar gemensamma biologiska resurser och naturbaserade lösningar för hållbar hantering av vatten och näringsämnen i stadsmiljö.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Förstudie',
+    partners: ['LU'],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2023,
+    länk: '',
+    anteckningar:
+      'Berör även trenden Säkerhet, beredskap och digitalisering.',
+  },
+  {
+    id: 'cirkular-utvecklingshub',
+    namn: 'Cirkulär utvecklingshub',
+    beskrivning:
+      'En samverkansplattform som samlar stad, akademi och näringsliv för att utveckla och skala cirkulära lösningar inom vatten- och resurshantering.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Strategiskt partnerskap',
+    status: 'Aktivt',
+    fas: 'Förstudie',
+    partners: ['LU'],
+    kontaktperson: 'Stadsledningsförvaltningen',
+    startår: 2023,
+    länk: '',
+    anteckningar: '',
+  },
+  {
+    id: 'ehlsa',
+    namn: 'EHLSA',
+    beskrivning:
+      'Projekt med fokus på hållbar resurs- och vattenhantering som kombinerar miljönytta med stadens beredskap och digitala styrning.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Förstudie',
+    partners: ['LU'],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2023,
+    länk: '',
+    anteckningar:
+      'Berör även trenden Säkerhet, beredskap och digitalisering.',
+  },
+  {
+    id: 'anchor',
+    namn: 'ANCHOR',
+    beskrivning:
+      'Initiativ som stärker stadens förmåga att förankra cirkulära och robusta vattenlösningar i den långsiktiga stadsutvecklingen.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Förstudie',
+    partners: [],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2024,
+    länk: '',
+    anteckningar:
+      'Berör även trenden Säkerhet, beredskap och digitalisering.',
+  },
+  {
+    id: 'green-city-accord',
+    namn: 'Green City Accord',
+    beskrivning:
+      'Europeiskt åtagande där Helsingborg förbinder sig att förbättra vattenkvalitet, luft, biologisk mångfald och avfallshantering. Vatten är ett av kärnområdena i överenskommelsen.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Strategiskt partnerskap',
+    status: 'Aktivt',
+    fas: 'Drift',
+    partners: [],
+    kontaktperson: 'Miljöförvaltningen',
+    startår: 2021,
+    länk: 'https://environment.ec.europa.eu/topics/urban-environment/green-city-accord_en',
+    anteckningar: 'EU-initiativ för grönare och renare städer.',
+  },
+
+  // ───── Trend: Säkerhet, beredskap och digitalisering ─────
+  {
+    id: 'arcadia',
+    namn: 'Arcadia',
+    beskrivning:
+      'Projekt som utvecklar digitala verktyg och beslutsstöd för att stärka stadens beredskap och säkerhet kring vatten, exempelvis vid skyfall och översvämning.',
+    trend: 'Säkerhet, beredskap och digitalisering',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Pilot',
+    partners: ['LU'],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2022,
+    länk: '',
+    anteckningar: '',
+  },
+
+  // ───── Trend: Marina miljöer ─────
+  {
+    id: 'improve-aquatic-life',
+    namn: 'Improve Aquatic Life',
+    beskrivning:
+      'Initiativ som syftar till att förbättra livsmiljöerna för marint liv längs Helsingborgs kust genom restaurering och nya konstruktionslösningar.',
+    trend: 'Marina miljöer',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Pilot',
+    partners: ['LU'],
+    kontaktperson: 'Stadsbyggnadsförvaltningen',
+    startår: 2022,
+    länk: '',
+    anteckningar: '',
+  },
+  {
+    id: 'katalog-marina-mojligheter',
+    namn: 'Katalog med möjligheter för marina miljöer vid stadsplanering',
+    beskrivning:
+      'En kunskaps- och metodkatalog som vägleder hur marina värden och ekosystemtjänster kan integreras tidigt i stadsplaneringen vid kusten.',
+    trend: 'Marina miljöer',
+    typ: 'Etablerat projekt',
+    status: 'Avslutat',
+    fas: 'Drift',
+    partners: [],
+    kontaktperson: 'Stadsbyggnadsförvaltningen',
+    startår: 2020,
+    länk: '',
+    anteckningar: 'Resultatet används som underlag i planeringsprocesser.',
+  },
+  {
+    id: 'havskoloni',
+    namn: 'Havskoloni',
+    beskrivning:
+      'Försök med marina odlings- och livsmiljöstrukturer ("kolonilotter i havet") som främjar biologisk mångfald och engagerar invånare i havsmiljön.',
+    trend: 'Marina miljöer',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Pilot',
+    partners: [],
+    kontaktperson: 'Miljöförvaltningen',
+    startår: 2023,
+    länk: '',
+    anteckningar: '',
+  },
+  {
+    id: 'havoteket',
+    namn: 'Havoteket',
+    beskrivning:
+      'Ett planerat publikt kunskaps- och upplevelsekoncept om havet och Öresunds marina miljö, med syfte att öka kunskap och engagemang hos invånarna.',
+    trend: 'Marina miljöer',
+    typ: 'Innovationsinitiativ',
+    status: 'Planerat',
+    fas: 'Förstudie',
+    partners: [],
+    kontaktperson: 'Kulturförvaltningen',
+    startår: 2025,
+    länk: '',
+    anteckningar: '',
+  },
+  {
+    id: 'revet-havet-din-granne',
+    namn: 'Revet / Havet är din granne',
+    beskrivning:
+      'Initiativ som tillgängliggör och levandegör kustmiljön vid Revet och stärker relationen mellan staden, invånarna och havet.',
+    trend: 'Marina miljöer',
+    typ: 'Etablerat projekt',
+    status: 'Aktivt',
+    fas: 'Pilot',
+    partners: [],
+    kontaktperson: 'Stadsbyggnadsförvaltningen',
+    startår: 2022,
+    länk: '',
+    anteckningar: '',
+  },
+  {
+    id: 'blueaction-banos',
+    namn: 'BlueActionBANOS',
+    beskrivning:
+      'Ansökan inom EU Horizon kopplad till BANOS-agendan för Östersjön och Nordsjön, med fokus på blå innovation och hållbara marina miljöer.',
+    trend: 'Marina miljöer',
+    typ: 'Innovationsinitiativ',
+    status: 'Ansökt',
+    fas: 'Förstudie',
+    partners: [],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2024,
+    länk: '',
+    anteckningar: 'EU Horizon-ansökan (BANOS).',
+  },
+]
