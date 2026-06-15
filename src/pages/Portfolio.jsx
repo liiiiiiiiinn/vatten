@@ -14,11 +14,26 @@ const tomtFilter = {
   partner: '',
 }
 
+// Tillgängliga sorteringsalternativ.
+const SORTERINGAR = {
+  'ar-fallande': { etikett: 'Nyast först', jamfor: (a, b) => (b.startår || 0) - (a.startår || 0) },
+  'ar-stigande': { etikett: 'Äldst först', jamfor: (a, b) => (a.startår || 0) - (b.startår || 0) },
+  'namn': {
+    etikett: 'Namn (A–Ö)',
+    jamfor: (a, b) => (a.namn || '').localeCompare(b.namn || '', 'sv'),
+  },
+  'status': {
+    etikett: 'Status',
+    jamfor: (a, b) => (a.status || '').localeCompare(b.status || '', 'sv'),
+  },
+}
+
 // Portföljvy: alla initiativ som kort med filterpanel och sökruta.
 export default function Portfolio() {
   const { initiativ } = useApp()
   const [searchParams] = useSearchParams()
   const [filter, setFilter] = useState(tomtFilter)
+  const [sortering, setSortering] = useState('ar-fallande')
 
   // Om man kommer från ett trendkort på startsidan finns ?trend=… i URL:en.
   useEffect(() => {
@@ -53,6 +68,12 @@ export default function Portfolio() {
     })
   }, [initiativ, filter])
 
+  // Sortera de filtrerade initiativen enligt valt alternativ.
+  const sorterade = useMemo(() => {
+    const jamfor = SORTERINGAR[sortering]?.jamfor
+    return jamfor ? [...filtrerade].sort(jamfor) : filtrerade
+  }, [filtrerade, sortering])
+
   return (
     <div className="sida innehåll">
       <header className="sidhuvud">
@@ -72,9 +93,29 @@ export default function Portfolio() {
         />
 
         <div className="portfolj-resultat">
-          {filtrerade.length > 0 ? (
+          <div className="resultat-huvud">
+            <span className="resultat-huvud__antal">
+              {sorterade.length}{' '}
+              {sorterade.length === 1 ? 'initiativ' : 'initiativ'}
+            </span>
+            <label className="sortering">
+              <span>Sortera:</span>
+              <select
+                value={sortering}
+                onChange={(e) => setSortering(e.target.value)}
+              >
+                {Object.entries(SORTERINGAR).map(([nyckel, { etikett }]) => (
+                  <option key={nyckel} value={nyckel}>
+                    {etikett}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {sorterade.length > 0 ? (
             <div className="kort-rutnat">
-              {filtrerade.map((i) => (
+              {sorterade.map((i) => (
                 <InitiativeCard key={i.id} initiativ={i} />
               ))}
             </div>
