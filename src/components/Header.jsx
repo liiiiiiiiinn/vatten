@@ -34,11 +34,20 @@ export default function Header() {
           <NavLink to="/" end onClick={stang}>
             Översikt
           </NavLink>
+          <NavLink to="/uppdraget" onClick={stang}>
+            Uppdraget
+          </NavLink>
+          <NavLink to="/trender" onClick={stang}>
+            Trender
+          </NavLink>
           <NavLink to="/portfolj" onClick={stang}>
             Portfölj
           </NavLink>
           <NavLink to="/matris" onClick={stang}>
             Matris
+          </NavLink>
+          <NavLink to="/vision" onClick={stang}>
+            Vision
           </NavLink>
           <NavLink to="/partnerskap" onClick={stang}>
             Partnerskap

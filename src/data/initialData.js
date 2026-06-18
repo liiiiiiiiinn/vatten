@@ -152,7 +152,7 @@ export const initialData = [
     id: 'katalog-marina-mojligheter',
     namn: 'Katalog med möjligheter för marina miljöer vid stadsplanering',
     beskrivning:
-      'En kunskaps- och metodkatalog som vägleder hur marina värden och ekosystemtjänster kan integreras tidigt i stadsplaneringen vid kusten.',
+      'Runt Oceanpiren finns Sveriges första marina park, med målet att skapa bättre förutsättningar för växter och djur i havet och nya upplevelser för invånare och besökare. När projektet startade saknades riktlinjer för hur staden ska bygga i hamnar för att öka den biologiska mångfalden. Katalogen samlar konkreta åtgärdsförslag för hur staden kan öka mångfalden och synliggöra marin miljö – både i befintliga hamnmiljöer och i nya. Den är tänkt att användas av stadsplanerare på Stadsbyggnadsförvaltningen och i andra organisationer för att addera marina ekologiska värden, och ska fylla en kunskapslucka i stadens stadsplanering.',
     trend: 'Marina miljöer',
     typ: 'Etablerat projekt',
     status: 'Avslutat',
@@ -167,7 +167,7 @@ export const initialData = [
     id: 'havskoloni',
     namn: 'Havskoloni',
     beskrivning:
-      'Försök med marina odlings- och livsmiljöstrukturer ("kolonilotter i havet") som främjar biologisk mångfald och engagerar invånare i havsmiljön.',
+      'Ett test av om det är möjligt att driva en hållbar havsodling i en urban hamn. Projektet ska föra invånare närmare havsmiljön och öka medvetenheten om livet i havet, samt utforska om en havsodling kan främja den biologiska mångfalden i urbana hamnområden. En urban havskoloni kan skapa en livsmiljö där marint djurliv hittar mat och skydd samtidigt som invånare lär sig mer om hur vi kan bruka havet hållbart. Odling av blåmusslor är en av de mest hållbara källorna till animaliskt protein, eftersom de tar upp näring direkt från havet.',
     trend: 'Marina miljöer',
     typ: 'Innovationsinitiativ',
     status: 'Aktivt',
@@ -182,7 +182,7 @@ export const initialData = [
     id: 'havoteket',
     namn: 'Havoteket',
     beskrivning:
-      'Ett planerat publikt kunskaps- och upplevelsekoncept om havet och Öresunds marina miljö, med syfte att öka kunskap och engagemang hos invånarna.',
+      'Ett publikt kunskaps- och upplevelsekoncept om havet och Öresunds marina miljö, med syfte att öka kunskap och engagemang hos invånarna. Underlag för en permanent verksamhet håller på att tas fram.',
     trend: 'Marina miljöer',
     typ: 'Innovationsinitiativ',
     status: 'Planerat',
@@ -197,7 +197,7 @@ export const initialData = [
     id: 'revet-havet-din-granne',
     namn: 'Revet / Havet är din granne',
     beskrivning:
-      'Initiativ som tillgängliggör och levandegör kustmiljön vid Revet och stärker relationen mellan staden, invånarna och havet.',
+      'Stenrevet vid Djungelekan i Oceanhamnen är en del av Sveriges första marina park. Målet är att skapa bättre förutsättningar för växter och djur i havet och nya upplevelser för invånare och besökare – att kunna se och uppleva vad som finns under ytan. Revet ingår i det större projektet ”Havet är din granne”, som ska förbättra miljön för marina djur och växter i centrala Helsingborg. Bland annat testas strukturplattor på raka kajkanter (”levande havsväggar”) så att djur och växter lättare kan trivas. Satsningen skapar en marin stadspark i Oceanbassängen – ett nytt blått ”grönområde” som höjer livskvaliteten och synliggör marint liv i centrala staden.',
     trend: 'Marina miljöer',
     typ: 'Etablerat projekt',
     status: 'Aktivt',
@@ -212,7 +212,7 @@ export const initialData = [
     id: 'blueaction-banos',
     namn: 'BlueActionBANOS',
     beskrivning:
-      'Ansökan inom EU Horizon kopplad till BANOS-agendan för Östersjön och Nordsjön, med fokus på blå innovation och hållbara marina miljöer.',
+      'En projektansökan inom EU Horizon med syfte att bland annat återställa (restaurera) marina ekosystem och främja hållbar praxis och blå ekonomi. Ansökan är en del av EU:s mission ”Restore our Ocean and Waters by 2030”, inom paketet för community-led actions.',
     trend: 'Marina miljöer',
     typ: 'Innovationsinitiativ',
     status: 'Ansökt',
@@ -222,5 +222,37 @@ export const initialData = [
     startår: 2024,
     länk: '',
     anteckningar: 'EU Horizon-ansökan (BANOS).',
+  },
+
+  // ───── Nya poster utifrån kartläggningen ─────
+  {
+    id: 'miljoovervakning-2-0',
+    namn: 'Miljöövervakning 2.0',
+    beskrivning:
+      'Test av ny mätteknik för att övervaka vattenkvaliteten i stadens vattendrag. Bättre och mer kontinuerlig övervakning ger underlag för snabbare beslut och en gemensam lägesbild för vattenrisker.',
+    trend: 'Säkerhet, beredskap och digitalisering',
+    typ: 'Innovationsinitiativ',
+    status: 'Aktivt',
+    fas: 'Pilot',
+    partners: [],
+    kontaktperson: 'Miljöförvaltningen',
+    startår: 2023,
+    länk: '',
+    anteckningar: 'Kopplar mätteknik och digitalisering till vattenmiljö.',
+  },
+  {
+    id: 'water-wise-societies',
+    namn: 'Förstudier i Water Wise Societies 2026 – industrisamverkan',
+    beskrivning:
+      'En planerad förstudie för att utforska industriell urban symbios för hållbart vatten, tillsammans med industriföretag i Långeberga-området och NSVA. Fokus ligger på att dela och återanvända vatten-, energi- och resursflöden mellan verksamheter.',
+    trend: 'Cirkulära vatten- och resurssystem',
+    typ: 'Innovationsinitiativ',
+    status: 'Planerat',
+    fas: 'Förstudie',
+    partners: ['NSVA'],
+    kontaktperson: 'Innovationsenheten',
+    startår: 2026,
+    länk: '',
+    anteckningar: 'Planerad ansökan inom Water Wise Societies 2026.',
   },
 ]

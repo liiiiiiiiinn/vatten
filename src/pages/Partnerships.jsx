@@ -1,6 +1,11 @@
 import { useMemo } from 'react'
 import { useApp } from '../context/AppContext'
 import { KANDA_PARTNERS } from '../data/constants'
+import {
+  strategiskaPartners,
+  partnerKopplingar,
+  partnerAnalys,
+} from '../data/strategi'
 
 // Sida för strategiska partnerskap. Listar alla partners och vilka
 // initiativ de är kopplade till, samt ett enkelt taggmoln.
@@ -32,7 +37,49 @@ export default function Partnerships() {
         </p>
       </header>
 
+      {/* Strategiska avtalspartners + analys */}
+      <section className="block glas">
+        <h2>Strategiska partners</h2>
+        <p className="prosa">
+          Tydligast blir det strategiska arbetet när vi lyfter de partners
+          staden har samverkansavtal med. Avtalspartners är markerade nedan.
+        </p>
+        <div className="strategiska-partners">
+          {strategiskaPartners.map((p) => {
+            const känd = KANDA_PARTNERS[p.kort]
+            return (
+              <div key={p.kort} className="strategisk-partner">
+                <span className="strategisk-partner__kort">{p.kort}</span>
+                {känd && (
+                  <span className="strategisk-partner__namn">{känd.namn}</span>
+                )}
+                {p.avtal && (
+                  <span className="strategisk-partner__avtal">
+                    Samverkansavtal
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+
+        <h3>Etablerade kopplingar till projekt</h3>
+        <ul className="koppling-lista">
+          {partnerKopplingar.map((k) => (
+            <li key={k.projekt}>
+              <strong>{k.projekt}</strong>
+              <span>{k.partners.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="prosa block__notis">{partnerAnalys}</p>
+      </section>
+
       {/* Taggmoln – storleken speglar antal kopplade initiativ */}
+      <h2 className="sektion__rubrik" style={{ marginBottom: '1rem' }}>
+        Alla partners i portföljen
+      </h2>
       <section className="taggmoln glas">
         {partnerKarta.map(([partner, lista]) => {
           // Skala teckenstorlek mellan 1 och 2.2 rem.

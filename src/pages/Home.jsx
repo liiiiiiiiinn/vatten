@@ -56,9 +56,41 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Strategiskt skifte – inramning */}
+        <section className="sektion skifte">
+          <div className="skifte__text">
+            <span className="hero__etikett" style={{ color: 'var(--cyan)' }}>
+              Ett strategiskt skifte
+            </span>
+            <h2 className="sektion__rubrik">
+              Vatten går från teknisk fråga till samhällsfråga
+            </h2>
+            <p className="prosa">
+              Vatten kopplas allt mer till hela samhällssystem – klimat,
+              hälsa, säkerhet, ekonomi, stadsutveckling, miljö och
+              konkurrenskraft. Vatteninnovationsportföljen samlar stadens
+              initiativ för att möta detta skifte genom innovation i
+              samverkan.
+            </p>
+            <div className="skifte__knappar">
+              <Link to="/uppdraget" className="knapp knapp--primär">
+                Om uppdraget
+              </Link>
+              <Link to="/vision" className="knapp">
+                Vattenpositiv stad 2035
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Trendkort */}
         <section className="sektion">
-          <h2 className="sektion__rubrik">Trender</h2>
+          <div className="sektion__huvud">
+            <h2 className="sektion__rubrik">Trender</h2>
+            <Link to="/trender" className="sektion__lank">
+              Läs trendspaningen →
+            </Link>
+          </div>
           <div className="trendkort-rutnat">
             {TRENDER.map((trend) => (
               <Link

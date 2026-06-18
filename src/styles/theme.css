@@ -1233,3 +1233,377 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   Strategiskt innehåll (Uppdraget, Trender, Vision)
+   ============================================================ */
+
+.innehållssida {
+  max-width: 960px;
+}
+
+/* Generella textblock */
+.block {
+  margin: 1.6rem 0;
+  padding: 1.8rem;
+}
+.block:not(.glas) {
+  padding: 0;
+}
+.block h2 {
+  font-size: 1.5rem;
+}
+.block__underrubrik {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin: -0.3rem 0 1rem;
+}
+.block__notis {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.prosa {
+  color: var(--ink);
+  font-size: 1.02rem;
+  margin: 0 0 1rem;
+}
+.prosa:last-child {
+  margin-bottom: 0;
+}
+
+/* Numrerad lista (uppdragets delar) */
+.numrerad-lista {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+.numrerad-lista li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.3rem;
+}
+
+/* Bock-lista (innovationsspår, kriterier) */
+.check-lista {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.check-lista li {
+  position: relative;
+  padding-left: 1.7rem;
+  color: var(--ink);
+}
+.check-lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 2px solid var(--cyan);
+  border-bottom: 2px solid var(--cyan);
+  transform: rotate(-45deg);
+}
+
+/* Brännpunkter */
+.brannpunkt-rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.brannpunkt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.brannpunkt__nr {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--vit);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Rekommendationer */
+.rekommendation-lista {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.rekommendation {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.rekommendation__nr {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bla), var(--cyan));
+  color: var(--vit);
+  font-weight: 800;
+}
+.rekommendation h4 {
+  margin: 0.3rem 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+/* Call-to-action längst ner på sidor */
+.sida-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+/* Trend-detaljkort */
+.trend-detalj {
+  position: relative;
+  padding: 2rem;
+  margin-bottom: 1.8rem;
+  overflow: hidden;
+}
+.trend-detalj__rand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--trend-farg);
+}
+.trend-detalj__rubrik {
+  color: var(--trend-farg);
+  font-size: 1.6rem;
+  margin-top: 0.4rem;
+}
+.trend-detalj__ingress {
+  font-size: 1.08rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 1.4rem;
+}
+.trend-detalj h3 {
+  font-size: 1.05rem;
+  margin: 1.6rem 0 0.6rem;
+}
+.trend-detalj__block {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.faktablock {
+  background: var(--bg);
+  border-radius: var(--radie-liten);
+  padding: 1.1rem 1.2rem;
+}
+.faktablock h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+.fordjupning {
+  border-left: 3px solid var(--trend-farg);
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  margin-top: 1.4rem;
+}
+.trend-projekt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.trend-projekt .chip {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+/* Vision – styrande princip */
+.princip-box {
+  background: linear-gradient(135deg, var(--navy-djup), var(--navy-mjuk));
+  color: var(--vit);
+  border-radius: var(--radie);
+  padding: 2rem 2.2rem;
+  margin: 1.6rem 0;
+}
+.princip-box__etikett {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9fe7f5;
+  margin-bottom: 0.6rem;
+}
+.princip-box__text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Vision – portföljområden */
+.vision-rutnat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+.vision-kort {
+  position: relative;
+  padding: 1.5rem 1.3rem 1.3rem;
+}
+.vision-kort__nr {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--line);
+}
+.vision-kort__rubrik {
+  font-size: 1.12rem;
+  padding-right: 1.6rem;
+}
+.vision-kort__syfte {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 0.9rem;
+}
+.vision-kort__exempel span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 0.25rem;
+}
+.vision-kort__exempel p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+/* Vision – passar för */
+.passar-rutnat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.passar-kort {
+  padding: 1.1rem 1.2rem;
+  font-weight: 600;
+  color: var(--navy);
+  border-left: 4px solid var(--cyan);
+}
+
+/* Strategiska partners */
+.strategiska-partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1rem 0 1.6rem;
+}
+.strategisk-partner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radie-liten);
+  padding: 0.6rem 0.9rem;
+}
+.strategisk-partner__kort {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+.strategisk-partner__namn {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.strategisk-partner__avtal {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--havsgron);
+  background: color-mix(in srgb, var(--havsgron) 14%, white);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+.koppling-lista {
+  list-style: none;
+  margin: 0.6rem 0 1.4rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.koppling-lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg);
+  border-radius: var(--radie-liten);
+}
+.koppling-lista li span {
+  color: var(--bla);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Startsidans "skifte"-band */
+.skifte {
+  background: var(--vit);
+  border: 1px solid var(--line);
+  border-radius: var(--radie);
+  box-shadow: var(--skugga);
+  padding: 2.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.skifte::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(22, 182, 214, 0.16),
+    transparent 70%
+  );
+}
+.skifte__text {
+  position: relative;
+  max-width: 680px;
+}
+.skifte__knappar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
