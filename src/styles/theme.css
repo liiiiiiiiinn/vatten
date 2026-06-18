@@ -210,6 +210,12 @@ a:hover {
   align-items: center;
   gap: 0.55rem;
 }
+.logo-bild {
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(16, 42, 67, 0.18);
+}
 .logo__text {
   font-weight: 800;
   letter-spacing: 1.5px;

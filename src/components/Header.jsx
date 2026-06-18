@@ -15,7 +15,7 @@ export default function Header() {
     <header className="header">
       <div className="header__inner">
         <NavLink to="/" className="header__brand" onClick={stang}>
-          <Logo height={38} />
+          <Logo height={44} />
           <span className="header__titel">Vatteninnovationsportfölj</span>
         </NavLink>
 
