@@ -1,7 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { AnswersState, ChecksState, DoneState, TrackId } from "./types";
+import type {
+  AnswersState,
+  AssessmentAnswer,
+  AssessmentAnswersState,
+  AssessmentAreaId,
+  AssessmentSnapshot,
+  ChecksState,
+  DoneState,
+  TrackId,
+} from "./types";
 
 function readStorage<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -94,6 +103,86 @@ export function useChecks(track: TrackId) {
   );
 
   return { checks, toggleCheck, setRating };
+}
+
+// ─────────────────────────────────────────────────────────
+// FÖRMÅGEBEDÖMNINGEN (/assess)
+// ─────────────────────────────────────────────────────────
+
+const ASSESSMENT_ANSWERS_KEY = "tbg_assessment_answers";
+const ASSESSMENT_SNAPSHOTS_KEY = "tbg_assessment_snapshots";
+
+export function useAssessmentAnswers() {
+  const [answers, setAnswers] = useState<AssessmentAnswersState>({});
+
+  useEffect(() => {
+    setAnswers(readStorage<AssessmentAnswersState>(ASSESSMENT_ANSWERS_KEY, {}));
+  }, []);
+
+  const setAnswer = useCallback(
+    (areaId: string, questionId: string, patch: Partial<AssessmentAnswer>) => {
+      setAnswers((prev) => {
+        const areaAnswers = { ...prev[areaId] };
+        areaAnswers[questionId] = { ...areaAnswers[questionId], ...patch };
+        const next: AssessmentAnswersState = { ...prev, [areaId]: areaAnswers };
+        writeStorage(ASSESSMENT_ANSWERS_KEY, next);
+        return next;
+      });
+    },
+    []
+  );
+
+  return { answers, setAnswer };
+}
+
+/**
+ * Snittpoäng (1–4) för ett förmågeområde baserat på besvarade frågor.
+ * Ja/nej-frågor räknas in som ja=4, delvis=2.5, nej=1 — "vet ej" räknas
+ * som obesvarad. Returnerar null om inget är besvarat än.
+ */
+export function computeAreaScore(
+  areaAnswers: Record<string, AssessmentAnswer> | undefined
+): number | null {
+  if (!areaAnswers) return null;
+  const values: number[] = [];
+  for (const answer of Object.values(areaAnswers)) {
+    if (typeof answer.rating === "number") {
+      values.push(answer.rating);
+    } else if (answer.yesno && answer.yesno !== "vetej") {
+      values.push({ ja: 4, delvis: 2.5, nej: 1 }[answer.yesno]);
+    }
+  }
+  if (values.length === 0) return null;
+  return values.reduce((a, b) => a + b, 0) / values.length;
+}
+
+export function computeAllScores(
+  answers: AssessmentAnswersState
+): Record<AssessmentAreaId, number | null> {
+  return {
+    infrastruktur: computeAreaScore(answers.infrastruktur),
+    metoder: computeAreaScore(answers.metoder),
+    manniskor: computeAreaScore(answers.manniskor),
+    forvaltning: computeAreaScore(answers.forvaltning),
+  };
+}
+
+export function useAssessmentSnapshots() {
+  const [snapshots, setSnapshots] = useState<AssessmentSnapshot[]>([]);
+
+  useEffect(() => {
+    setSnapshots(readStorage<AssessmentSnapshot[]>(ASSESSMENT_SNAPSHOTS_KEY, []));
+  }, []);
+
+  const addSnapshot = useCallback((scores: AssessmentSnapshot["scores"]) => {
+    setSnapshots((prev) => {
+      const next = [...prev, { date: new Date().toISOString(), scores }];
+      writeStorage(ASSESSMENT_SNAPSHOTS_KEY, next);
+      return next;
+    });
+  }, []);
+
+  return { snapshots, addSnapshot };
 }
 
 export function useDoneSteps(track: TrackId) {

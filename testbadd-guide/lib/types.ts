@@ -96,3 +96,51 @@ export const RATING_LABELS: Record<Rating, string> = {
   3: "Till stor del",
   4: "Hög",
 };
+
+// ─────────────────────────────────────────────────────────
+// FÖRMÅGEBEDÖMNINGEN (/assess) — fristående diagnosflöde.
+// Egen datamodell, skild från Step/MeasurementArea i metodstödet.
+// ─────────────────────────────────────────────────────────
+
+export type AssessmentAreaId =
+  | "infrastruktur"
+  | "metoder"
+  | "manniskor"
+  | "forvaltning";
+
+export interface AssessmentQuestion {
+  id: string;
+  text: string;
+  type: "rating" | "yesno";
+  rating?: { low: string; high: string };
+  why?: string;
+}
+
+export interface AssessmentArea {
+  id: AssessmentAreaId;
+  title: string;
+  description: string;
+  color: string;
+  lightColor: string;
+  /** Namnet på lucide-react-ikonen som representerar området. */
+  icon: string;
+  questions: AssessmentQuestion[];
+}
+
+export type YesNoValue = "ja" | "delvis" | "nej" | "vetej";
+
+export interface AssessmentAnswer {
+  rating?: number;
+  yesno?: YesNoValue;
+  comment?: string;
+}
+
+export type AssessmentAnswersState = Record<
+  string,
+  Record<string, AssessmentAnswer>
+>;
+
+export interface AssessmentSnapshot {
+  date: string;
+  scores: Record<AssessmentAreaId, number | null>;
+}

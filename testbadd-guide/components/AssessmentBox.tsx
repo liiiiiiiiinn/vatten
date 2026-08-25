@@ -19,30 +19,28 @@ export default function AssessmentBox({
   const [saved, setSaved] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
   const savedFlashRef = useRef<ReturnType<typeof setTimeout>>();
-  const isFirstRender = useRef(true);
 
   useEffect(() => {
     setText(value);
   }, [value]);
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+  function handleChange(next: string) {
+    setText(next);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
-      onSave(text);
+      onSave(next);
       setSaved(true);
       if (savedFlashRef.current) clearTimeout(savedFlashRef.current);
       savedFlashRef.current = setTimeout(() => setSaved(false), 1800);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, 500);
+  }
+
+  useEffect(() => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
+      if (savedFlashRef.current) clearTimeout(savedFlashRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
+  }, []);
 
   return (
     <div
@@ -66,7 +64,7 @@ export default function AssessmentBox({
       </div>
       <textarea
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => handleChange(e.target.value)}
         placeholder="Skriv fritt hur väl du tycker att området är uppfyllt just nu, och varför..."
         style={{ minHeight: 90 }}
         className="w-full rounded-md border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none resize-y"

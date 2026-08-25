@@ -16,30 +16,28 @@ export default function QuestionField({
   const [saved, setSaved] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
   const savedFlashRef = useRef<ReturnType<typeof setTimeout>>();
-  const isFirstRender = useRef(true);
 
   useEffect(() => {
     setText(value);
   }, [value]);
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+  function handleChange(next: string) {
+    setText(next);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
-      onSave(text);
+      onSave(next);
       setSaved(true);
       if (savedFlashRef.current) clearTimeout(savedFlashRef.current);
       savedFlashRef.current = setTimeout(() => setSaved(false), 1800);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, 500);
+  }
+
+  useEffect(() => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
+      if (savedFlashRef.current) clearTimeout(savedFlashRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
+  }, []);
 
   return (
     <div className="flex flex-col gap-2">
@@ -55,7 +53,7 @@ export default function QuestionField({
       </div>
       <textarea
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => handleChange(e.target.value)}
         placeholder={question.placeholder}
         style={{ minHeight: 80 }}
         className="w-full rounded-md border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-brand resize-y"
