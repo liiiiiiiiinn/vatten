@@ -70,7 +70,7 @@ export function useChecks(track: TrackId) {
     (stepId: string, index: number) => {
       setChecks((prev) => {
         const stepChecks = { ...prev[stepId] };
-        stepChecks[index] = !stepChecks[index];
+        stepChecks[index] = stepChecks[index] ? 0 : 1;
         const next: ChecksState = { ...prev, [stepId]: stepChecks };
         writeStorage(key, next);
         return next;
@@ -79,7 +79,21 @@ export function useChecks(track: TrackId) {
     [key]
   );
 
-  return { checks, toggleCheck };
+  const setRating = useCallback(
+    (stepId: string, index: number, rating: number) => {
+      setChecks((prev) => {
+        const stepChecks = { ...prev[stepId] };
+        // Klicka på samma betyg igen för att rensa bedömningen.
+        stepChecks[index] = stepChecks[index] === rating ? 0 : rating;
+        const next: ChecksState = { ...prev, [stepId]: stepChecks };
+        writeStorage(key, next);
+        return next;
+      });
+    },
+    [key]
+  );
+
+  return { checks, toggleCheck, setRating };
 }
 
 export function useDoneSteps(track: TrackId) {

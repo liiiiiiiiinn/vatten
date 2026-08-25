@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ASSESSMENT_QUESTION_ID, type Track } from "@/lib/types";
+import { ASSESSMENT_QUESTION_ID, RATING_LABELS, type Track } from "@/lib/types";
 import { getChecklistItems } from "@/data/playbook";
 import { useAnswers, useChecks } from "@/lib/storage";
 import Logo from "./Logo";
@@ -32,10 +32,21 @@ function buildMarkdown(track: Track, answers: ReturnType<typeof useAnswers>["ans
     const checklistItems = getChecklistItems(step);
     const stepChecks = checks[step.id] ?? {};
     const doneCount = checklistItems.filter((_, i) => stepChecks[i]).length;
-    lines.push(`Checklista: ${doneCount}/${checklistItems.length} klara`);
-    checklistItems.forEach((item, i) => {
-      lines.push(`- [${stepChecks[i] ? "x" : " "}] ${item}`);
-    });
+    if (step.measurementAreas) {
+      lines.push(`Mätpunkter: ${doneCount}/${checklistItems.length} bedömda`);
+      checklistItems.forEach((item, i) => {
+        const rating = stepChecks[i];
+        const ratingLabel = rating
+          ? `${rating}/4 – ${RATING_LABELS[rating as 1 | 2 | 3 | 4]}`
+          : "obedömd";
+        lines.push(`- ${item}: ${ratingLabel}`);
+      });
+    } else {
+      lines.push(`Checklista: ${doneCount}/${checklistItems.length} klara`);
+      checklistItems.forEach((item, i) => {
+        lines.push(`- [${stepChecks[i] ? "x" : " "}] ${item}`);
+      });
+    }
     const assessment = stepAnswers[ASSESSMENT_QUESTION_ID]?.trim();
     if (assessment) {
       lines.push("");
@@ -144,7 +155,9 @@ export default function ExportView({ track }: { track: Track }) {
               )}
 
               <p className="text-sm text-ink pl-4">
-                Checklista: {doneCount}/{checklistItems.length} klara
+                {step.measurementAreas
+                  ? `Mätpunkter: ${doneCount}/${checklistItems.length} bedömda`
+                  : `Checklista: ${doneCount}/${checklistItems.length} klara`}
               </p>
 
               {assessment && (

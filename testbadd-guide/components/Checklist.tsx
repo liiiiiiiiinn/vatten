@@ -2,7 +2,7 @@
 
 interface ChecklistProps {
   items: string[];
-  checked: Record<number, boolean>;
+  checked: Record<number, number>;
   onToggle: (index: number) => void;
   color: string;
 }

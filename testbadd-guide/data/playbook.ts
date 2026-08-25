@@ -262,6 +262,7 @@ const stepsA: Step[] = [
       "Säkerhetskrav är identifierade",
     ],
     measurementAreas: infrastrukturAreas,
+    capacityArea: "infrastruktur",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet fysisk och digital infrastruktur just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -287,6 +288,7 @@ const stepsA: Step[] = [
       "Metoder för samskapande är identifierade",
     ],
     measurementAreas: metoderAreas,
+    capacityArea: "metoder",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet arbetssätt, metoder och processer just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -312,6 +314,7 @@ const stepsA: Step[] = [
       "Listan med prioriterade testanvändare är påbörjad",
     ],
     measurementAreas: forvaltningSamverkanAreas,
+    capacityArea: "forvaltning",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet förvaltning, samverkan och kompetens just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -339,6 +342,7 @@ const stepsA: Step[] = [
       "Säkerhetsrutiner är dokumenterade",
     ],
     measurementAreas: populationDataAreas,
+    capacityArea: "population",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet population och data just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -439,6 +443,7 @@ const stepsB: Step[] = [
       "Balans hårdvara/mjukvara är bedömd",
     ],
     measurementAreas: infrastrukturAreas,
+    capacityArea: "infrastruktur",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet fysisk och digital infrastruktur just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -464,6 +469,7 @@ const stepsB: Step[] = [
       "Effektmätning är på plats",
     ],
     measurementAreas: metoderAreas,
+    capacityArea: "metoder",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet arbetssätt, metoder och processer just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -490,6 +496,7 @@ const stepsB: Step[] = [
       "Aktiv efterfrågan är bekräftad",
     ],
     measurementAreas: populationDataAreas,
+    capacityArea: "population",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet population och data just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -515,6 +522,7 @@ const stepsB: Step[] = [
       "Nätverksdeltagande är aktivt",
     ],
     measurementAreas: forvaltningSamverkanAreas,
+    capacityArea: "forvaltning",
     assessmentPrompt:
       "Hur väl uppfyller er testbädd kapacitetsområdet förvaltning, samverkan och kompetens just nu? Motivera kort i egna ord.",
     doneWhen:
@@ -588,187 +596,187 @@ const stepsB: Step[] = [
 ];
 
 // ─────────────────────────────────────────────────────────
-// SPÅR C — TESTA NÅGOT I EN TESTBÄDD
+// SPÅR C — SKALA EN TESTBÄDD
 // ─────────────────────────────────────────────────────────
 
 const stepsC: Step[] = [
   {
-    id: "c1",
-    title: "Beskriv testidén",
+    id: "s1",
+    title: "Bekräfta mognad och skalningsambition",
     intro:
-      "Vad vill du testa — och varför i en testbädd? Börja med att tydliggöra idén och vad du vill lära dig.",
-    why: "En testbädd passar bäst för lösningar som är för tidiga för full implementering men för mogna för ett tankeexperiment. Att kunna beskriva idén kort och tydligt är också grunden för att hitta rätt testmiljö.",
+      "Innan ni skalar: är testbädden redo? Skalning bygger vidare på en testbädd som redan fungerar i drift — annars skalar ni bara problemen.",
+    why: "Att skala för tidigt är en vanlig fälla. ENoLL:s modell bygger på att grundkapaciteten redan är stabil (etablera, driva) innan man tar nästa steg mot att skala.",
     questions: [
-      q("q1", "Vad är idén, lösningen eller tjänsten du vill testa?"),
-      q("q2", "Vilket problem löser den — för vem?"),
-      q("q3", "Var befinner sig lösningen i mognadsgraden (tidig idé / prototyp / pilotredo)?"),
-      q("q4", "Varför är en testbädd rätt arena just nu?"),
-      q("q5", "Vad hoppas du lära dig av testet?"),
+      q("q1", "Har testbädden varit i drift tillräckligt länge för att ni vet vad som fungerar?"),
+      q("q2", "Vad är den huvudsakliga anledningen till att ni vill skala — efterfrågan, effekt eller finansiering?"),
+      q("q3", "Vilken av skalningsdimensionerna (upp, ut, djupt) känns mest relevant just nu?"),
+      q("q4", "Vilka risker finns med att skala för tidigt?"),
+      q("q5", "Vem behöver vara med och besluta om skalning?"),
     ],
     checklist: [
-      "Testidén är beskriven i 3–5 meningar",
-      "Problemet och målgruppen är klara",
-      "Mognadsnivån är bedömd",
+      "Grundkapaciteten är bekräftad som stabil",
+      "Anledningen till skalning är tydlig",
+      "Rätt beslutsfattare är identifierade",
     ],
     doneWhen:
-      "Du kan beskriva din testidé och motivera varför testbäddstestning är rätt steg nu.",
+      "Ni kan motivera varför testbädden är redo att skala, och i vilken riktning.",
   },
   {
-    id: "c2",
-    title: "Formulera hypotes och lärandemål",
+    id: "s2",
+    title: "Skala: Infrastruktur",
     intro:
-      "Utan en explicit hypotes är testet en aktivitet, inte ett lärande. Definiera vad som behöver vara sant för att testet ska anses lyckat.",
-    why: "Pre-registration av hypoteser förhindrar att man i efterhand omdefinierar framgång baserat på vad som faktiskt hände. Det skyddar mot bekräftelsebias och gör resultaten kommunicerbara.",
+      "Kan infrastrukturen bära fler användare, fler samtidiga tester eller nya platser? Skalning ställer nya krav på kapacitet.",
+    why: "Infrastruktur som fungerar för ett fåtal pilotanvändare kan brista vid skalning — i kapacitet, säkerhet eller support. Att stämma av infrastrukturen mot skalningsplanen förhindrar överraskningar.",
     questions: [
-      q("q1", "Vad tror du kommer att hända — formulera en testbar hypotes?"),
-      q("q2", "Vad är det minsta resultat som skulle bekräfta hypotesen?"),
-      q("q3", "Vad skulle göra att du avbryter eller omprövar lösningen?"),
-      q("q4", "Vilka tre saker vill du lära dig av testet?"),
-      q("q5", "Hur mäter du om hypotesen stämmer?"),
+      q("q1", "Klarar infrastrukturen fler samtidiga tester eller användare?"),
+      q("q2", "Kan testmiljön repliceras till en ny plats eller organisation?"),
+      q("q3", "Vilka delar av infrastrukturen är flaskhalsar vid skalning?"),
+      q("q4", "Behöver ni investera i ny utrustning eller kapacitet för att skala?"),
     ],
     checklist: [
-      "Hypotes är formulerad (om... så... för att...)",
-      "Framgångskriterier är definierade",
-      "Avbrottskriterier är definierade",
-      "Lärandemål är listade",
+      "Kapacitetstak för nuvarande infrastruktur är kartlagt",
+      "Flaskhalsar vid skalning är identifierade",
+      "Investeringsbehov är bedömt",
+    ],
+    measurementAreas: infrastrukturAreas,
+    capacityArea: "infrastruktur",
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet fysisk och digital infrastruktur, med skalning i åtanke? Motivera kort i egna ord.",
+    doneWhen:
+      "Ni vet vilka delar av infrastrukturen som håller för skalning och vilka som behöver stärkas först.",
+  },
+  {
+    id: "s3",
+    title: "Skala: Arbetssätt, metoder och processer",
+    intro:
+      "Fungerar arbetssättet även när fler personer, platser eller organisationer använder det? Metoder som bara fungerar för ett litet team håller inte vid skalning.",
+    why: "Skalning kräver att metoderna är institutionaliserade nog att läras ut och överföras, inte bara utföras av de som var med och byggde dem.",
+    questions: [
+      q("q1", "Kan era metoder läras ut till nya team eller organisationer?"),
+      q("q2", "Är processerna dokumenterade så att de går att replikera?"),
+      q("q3", "Vad skulle behöva förenklas eller standardiseras för att skala arbetssättet?"),
+      q("q4", "Har ni testat att någon utanför kärnteamet följer processen självständigt?"),
+    ],
+    checklist: [
+      "Processer är dokumenterade för replikering",
+      "Ett standardiseringsbehov är identifierat",
+      "Processen är testad av någon utanför kärnteamet",
+    ],
+    measurementAreas: metoderAreas,
+    capacityArea: "metoder",
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet arbetssätt, metoder och processer, med skalning i åtanke? Motivera kort i egna ord.",
+    doneWhen:
+      "Ni vet om arbetssättet går att lära ut och replikera, eller om det fortfarande är personberoende.",
+  },
+  {
+    id: "s4",
+    title: "Skala: Population och data",
+    intro:
+      "Håller er hantering av deltagare och data när volymen ökar? Fler användare betyder fler samtycken, mer data och större ansvar.",
+    why: "GDPR-rutiner som fungerar för tio deltagare kan bli en flaskhals vid hundra. Att förbereda datahanteringen för skala förhindrar att den blir en broms senare.",
+    questions: [
+      q("q1", "Klarar er samtyckesprocess och datahantering en betydligt större population?"),
+      q("q2", "Behöver ni automatisera något i hanteringen av deltagare eller data?"),
+      q("q3", "Finns det nya målgrupper eller geografier ni vill nå genom skalning?"),
+      q("q4", "Hur säkerställer ni datakvalitet när fler samlar in data?"),
+    ],
+    checklist: [
+      "Datahanteringen är stämd av mot en större population",
+      "Automatiseringsbehov är identifierat",
+      "Nya målgrupper/geografier är kartlagda",
+    ],
+    measurementAreas: populationDataAreas,
+    capacityArea: "population",
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet population och data, med skalning i åtanke? Motivera kort i egna ord.",
+    doneWhen:
+      "Ni vet om er hantering av deltagare och data håller för en betydligt större skala.",
+  },
+  {
+    id: "s5",
+    title: "Skala: Förvaltning, samverkan och kompetens",
+    intro:
+      "Räcker styrningen, kompetensen och partnerskapen för att bära en större testbädd? Skalning är lika mycket en organisationsfråga som en teknisk fråga.",
+    why: "De flesta skalningsförsök misslyckas inte på tekniken utan på förvaltningen — otydligt mandat, för få händer, eller partners som inte är redo att växa med er.",
+    questions: [
+      q("q1", "Räcker nuvarande bemanning och kompetens för en större testbädd?"),
+      q("q2", "Vilka nya partners eller aktörer behöver ni för att skala?"),
+      q("q3", "Är mandatet och finansieringen säkrad för en längre tidshorisont?"),
+      q("q4", "Hur säkerställer ni att kvaliteten hålls när fler är inblandade?"),
+    ],
+    checklist: [
+      "Bemannings- och kompetensbehov är bedömt",
+      "Nya partners/aktörer är identifierade",
+      "Kvalitetssäkring vid tillväxt är definierad",
+    ],
+    measurementAreas: forvaltningSamverkanAreas,
+    capacityArea: "forvaltning",
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet förvaltning, samverkan och kompetens, med skalning i åtanke? Motivera kort i egna ord.",
+    doneWhen:
+      "Ni vet vilken förvaltningsstruktur och vilka partnerskap som krävs för att bära skalningen.",
+  },
+  {
+    id: "s6",
+    title: "Välj skalningsdimension",
+    intro:
+      "Skalning handlar inte bara om att göra mer av samma sak. Det finns tre dimensioner: upp (nå fler), ut (sprida principer) och djupt (förändra system).",
+    why: "ENoLL:s self-assessment ger ramverket för att utvärdera skalningsförmåga. Att medvetet välja dimension gör att insatserna går åt samma håll istället för åt tre olika.",
+    questions: [
+      q("q1", "Vill ni skala upp — nå fler användare inom samma kontext?"),
+      q("q2", "Vill ni skala ut — sprida principer och verktyg till andra organisationer?"),
+      q("q3", "Vill ni skala djupt — fördjupa effekten och förändra system inom er befintliga kontext?"),
+      q("q4", "Vilken kombination av dimensioner är mest realistisk de kommande 12 månaderna?"),
+    ],
+    checklist: [
+      "Skalningsdimension(er) är vald(a) och motiverad(e)",
+      "Målsättning per dimension är formulerad",
     ],
     doneWhen:
-      "Du har en hypotes som går att testa och kriterier för vad ett lyckat respektive misslyckat test innebär.",
+      "Ni har valt vilken eller vilka skalningsdimensioner ni satsar på, och varför.",
   },
   {
-    id: "c3",
-    title: "Välj och matcha testmiljö",
+    id: "s7",
+    title: "Säkra finansiering och partnerskap",
     intro:
-      "Vilken testbädd passar bäst för din idé? Rätt matchning mellan lösning och testmiljö är avgörande för testets validitet.",
-    why: "En verklighetsnära testmiljö ger högre ekologisk validitet men lägre kontroll. En labbmiljö ger mer kontroll men är svårare att generalisera från. Valet beror på din lösnings TRL-nivå och vad du vill lära dig.",
+      "Skalning kostar — i tid, kompetens och kapital. En diversifierad finansieringsmodell och rätt partners avgör om skalningen håller över tid.",
+    why: "Testbäddar som är beroende av en enda finansieringskälla är sårbara. Nya partnerskap behövs ofta för att nå nya målgrupper eller geografier.",
     questions: [
-      q("q1", "Vilken typ av testmiljö behöver du — fysisk, digital eller simulerad?"),
-      q("q2", "Vilka specifika förmågor behöver testbädden ha?"),
-      q("q3", "Finns det en befintlig testbädd som matchar — vem kontaktar du?"),
-      q("q4", "Vilka krav ställer du på testbädden (utrustning, kapacitet, tillgänglighet)?"),
-      q("q5", "Vad kan testbädden INTE erbjuda — hur hanterar du det?"),
+      q("q1", "Hur ser finansieringen ut för skalningen — är den diversifierad?"),
+      q("q2", "Vilka nya partners behövs, och har ni kontaktat dem?"),
+      q("q3", "Vilka avtal eller överenskommelser behöver uppdateras vid skalning?"),
+      q("q4", "Vad är den största finansiella risken med skalningen?"),
     ],
     checklist: [
-      "Krav på testmiljö är definierade",
-      "Potentiella testbäddar är identifierade",
-      "Kontakt med testbädd är etablerad",
-      "Eventuella begränsningar är hanterade",
-    ],
-    doneWhen: "Du har identifierat en lämplig testbädd och etablerat kontakt med dem.",
-  },
-  {
-    id: "c4",
-    title: "Planera deltagare, data och etik",
-    intro:
-      "Vem ska delta i testet och hur hanteras deras data? Det här steget måste genomföras innan testet kan starta.",
-    why: "Informerat samtycke måste vara specifikt, frivilligt och lätt att återkalla. Etik är inte byråkrati — det skyddar deltagarna och din trovärdighet. Bristande GDPR-hantering kan stoppa ett test i efterhand.",
-    questions: [
-      q("q1", "Vilka ska delta i testet och hur rekryteras de?"),
-      q("q2", "Hur informeras deltagarna och hur inhämtas samtycke?"),
-      q("q3", "Vilka personuppgifter samlas in och med vilket syfte?"),
-      q("q4", "Hur skyddas deltagarnas integritet och eventuell sekretess?"),
-      q("q5", "Finns behov av etisk prövning?"),
-      q("q6", "Vad händer med data efter testet?"),
-    ],
-    checklist: [
-      "Deltagargrupp är definierad och rekryterad",
-      "Samtyckesprocess är klar",
-      "GDPR-analys är gjord",
-      "Datahanteringsplan finns",
+      "Finansieringsmodell för skalning är kartlagd",
+      "Nya partners är identifierade eller kontaktade",
+      "Avtal som behöver uppdateras är listade",
     ],
     doneWhen:
-      "Du kan starta testet utan att riskera deltagarnas integritet eller din juridiska ställning.",
+      "Ni vet hur skalningen finansieras och vilka partnerskap som krävs för att genomföra den.",
   },
   {
-    id: "c5",
-    title: "Planera genomförande",
+    id: "s8",
+    title: "Sammanställ skalningsplan",
     intro:
-      "Detaljplanera hur testet ska gå till — steg för steg, med tydliga roller och en dokumentationsplan.",
-    why: "En test utan dokumentationsplan ger data som är svår att använda i efterhand. Baslinjemätning (nollmätning) innan testet startar är det vanligaste steget som glöms bort — och som gör utvärdering omöjlig.",
+      "Samla mognadsbedömning, kapacitetsgranskning, vald skalningsdimension och finansiering i en samlad skalningsplan.",
+    why: "En skalningsplan gör det möjligt att kommunicera ambitionen till ledning, partners och finansiärer — och ger en baslinje att följa upp mot.",
     questions: [
-      q("q1", "Vad är testets detaljerade upplägg — steg för steg?"),
-      q("q2", "Vem gör vad under testet?"),
-      q("q3", "Hur dokumenteras genomförandet?"),
-      q("q4", "Har du gjort en baslinjemätning att jämföra mot?"),
-      q("q5", "Hur säkerställs att testet kan upprepas på samma sätt?"),
-      q("q6", "Vad är plan B om något går fel?"),
+      q("q1", "Vad är de tre viktigaste stegen för att komma igång med skalningen?"),
+      q("q2", "Vilka risker är viktigast att bevaka, och vad är åtgärdsplanen?"),
+      q("q3", "Vad är tidslinjen för de första 12 månaderna av skalning?"),
+      q("q4", "Hur och när ska skalningen följas upp?"),
     ],
     checklist: [
-      "Testupplägg är detaljerat",
-      "Roller under testet är tydliga",
-      "Dokumentationsplan finns",
-      "Baslinjemätning är genomförd",
-      "Kontingensplan finns",
+      "Mognad och ambition är dokumenterad",
+      "Kapacitetsgranskning (alla fyra områden) är sammanfattad",
+      "Vald skalningsdimension är motiverad",
+      "Finansiering och partnerskap är på plats",
+      "Tidslinje och uppföljningspunkt är satt",
     ],
     doneWhen:
-      "Du kan genomföra testet konsekvent och dokumenterat, oavsett vem som är på plats.",
-  },
-  {
-    id: "c6",
-    title: "Genomför och dokumentera",
-    intro:
-      "Genomför testet enligt plan. Det viktigaste under genomförandet: dokumentera allt — inklusive det som inte gick som planerat.",
-    why: "Negativa resultat och avvikelser är lika värdefulla som positiva utfall. De sparar pengar på implementering av lösningar som inte fungerar och ger insikter om varför. Selektivt minne är den vanligaste källan till felaktiga slutsatser.",
-    questions: [
-      q("q1", "Vad hände under testet — exakt och ofiltrerat?"),
-      q("q2", "Vilka avvikelser från planen uppstod och varför?"),
-      q("q3", "Vad sa och gjorde deltagarna som var oväntat?"),
-      q("q4", "Fungerade dokumentationen som planerat?"),
-      q("q5", "Behöver något i testupplägget justeras om det upprepas?"),
-    ],
-    checklist: [
-      "Test är genomfört enligt plan (eller avvikelser är noterade)",
-      "Genomförandet är dokumenterat",
-      "Deltagarobservationer är samlade",
-      "Oväntade händelser är noterade",
-    ],
-    doneWhen: "Du har ett komplett och ärligt testprotokoll att basera utvärderingen på.",
-  },
-  {
-    id: "c7",
-    title: "Utvärdera resultat",
-    intro:
-      "Vad lärde du dig — och vad bevisar det? Jämför utfallet mot hypotesen och lärandemålen.",
-    why: "Utvärdering handlar om att dra rätt slutsatser från rätt data. Vanligt misstag: rapportera antal deltagare och workshops snarare än om problemet faktiskt löstes. Koppla alltid tillbaka till hypotesen.",
-    questions: [
-      q("q1", "Stämde hypotesen — och vad säger data?"),
-      q("q2", "Vad var de tre viktigaste lärdomarna?"),
-      q("q3", "Vad fungerade bra och vad fungerade inte?"),
-      q("q4", "Hur generaliserbara är resultaten?"),
-      q("q5", "Vad hade du gjort annorlunda i testdesignen?"),
-      q("q6", "Vilka frågor återstår att besvara?"),
-    ],
-    checklist: [
-      "Hypotesen är utvärderad mot data",
-      "Lärdomar är dokumenterade",
-      "Begränsningar i testet är noterade",
-      "Kvarstående frågor är listade",
-    ],
-    doneWhen:
-      "Du har ett utvärderingsunderlag som ärligt redovisar vad testet visade — oavsett om hypotesen stämde eller inte.",
-  },
-  {
-    id: "c8",
-    title: "Besluta nästa steg",
-    intro:
-      "Baserat på testet: vad händer nu? Fortsätt, ompröva, skala eller avbryt — alla utfall är värdefulla.",
-    why: "Ett test utan en tydlig plan för vad som händer med resultaten genererar noll samhällsnytta. Koppla resultaten till en ansvarig verksamhet som kan implementera och till en uppföljningspunkt 6–12 månader framåt.",
-    questions: [
-      q("q1", "Vad är rekommendationen baserat på testet?"),
-      q("q2", "Vem behöver ta del av resultaten — och i vilket format?"),
-      q("q3", "Behövs fler tester eller är lösningen redo för nästa steg?"),
-      q("q4", "Vem ansvarar för eventuell implementering?"),
-      q("q5", "Hur sprids resultaten till andra som kan ha nytta av dem?"),
-      q("q6", "Vad är uppföljningspunkten om 6–12 månader?"),
-    ],
-    checklist: [
-      "Rekommendation är formulerad",
-      "Resultat är kommunicerade till relevanta mottagare",
-      "Nästa steg och ansvarig är definierade",
-      "Uppföljningspunkt är inbokad",
-    ],
-    doneWhen:
-      "Du har ett tydligt beslut om vad som händer härnäst och vem som ansvarar för att det händer.",
+      "Ni har ett dokument som kan presenteras för ledning och användas som underlag för att besluta om skalning.",
   },
 ];
 
@@ -817,31 +825,32 @@ const metaB: TrackMeta = {
 };
 
 const metaC: TrackMeta = {
-  id: "testa",
+  id: "skala",
   letter: "C",
-  name: "Testa något i en testbädd",
-  shortName: "Testa",
+  name: "Skala en testbädd",
+  shortName: "Skala",
   color: "#2D7A4F",
   light: "#EAF4EE",
   border: "#A9D2B9",
-  description: "För dig som har en idé, lösning eller metod du vill testa.",
+  description:
+    "För dig som har en etablerad testbädd och vill sprida, replikera eller fördjupa dess effekt.",
   outputs: [
-    "Testidé",
-    "Hypotes och lärandemål",
-    "Testplan",
-    "Utvärderingsunderlag",
+    "Mognads- och kapacitetsbedömning",
+    "Vald skalningsdimension",
+    "Finansierings- och partnerskapsplan",
+    "Skalningsplan",
   ],
   stepCount: stepsC.length,
-  estimate: "ca 2–3 timmar",
+  estimate: "ca 2–4 timmar",
 };
 
 export const tracks: Record<TrackId, Track> = {
   etablera: { meta: metaA, steps: stepsA },
   driva: { meta: metaB, steps: stepsB },
-  testa: { meta: metaC, steps: stepsC },
+  skala: { meta: metaC, steps: stepsC },
 };
 
-export const trackList: Track[] = [tracks.etablera, tracks.driva, tracks.testa];
+export const trackList: Track[] = [tracks.etablera, tracks.driva, tracks.skala];
 
 export function getTrack(trackId: string): Track | undefined {
   return tracks[trackId as TrackId];
@@ -859,7 +868,7 @@ export function getStepIndex(trackId: string, stepId: string): number {
 }
 
 export function isValidTrack(trackId: string): trackId is TrackId {
-  return trackId === "etablera" || trackId === "driva" || trackId === "testa";
+  return trackId === "etablera" || trackId === "driva" || trackId === "skala";
 }
 
 /**
@@ -872,4 +881,12 @@ export function getChecklistItems(step: Step): string[] {
     return step.measurementAreas.flatMap((area) => area.points);
   }
   return step.checklist;
+}
+
+/** Steget i ett spår som bedömer ett givet kapacitetsområde, om något. */
+export function findCapacityStep(
+  trackId: TrackId,
+  areaId: string
+): Step | undefined {
+  return tracks[trackId].steps.find((s) => s.capacityArea === areaId);
 }

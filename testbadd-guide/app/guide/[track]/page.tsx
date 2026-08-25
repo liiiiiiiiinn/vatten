@@ -39,12 +39,20 @@ export default function GuideOverviewPage({
       <header className="border-b border-line">
         <div className="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
           <Logo showSubtitle={false} />
-          <Link
-            href={`/export/${meta.id}`}
-            className="text-sm text-muted hover:text-ink transition-colors"
-          >
-            Exportvy →
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/dashboard"
+              className="text-sm text-muted hover:text-ink transition-colors"
+            >
+              Kapacitetsöversikt →
+            </Link>
+            <Link
+              href={`/export/${meta.id}`}
+              className="text-sm text-muted hover:text-ink transition-colors"
+            >
+              Exportvy →
+            </Link>
+          </div>
         </div>
       </header>
 

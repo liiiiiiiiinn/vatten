@@ -1,37 +1,23 @@
 "use client";
 
-import type { MeasurementArea } from "@/lib/types";
-
-function CheckMark() {
-  return (
-    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-      <path
-        d="M1 4L3.5 6.5L9 1"
-        stroke="white"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+import { RATING_LABELS, RATING_SCALE, type MeasurementArea } from "@/lib/types";
 
 interface MeasurementAreasProps {
   areas: MeasurementArea[];
-  checked: Record<number, boolean>;
-  onToggle: (index: number) => void;
+  checked: Record<number, number>;
+  onRate: (index: number, rating: number) => void;
   color: string;
 }
 
 export default function MeasurementAreas({
   areas,
   checked,
-  onToggle,
+  onRate,
   color,
 }: MeasurementAreasProps) {
   const totalPoints = areas.reduce((sum, a) => sum + a.points.length, 0);
-  const doneCount = Array.from({ length: totalPoints }, (_, i) => i).filter(
-    (i) => checked[i]
+  const ratedCount = Array.from({ length: totalPoints }, (_, i) => i).filter(
+    (i) => !!checked[i]
   ).length;
 
   let cursor = 0;
@@ -41,7 +27,7 @@ export default function MeasurementAreas({
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-ink">Mätområden</h3>
         <span className="text-xs text-muted">
-          {doneCount}/{totalPoints} mätpunkter klara
+          {ratedCount}/{totalPoints} mätpunkter bedömda
         </span>
       </div>
 
@@ -49,8 +35,8 @@ export default function MeasurementAreas({
         {areas.map((area) => {
           const startIndex = cursor;
           cursor += area.points.length;
-          const areaDone = area.points.filter(
-            (_, i) => checked[startIndex + i]
+          const areaRated = area.points.filter(
+            (_, i) => !!checked[startIndex + i]
           ).length;
 
           return (
@@ -58,41 +44,59 @@ export default function MeasurementAreas({
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-sm font-medium text-ink">{area.title}</p>
                 <span className="text-xs text-muted shrink-0">
-                  {areaDone}/{area.points.length}
+                  {areaRated}/{area.points.length}
                 </span>
               </div>
               <p className="text-xs text-muted leading-relaxed">
                 {area.description}
               </p>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-3">
                 {area.points.map((point, i) => {
                   const globalIndex = startIndex + i;
-                  const isChecked = !!checked[globalIndex];
+                  const rating = checked[globalIndex] ?? 0;
                   return (
-                    <label
-                      key={globalIndex}
-                      className="flex items-start gap-2.5 text-sm cursor-pointer select-none"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => onToggle(globalIndex)}
-                        className="sr-only peer"
-                      />
-                      <span
-                        className="mt-0.5 h-4 w-4 shrink-0 rounded-[3px] border flex items-center justify-center transition-colors"
-                        style={{
-                          borderColor: isChecked ? color : "rgba(0,0,0,0.25)",
-                          backgroundColor: isChecked ? color : "transparent",
-                        }}
-                        aria-hidden
-                      >
-                        {isChecked && <CheckMark />}
-                      </span>
-                      <span className={isChecked ? "text-muted line-through" : "text-ink"}>
-                        {point}
-                      </span>
-                    </label>
+                    <div key={globalIndex} className="flex flex-col gap-1.5">
+                      <p className="text-sm text-ink">{point}</p>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] text-muted w-10 shrink-0">
+                          Låg
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {RATING_SCALE.map((value) => {
+                            const isSelected = rating === value;
+                            return (
+                              <button
+                                key={value}
+                                type="button"
+                                onClick={() => onRate(globalIndex, value)}
+                                title={RATING_LABELS[value]}
+                                aria-pressed={isSelected}
+                                className="h-6 w-6 rounded-full border text-[11px] font-medium transition-colors flex items-center justify-center"
+                                style={{
+                                  borderColor: isSelected
+                                    ? color
+                                    : "rgba(0,0,0,0.2)",
+                                  backgroundColor: isSelected
+                                    ? color
+                                    : "transparent",
+                                  color: isSelected ? "#fff" : "#5C5C5C",
+                                }}
+                              >
+                                {value}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <span className="text-[10px] text-muted w-10 shrink-0">
+                          Hög
+                        </span>
+                        {rating > 0 && (
+                          <span className="text-xs text-muted">
+                            {RATING_LABELS[rating as 1 | 2 | 3 | 4]}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   );
                 })}
               </div>

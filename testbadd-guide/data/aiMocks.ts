@@ -48,22 +48,22 @@ export const aiMocks: Record<TrackId, TrackMocks> = {
         "Nästa steg: (1) Vikta de identifierade områdena mot insats och effekt. (2) Utse en ansvarig per prioriterat område denna vecka. (3) Gå vidare till B7 och undersök om något av förbättringsarbetet också öppnar för skalning.",
     },
   },
-  testa: {
-    c1: {
+  skala: {
+    s1: {
       formulera:
-        "Ett förslag på hur du kan beskriva testidén: \"[Lösningen] är tänkt att lösa [problem] för [målgrupp]. Den befinner sig idag i [mognadsgrad]. Vi vill testa den i en testbädd för att [anledning], och hoppas lära oss [vad ni hoppas lära er].\"",
+        "Ett förslag på hur ni kan motivera skalningsambitionen: \"Testbädden har varit i stabil drift sedan [period] och vi ser [signal på efterfrågan/effekt]. Vi vill skala [upp/ut/djupt] för att [anledning]. Största risken med att vänta är [risk].\"",
       granska:
-        "Beskrivningen är tydlig kring vad lösningen gör, men mognadsgraden är otydlig — är det en prototyp eller en färdig produkt som ska pilottestas? Det påverkar vilken typ av testbädd som passar. Fundera också på om \"varför en testbädd\" verkligen skiljer sig från att bara göra en vanlig kundpilot.",
+        "Jag ser att ni pekar på en anledning till skalning, men det är otydligt om grundkapaciteten faktiskt är stabil ännu — har ni belägg för att den håller, eller är det en förhoppning? Fundera också på om rätt beslutsfattare verkligen är identifierade, inte bara informerade.",
       nastasteg:
-        "Föreslagna nästa steg: (1) Precisera mognadsgraden — TRL-nivå om möjligt. (2) Skissa på 2–3 saker ni konkret vill lära er, inte bara \"om det fungerar\". (3) Gå vidare till C2 och formulera en testbar hypotes utifrån detta.",
+        "Rekommenderade nästa steg: (1) Samla konkreta belägg för att grundkapaciteten är stabil (t.ex. antal genomförda tester utan större incidenter). (2) Boka ett kort avstämningsmöte med beslutsfattarna. (3) Gå vidare till S2 och granska om infrastrukturen håller för skalning.",
     },
-    c2: {
+    s2: {
       formulera:
-        "Ett förslag på hypotesformulering: \"Om [målgrupp] använder [lösningen] under [testförhållanden], så förväntar vi oss [förväntat utfall], eftersom [antagande om varför]. Vi betraktar hypotesen som bekräftad om [mätbart tröskelvärde].\"",
+        "Ett förslag på hur ni kan beskriva infrastrukturens skalbarhet: \"Nuvarande infrastruktur klarar [antal] samtidiga tester/användare. Vid skalning till [ny volym/plats] är [specifik del] den största flaskhalsen. Investeringsbehovet uppskattas till [omfattning].\"",
       granska:
-        "Hypotesen är formulerad, men avbrottskriterierna saknas — vad skulle få er att dra slutsatsen att lösningen INTE fungerar? Utan det riskerar ni att tolka svaga resultat som \"lovande ändå\". Försök också göra framgångskriteriet mer mätbart än \"positiv respons\".",
+        "Ni har identifierat att infrastrukturen fungerar idag, men det är oklart var taket går — vid vilken volym börjar den brista? Utan en uppskattad gräns blir det svårt att veta om ni skalar in i ett problem.",
       nastasteg:
-        "Rekommenderade nästa steg: (1) Definiera ett konkret avbrottskriterium innan testet startar. (2) Stäm av hypotesen med någon utanför projektet för ett second opinion. (3) Gå vidare till C3 och matcha hypotesen mot rätt typ av testmiljö.",
+        "Föreslagna nästa steg: (1) Uppskatta ett konkret kapacitetstak för nuvarande infrastruktur. (2) Prioritera vilken flaskhals som måste lösas först. (3) Gå vidare till S3 och granska om arbetssättet håller för samma skalning.",
     },
   },
 };
