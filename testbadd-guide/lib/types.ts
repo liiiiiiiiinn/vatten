@@ -6,6 +6,15 @@ export interface Question {
   placeholder: string;
 }
 
+export interface MeasurementArea {
+  id: string;
+  title: string;
+  description: string;
+  points: string[];
+}
+
+export const ASSESSMENT_QUESTION_ID = "__assessment";
+
 export interface Step {
   id: string;
   title: string;
@@ -13,6 +22,17 @@ export interface Step {
   why: string;
   questions: Question[];
   checklist: string[];
+  /**
+   * Strukturerade mätområden (rubrik + beskrivning + konkreta mätpunkter).
+   * När satt ersätter dessa `checklist` i UI:t — mätpunkterna slås ihop
+   * till en platt, indexerad lista för avbockning/lagring.
+   */
+  measurementAreas?: MeasurementArea[];
+  /**
+   * Fråga för en egen kvalitativ bedömning som visas när hela
+   * frågebatteriet (dialogfrågor + mätpunkter) är besvarat.
+   */
+  assessmentPrompt?: string;
   doneWhen: string;
   tips?: string[];
 }

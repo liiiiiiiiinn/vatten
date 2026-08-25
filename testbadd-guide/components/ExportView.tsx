@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { Track } from "@/lib/types";
+import { ASSESSMENT_QUESTION_ID, type Track } from "@/lib/types";
+import { getChecklistItems } from "@/data/playbook";
 import { useAnswers, useChecks } from "@/lib/storage";
 import Logo from "./Logo";
 
@@ -28,12 +29,19 @@ function buildMarkdown(track: Track, answers: ReturnType<typeof useAnswers>["ans
       lines.push("_Inga svar ifyllda._");
     }
     lines.push("");
+    const checklistItems = getChecklistItems(step);
     const stepChecks = checks[step.id] ?? {};
-    const doneCount = step.checklist.filter((_, i) => stepChecks[i]).length;
-    lines.push(`Checklista: ${doneCount}/${step.checklist.length} klara`);
-    step.checklist.forEach((item, i) => {
+    const doneCount = checklistItems.filter((_, i) => stepChecks[i]).length;
+    lines.push(`Checklista: ${doneCount}/${checklistItems.length} klara`);
+    checklistItems.forEach((item, i) => {
       lines.push(`- [${stepChecks[i] ? "x" : " "}] ${item}`);
     });
+    const assessment = stepAnswers[ASSESSMENT_QUESTION_ID]?.trim();
+    if (assessment) {
+      lines.push("");
+      lines.push(`**Kvalitativ bedömning**`);
+      lines.push(assessment);
+    }
     lines.push("");
   }
 
@@ -106,7 +114,9 @@ export default function ExportView({ track }: { track: Track }) {
           const answeredQuestions = step.questions.filter((qu) =>
             stepAnswers[qu.id]?.trim()
           );
-          const doneCount = step.checklist.filter((_, i) => stepChecks[i]).length;
+          const checklistItems = getChecklistItems(step);
+          const doneCount = checklistItems.filter((_, i) => stepChecks[i]).length;
+          const assessment = stepAnswers[ASSESSMENT_QUESTION_ID]?.trim();
 
           return (
             <div key={step.id} className="flex flex-col gap-3 break-inside-avoid">
@@ -134,8 +144,19 @@ export default function ExportView({ track }: { track: Track }) {
               )}
 
               <p className="text-sm text-ink pl-4">
-                Checklista: {doneCount}/{step.checklist.length} klara
+                Checklista: {doneCount}/{checklistItems.length} klara
               </p>
+
+              {assessment && (
+                <div className="flex flex-col gap-0.5 pl-4">
+                  <p className="text-sm font-medium text-ink">
+                    Kvalitativ bedömning
+                  </p>
+                  <p className="text-sm text-muted whitespace-pre-wrap">
+                    {assessment}
+                  </p>
+                </div>
+              )}
             </div>
           );
         })}

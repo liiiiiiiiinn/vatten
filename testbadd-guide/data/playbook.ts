@@ -1,8 +1,194 @@
-import type { Question, Step, Track, TrackId, TrackMeta } from "@/lib/types";
+import type {
+  MeasurementArea,
+  Question,
+  Step,
+  Track,
+  TrackId,
+  TrackMeta,
+} from "@/lib/types";
 
 function q(id: string, text: string, placeholder = "Skriv ditt svar här..."): Question {
   return { id, text, placeholder };
 }
+
+function ma(
+  id: string,
+  title: string,
+  description: string,
+  points: string[]
+): MeasurementArea {
+  return { id, title, description, points };
+}
+
+// ─────────────────────────────────────────────────────────
+// MÄTOMRÅDEN — de fyra kapacitetsområdena i testbäddsförmåga
+// (fysisk/digital infrastruktur, arbetssätt/metoder/processer,
+// population/data, förvaltning/samverkan/kompetens)
+// ─────────────────────────────────────────────────────────
+
+const infrastrukturAreas: MeasurementArea[] = [
+  ma(
+    "beskriv-testmiljoerna",
+    "Beskriv testmiljöerna",
+    "Dokumentera vilka fysiska, virtuella och möjliggörande testmiljöer (el, nätverk, sensorer) som finns tillgängliga, inklusive begränsningar. Inkludera vilka produkter, tjänster och processer som kan testas och hur.",
+    [
+      "Vilken typ av infrastruktur består testmiljön av (fysisk/verklig, digital/virtuell, simulerad)?",
+      "Finns det en beskrivning av testmiljön?",
+      "Är funktioner, teknik, lokalisering och organisation dokumenterade?",
+      "Är tjänsteutbud, kapacitet och begränsningar dokumenterade?",
+    ]
+  ),
+  ma(
+    "testbaddsspecifikation",
+    "Formulera en testbäddsspecifikation",
+    "Samla kartläggningen i ett samlat dokument som beskriver funktioner, egenskaper, gränssnitt, teknisk lösning, lokalisering, organisation, kompetensprofil och tjänsteutbud.",
+    [
+      "Finns en samlad testbäddsspecifikation?",
+      "Är specifikationen godkänd och kommunicerad internt?",
+      "Är gränssnitt och teknisk lösning beskrivna?",
+    ]
+  ),
+  ma(
+    "stod-for-datainsamling",
+    "Säkerställ stöd för datainsamling",
+    "Identifiera processer, mätvärden och verktyg för att dokumentera och följa upp testaktiviteterna.",
+    [
+      "Finns verktyg och stöd för dokumentation och datainsamling tillgängliga?",
+      "Är mätvärden för uppföljning definierade?",
+    ]
+  ),
+  ma(
+    "sakerhetsrutiner",
+    "Definiera säkerhetsrutiner",
+    "Alla nödvändiga säkerhetsprocedurer, utrustningshantering och nödmekanismer ska vara definierade, godkända och kommunicerade.",
+    [
+      "Är säkerhetsprocedurer definierade och godkända?",
+      "Är säkerhetsrutinerna kommunicerade till alla som använder testmiljön?",
+      "Stödjer infrastrukturen olika användarnivåer, från nybörjare till expert?",
+    ]
+  ),
+];
+
+const metoderAreas: MeasurementArea[] = [
+  ma(
+    "beskriv-testprocessen",
+    "Beskriv testprocessen",
+    "Dokumentera hur ett test går till från idé till avslut, så att arbetssättet inte är beroende av en enskild person.",
+    [
+      "Finns en beskriven process för hur ett test genomförs, steg för steg?",
+      "Är roller och ansvar i processen tydliga?",
+    ]
+  ),
+  ma(
+    "rutiner-checklistor-mallar",
+    "Skapa rutiner, checklistor och mallar",
+    "Praktiska verktyg som gör att arbetssättet kan upprepas konsekvent oavsett vem som genomför testet.",
+    [
+      "Finns checklistor eller mallar för att förbereda och genomföra tester?",
+      "Är avtalsmallar för IP och juridik förberedda?",
+    ]
+  ),
+  ma(
+    "metoder-for-samskapande",
+    "Definiera metoder för samskapande",
+    "Metoder för tjänstedesign, UX och living labs är en grundpelare i ett institutionaliserat arbetssätt.",
+    [
+      "Används metoder för samskapande (tjänstedesign, UX, living labs) aktivt?",
+      "Är metoderna kända av fler än en person i organisationen?",
+    ]
+  ),
+  ma(
+    "foljupp-arbetssattet",
+    "Följ upp och förbättra arbetssättet",
+    "Metoder som inte underhålls blir föråldrade och riskerar att sluta användas.",
+    [
+      "Finns en rutin för att regelbundet granska och justera arbetssätten?",
+      "Mäts effekter av arbetssättet, inte bara aktiviteter?",
+    ]
+  ),
+];
+
+const populationDataAreas: MeasurementArea[] = [
+  ma(
+    "definiera-population",
+    "Definiera deltagare och population",
+    "Vilka som testar, hur de rekryteras och hur representativa de är för målgruppen.",
+    [
+      "Är målgruppen/populationen för tester definierad?",
+      "Finns en rutin för att rekrytera testdeltagare?",
+      "Är de första prioriterade testanvändarna identifierade?",
+    ]
+  ),
+  ma(
+    "hantera-personuppgifter",
+    "Hantera personuppgifter enligt GDPR",
+    "Vilka personuppgifter som samlas in, med vilket rättsligt stöd, och hur en konsekvensbedömning (DPIA) genomförs.",
+    [
+      "Är det klarlagt vilka personuppgifter som samlas in och varför?",
+      "Är en DPIA genomförd eller planerad vid behov?",
+      "Är DPO involverad i arbetet?",
+    ]
+  ),
+  ma(
+    "samtycke-sekretess",
+    "Säkerställ samtycke och sekretess",
+    "Deltagarna ska veta vad de går med på och kunna lita på att data och affärshemligheter skyddas.",
+    [
+      "Finns en tydlig process för informerat samtycke?",
+      "Kan deltagarnas sekretess och eventuella affärshemligheter garanteras?",
+    ]
+  ),
+  ma(
+    "agarskap-data",
+    "Klargör ägarskap av data och resultat",
+    "Vem som äger data, resultat och immateriella rättigheter som uppstår i testbädden.",
+    [
+      "Är det klart vem som äger data och resultat från tester?",
+      "Finns avtal för immateriella rättigheter (IP) på plats?",
+    ]
+  ),
+];
+
+const forvaltningSamverkanAreas: MeasurementArea[] = [
+  ma(
+    "kartlagg-aktorer",
+    "Kartlägg aktörer och roller",
+    "Vilka organisationer (akademi, näringsliv, civilsamhälle, kommun) som behöver vara med och vilket ansvar var och en har.",
+    [
+      "Är nyckelaktörer identifierade och kontaktade?",
+      "Är roller och ansvar per aktör definierade?",
+      "Säkerställs konkurrensneutralitet gentemot deltagande företag?",
+    ]
+  ),
+  ma(
+    "sakra-kompetens",
+    "Säkra kompetens och bemanning",
+    "Testbäddskompetens (testdesign, facilitering, GDPR, förändringsledning) måste tränas och underhållas, inte bara finnas i en persons huvud.",
+    [
+      "Finns personella resurser med definierade roller och ansvar?",
+      "Finns en plan för kompetensutveckling?",
+      "Är framtida kompetensgap identifierade och adresserade?",
+    ]
+  ),
+  ma(
+    "styrning-mandat",
+    "Bygg styrning och mandat",
+    "Tydligt mandat på operativ, strategisk och politisk nivå gör att testbädden överlever personalbyten och budgetdiskussioner.",
+    [
+      "Är mandat och ansvar tydliga på operativ, strategisk och politisk nivå?",
+      "Finns en rutin för rapportering till ledningen?",
+    ]
+  ),
+  ma(
+    "natverk-erfarenhetsutbyte",
+    "Delta i nätverk och erfarenhetsutbyte",
+    "Aktivt deltagande i nätverk (t.ex. ENoLL) ger tillgång till kunskap och legitimitet utåt.",
+    [
+      "Deltar ni aktivt i relevanta nätverk för erfarenhetsutbyte?",
+      "Sprids lärdomar och resultat till andra som kan ha nytta av dem?",
+    ]
+  ),
+];
 
 // ─────────────────────────────────────────────────────────
 // SPÅR A — ETABLERA EN TESTBÄDD
@@ -75,6 +261,9 @@ const stepsA: Step[] = [
       "Datainsamling och dokumentationsprocess är definierad",
       "Säkerhetskrav är identifierade",
     ],
+    measurementAreas: infrastrukturAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet fysisk och digital infrastruktur just nu? Motivera kort i egna ord.",
     doneWhen:
       "Ni kan visa en testbäddsspecifikation som beskriver funktioner, begränsningar, infrastruktur och säkerhetskrav.",
   },
@@ -97,6 +286,9 @@ const stepsA: Step[] = [
       "Avtalsprocedurer är definierade",
       "Metoder för samskapande är identifierade",
     ],
+    measurementAreas: metoderAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet arbetssätt, metoder och processer just nu? Motivera kort i egna ord.",
     doneWhen:
       "En person som aldrig arbetat i testbädden ska kunna genomföra ett test med hjälp av era rutiner och checklistor.",
   },
@@ -119,6 +311,9 @@ const stepsA: Step[] = [
       "Slutanvändare är identifierade",
       "Listan med prioriterade testanvändare är påbörjad",
     ],
+    measurementAreas: forvaltningSamverkanAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet förvaltning, samverkan och kompetens just nu? Motivera kort i egna ord.",
     doneWhen:
       "Ni har en tydlig bild av vilka aktörer som behövs, vad de bidrar med och hur ni ska nå de första testanvändarna.",
   },
@@ -143,6 +338,9 @@ const stepsA: Step[] = [
       "DPO är involverad",
       "Säkerhetsrutiner är dokumenterade",
     ],
+    measurementAreas: populationDataAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet population och data just nu? Motivera kort i egna ord.",
     doneWhen:
       "Ni kan genomföra ett test med externa deltagare utan juridisk och etisk exponering.",
   },
@@ -240,6 +438,9 @@ const stepsB: Step[] = [
       "Säkerhetsrutiner är kända och praktiserade",
       "Balans hårdvara/mjukvara är bedömd",
     ],
+    measurementAreas: infrastrukturAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet fysisk och digital infrastruktur just nu? Motivera kort i egna ord.",
     doneWhen:
       "Ni vet vad som fungerar, vad som behöver uppdateras och om infrastrukturen fortfarande passar ändamålet.",
   },
@@ -262,6 +463,9 @@ const stepsB: Step[] = [
       "Teknisk plattform fungerar",
       "Effektmätning är på plats",
     ],
+    measurementAreas: metoderAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet arbetssätt, metoder och processer just nu? Motivera kort i egna ord.",
     doneWhen:
       "Era metoder kan beskrivas av fler än en person och justeras löpande baserat på vad ni lär er.",
   },
@@ -285,6 +489,9 @@ const stepsB: Step[] = [
       "IP-avtal är på plats",
       "Aktiv efterfrågan är bekräftad",
     ],
+    measurementAreas: populationDataAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet population och data just nu? Motivera kort i egna ord.",
     doneWhen:
       "Ni kan genomföra ett test med externa deltagare med full datajuridisk och etisk säkerhet.",
   },
@@ -307,6 +514,9 @@ const stepsB: Step[] = [
       "Kompetensutvecklingsplan finns",
       "Nätverksdeltagande är aktivt",
     ],
+    measurementAreas: forvaltningSamverkanAreas,
+    assessmentPrompt:
+      "Hur väl uppfyller er testbädd kapacitetsområdet förvaltning, samverkan och kompetens just nu? Motivera kort i egna ord.",
     doneWhen:
       "Testbäddskompetensen sitter i organisationen, inte bara i en persons huvud.",
   },
@@ -650,4 +860,16 @@ export function getStepIndex(trackId: string, stepId: string): number {
 
 export function isValidTrack(trackId: string): trackId is TrackId {
   return trackId === "etablera" || trackId === "driva" || trackId === "testa";
+}
+
+/**
+ * De avbockningsbara punkterna för ett steg. Om steget har strukturerade
+ * mätområden slås deras punkter ihop till en platt, indexerad lista
+ * (samma ordning som de renderas i) — annars används den enkla checklistan.
+ */
+export function getChecklistItems(step: Step): string[] {
+  if (step.measurementAreas) {
+    return step.measurementAreas.flatMap((area) => area.points);
+  }
+  return step.checklist;
 }

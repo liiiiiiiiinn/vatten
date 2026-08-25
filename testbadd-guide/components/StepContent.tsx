@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import type { Track } from "@/lib/types";
+import { ASSESSMENT_QUESTION_ID, type Track } from "@/lib/types";
+import { getChecklistItems } from "@/data/playbook";
 import { useAnswers, useChecks, useDoneSteps } from "@/lib/storage";
 import QuestionField from "./QuestionField";
 import Checklist from "./Checklist";
+import MeasurementAreas from "./MeasurementAreas";
+import AssessmentBox from "./AssessmentBox";
 import WhyBox from "./WhyBox";
 import DoneWhenBox from "./DoneWhenBox";
 
@@ -25,9 +28,14 @@ export default function StepContent({
   const stepAnswers = answers[step.id] ?? {};
   const stepChecks = checks[step.id] ?? {};
   const isDone = !!done[step.id];
+  const checklistItems = getChecklistItems(step);
   const allChecked =
-    step.checklist.length > 0 &&
-    step.checklist.every((_, i) => stepChecks[i]);
+    checklistItems.length > 0 &&
+    checklistItems.every((_, i) => stepChecks[i]);
+  const allQuestionsAnswered =
+    step.questions.length > 0 &&
+    step.questions.every((question) => (stepAnswers[question.id] ?? "").trim().length > 0);
+  const batteryComplete = allChecked && allQuestionsAnswered;
 
   const prevStep = steps[stepIndex - 1];
   const nextStep = steps[stepIndex + 1];
@@ -67,13 +75,32 @@ export default function StepContent({
       </div>
 
       <div className="border border-line rounded-md px-5 py-4">
-        <Checklist
-          items={step.checklist}
-          checked={stepChecks}
-          onToggle={(i) => toggleCheck(step.id, i)}
-          color={meta.color}
-        />
+        {step.measurementAreas ? (
+          <MeasurementAreas
+            areas={step.measurementAreas}
+            checked={stepChecks}
+            onToggle={(i) => toggleCheck(step.id, i)}
+            color={meta.color}
+          />
+        ) : (
+          <Checklist
+            items={step.checklist}
+            checked={stepChecks}
+            onToggle={(i) => toggleCheck(step.id, i)}
+            color={meta.color}
+          />
+        )}
       </div>
+
+      {step.assessmentPrompt && batteryComplete && (
+        <AssessmentBox
+          prompt={step.assessmentPrompt}
+          value={stepAnswers[ASSESSMENT_QUESTION_ID] ?? ""}
+          onSave={(value) => setAnswer(step.id, ASSESSMENT_QUESTION_ID, value)}
+          color={meta.color}
+          light={meta.light}
+        />
+      )}
 
       <DoneWhenBox text={step.doneWhen} />
 
