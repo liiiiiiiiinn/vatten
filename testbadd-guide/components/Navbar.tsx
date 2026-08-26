@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import TopNavLinks from "./TopNavLinks";
 
 export default function Navbar({ backHref }: { backHref?: string }) {
   return (
@@ -25,7 +26,11 @@ export default function Navbar({ backHref }: { backHref?: string }) {
             </span>
           </Link>
         </div>
-        <span className="text-xs text-muted">Innovation Helsingborg</span>
+
+        <div className="flex items-center gap-6">
+          <TopNavLinks />
+          <span className="hidden sm:inline text-xs text-muted">Innovation Helsingborg</span>
+        </div>
       </div>
     </header>
   );

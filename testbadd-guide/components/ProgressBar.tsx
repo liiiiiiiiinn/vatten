@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 export default function ProgressBar({
   done,
   total,
@@ -8,6 +12,12 @@ export default function ProgressBar({
   color: string;
 }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setWidth(pct));
+    return () => cancelAnimationFrame(frame);
+  }, [pct]);
 
   return (
     <div className="flex flex-col gap-2">
@@ -19,8 +29,8 @@ export default function ProgressBar({
       </div>
       <div className="h-1.5 w-full rounded-full bg-black/[0.06] overflow-hidden">
         <div
-          className="h-full rounded-full transition-all duration-500 ease-out"
-          style={{ width: `${pct}%`, backgroundColor: color }}
+          className="h-full rounded-full transition-all duration-[600ms] ease-out"
+          style={{ width: `${width}%`, backgroundColor: color }}
         />
       </div>
     </div>

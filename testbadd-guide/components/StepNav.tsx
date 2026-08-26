@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import type { Track } from "@/lib/types";
+import { assessmentAreaForCapacity } from "@/data/assessment";
+import { computeAreaScore, useAssessmentAnswers } from "@/lib/storage";
+import ScoreDot from "./ScoreDot";
 
 export default function StepNav({
   track,
@@ -13,6 +16,7 @@ export default function StepNav({
   done: Record<string, boolean>;
 }) {
   const { meta, steps } = track;
+  const { answers } = useAssessmentAnswers();
 
   return (
     <nav className="flex flex-col gap-4">
@@ -27,6 +31,11 @@ export default function StepNav({
         {steps.map((step, i) => {
           const isActive = step.id === currentStepId;
           const isDone = !!done[step.id];
+          const abilityArea = step.capacityArea
+            ? assessmentAreaForCapacity(step.capacityArea)
+            : null;
+          const abilityScore = abilityArea ? computeAreaScore(answers[abilityArea.id]) : null;
+
           return (
             <li key={step.id}>
               <Link
@@ -39,7 +48,9 @@ export default function StepNav({
                 }}
               >
                 <span
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px]"
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] ${
+                    isDone ? "checkbox-pop" : ""
+                  }`}
                   style={{
                     backgroundColor: isDone ? meta.color : "transparent",
                     border: isDone ? "none" : "1px solid rgba(0,0,0,0.18)",
@@ -54,13 +65,21 @@ export default function StepNav({
                         strokeWidth="1.6"
                         strokeLinecap="round"
                         strokeLinejoin="round"
+                        style={{
+                          strokeDasharray: 12,
+                          strokeDashoffset: 12,
+                          animation: "draw-check 0.4s ease-out forwards",
+                        }}
                       />
                     </svg>
                   ) : (
                     i + 1
                   )}
                 </span>
-                <span className="truncate">{step.title}</span>
+                <span className="truncate flex-1">{step.title}</span>
+                {abilityScore !== null && abilityArea && (
+                  <ScoreDot score={abilityScore} color={abilityArea.color} />
+                )}
               </Link>
             </li>
           );

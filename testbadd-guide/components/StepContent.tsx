@@ -11,6 +11,7 @@ import MeasurementAreas from "./MeasurementAreas";
 import AssessmentBox from "./AssessmentBox";
 import WhyBox from "./WhyBox";
 import DoneWhenBox from "./DoneWhenBox";
+import AbilityChip from "./AbilityChip";
 
 export default function StepContent({
   track,
@@ -49,6 +50,8 @@ export default function StepContent({
       transition={{ duration: 0.3, ease: "easeOut" }}
       className="flex flex-col gap-7"
     >
+      {step.capacityArea && <AbilityChip capacityArea={step.capacityArea} />}
+
       <div className="flex flex-col gap-2 border-l-4 pl-4" style={{ borderColor: meta.color }}>
         <span className="text-xs font-medium" style={{ color: meta.color }}>
           Steg {stepLabel} · {meta.name}

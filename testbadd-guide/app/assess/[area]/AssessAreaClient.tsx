@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
+import Breadcrumb from "@/components/Breadcrumb";
 import AssessmentQuestionCard from "@/components/AssessmentQuestionCard";
 import { assessmentAreas, countAnswered, getAssessmentArea, getAssessmentAreaIndex } from "@/data/assessment";
 import { useAssessmentAnswers } from "@/lib/storage";
@@ -25,7 +26,16 @@ export default function AssessAreaClient({ areaId }: { areaId: string }) {
         <Navbar backHref="/assess" />
 
         <main className="max-w-[640px] mx-auto px-6 pb-24">
-          <div className="flex items-center justify-center gap-2 mt-8">
+          <div className="pt-4">
+            <Breadcrumb
+              items={[
+                { label: "Start", href: "/" },
+                { label: "Bedömning", href: "/assess" },
+                { label: area.title },
+              ]}
+            />
+          </div>
+          <div className="flex items-center justify-center gap-2 mt-6">
             {assessmentAreas.map((a, i) => {
               const aAnswered = countAnswered(a, answers[a.id]);
               const aDone = aAnswered === a.questions.length;

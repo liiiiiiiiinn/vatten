@@ -4,6 +4,8 @@ import Link from "next/link";
 import { CAPACITY_AREAS, type TrackId } from "@/lib/types";
 import { findCapacityStep, tracks } from "@/data/playbook";
 import { useChecks } from "@/lib/storage";
+import TopNavLinks from "./TopNavLinks";
+import Breadcrumb from "./Breadcrumb";
 
 const PHASE_TRACKS: TrackId[] = ["etablera", "driva", "skala"];
 const MAX_RATING = 4;
@@ -52,21 +54,25 @@ export default function CapacityDashboard() {
               Testbäddsguiden
             </span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm text-muted">
-            {PHASE_TRACKS.map((trackId) => (
-              <Link
-                key={trackId}
-                href={`/guide/${trackId}`}
-                className="hover:text-ink transition-colors"
-              >
-                {tracks[trackId].meta.shortName}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex items-center gap-6">
+            <TopNavLinks />
+            <nav className="flex items-center gap-4 text-sm text-muted">
+              {PHASE_TRACKS.map((trackId) => (
+                <Link
+                  key={trackId}
+                  href={`/guide/${trackId}`}
+                  className="hover:text-ink transition-colors"
+                >
+                  {tracks[trackId].meta.shortName}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-6 py-12 flex flex-col gap-10">
+      <main className="max-w-4xl mx-auto px-6 pt-4 pb-24 md:pb-12 flex flex-col gap-10">
+        <Breadcrumb items={[{ label: "Start", href: "/" }, { label: "Kapacitetsöversikt" }]} />
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-medium text-ink">Kapacitetsöversikt</h1>
           <p className="text-sm text-muted leading-relaxed max-w-xl">

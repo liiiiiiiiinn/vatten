@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Logo from "@/components/Logo";
 import ProgressBar from "@/components/ProgressBar";
+import TopNavLinks from "@/components/TopNavLinks";
+import Breadcrumb from "@/components/Breadcrumb";
 import { getTrack, isValidTrack } from "@/data/playbook";
 import { useAnswers, useChecks, useDoneSteps } from "@/lib/storage";
 
@@ -39,24 +41,34 @@ export default function GuideOverviewPage({
       <header className="border-b border-line">
         <div className="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
           <Logo showSubtitle={false} />
-          <div className="flex items-center gap-4">
-            <Link
-              href="/dashboard"
-              className="text-sm text-muted hover:text-ink transition-colors"
-            >
-              Kapacitetsöversikt →
-            </Link>
-            <Link
-              href={`/export/${meta.id}`}
-              className="text-sm text-muted hover:text-ink transition-colors"
-            >
-              Exportvy →
-            </Link>
+          <div className="flex items-center gap-6">
+            <TopNavLinks />
+            <div className="flex items-center gap-4">
+              <Link
+                href="/dashboard"
+                className="text-sm text-muted hover:text-ink transition-colors"
+              >
+                Kapacitetsöversikt →
+              </Link>
+              <Link
+                href={`/export/${meta.id}`}
+                className="text-sm text-muted hover:text-ink transition-colors"
+              >
+                Exportvy →
+              </Link>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-6 py-12 flex flex-col gap-8">
+      <main className="max-w-3xl mx-auto px-6 pt-4 pb-24 md:pb-12 flex flex-col gap-8">
+        <Breadcrumb
+          items={[
+            { label: "Start", href: "/" },
+            { label: "Guide", href: "/guide/etablera" },
+            { label: meta.shortName },
+          ]}
+        />
         <div className="flex flex-col gap-2">
           <span className="text-xs font-medium" style={{ color: meta.color }}>
             Spår {meta.letter}

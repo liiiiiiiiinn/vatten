@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
+import Breadcrumb from "@/components/Breadcrumb";
 import AreaIcon from "@/components/AreaIcon";
 import { assessmentAreas, countAnswered } from "@/data/assessment";
 import { useAssessmentAnswers } from "@/lib/storage";
@@ -25,7 +26,10 @@ export default function AssessOverviewPage() {
         <Navbar backHref="/" />
 
         <main className="max-w-3xl mx-auto px-6 pb-24">
-          <div className="text-center pt-12">
+          <div className="pt-4">
+            <Breadcrumb items={[{ label: "Start", href: "/" }, { label: "Bedömning" }]} />
+          </div>
+          <div className="text-center pt-8">
             <h1 className="text-[28px] font-medium text-ink">
               Bedöm er förmåga
             </h1>

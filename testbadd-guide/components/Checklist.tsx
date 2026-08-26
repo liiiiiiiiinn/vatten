@@ -33,7 +33,9 @@ export default function Checklist({ items, checked, onToggle, color }: Checklist
                 className="sr-only peer"
               />
               <span
-                className="mt-0.5 h-4 w-4 shrink-0 rounded-[3px] border flex items-center justify-center transition-colors"
+                className={`mt-0.5 h-4 w-4 shrink-0 rounded-[3px] border flex items-center justify-center transition-colors ${
+                  isChecked ? "checkbox-pop" : ""
+                }`}
                 style={{
                   borderColor: isChecked ? color : "rgba(0,0,0,0.25)",
                   backgroundColor: isChecked ? color : "transparent",
@@ -48,6 +50,11 @@ export default function Checklist({ items, checked, onToggle, color }: Checklist
                       strokeWidth="1.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                      style={{
+                        strokeDasharray: 12,
+                        strokeDashoffset: 12,
+                        animation: "draw-check 0.3s ease-out forwards",
+                      }}
                     />
                   </svg>
                 )}

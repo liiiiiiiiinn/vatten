@@ -5,6 +5,7 @@ import Link from "next/link";
 import { TrendingUp, Target } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
+import Breadcrumb from "@/components/Breadcrumb";
 import RadarChart from "@/components/RadarChart";
 import { assessmentAreas } from "@/data/assessment";
 import { tracks } from "@/data/playbook";
@@ -30,7 +31,7 @@ export default function AssessResultPage() {
   const { snapshots, addSnapshot } = useAssessmentSnapshots();
   const [showToast, setShowToast] = useState(false);
   const [showCompare, setShowCompare] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
 
   const scores = computeAllScores(answers);
   const scoredValues = assessmentAreas
@@ -51,12 +52,13 @@ export default function AssessResultPage() {
   const recommended = recommendTracks(overallAvg, scores.infrastruktur, scores.metoder);
 
   function handleSaveSnapshot() {
-    setSaving(true);
+    setSaveState("saving");
     setTimeout(() => {
       addSnapshot(scores);
-      setSaving(false);
+      setSaveState("saved");
       setShowToast(true);
-      setTimeout(() => setShowToast(false), 3000);
+      setTimeout(() => setShowToast(false), 2500);
+      setTimeout(() => setSaveState("idle"), 1000);
     }, 500);
   }
 
@@ -72,7 +74,16 @@ export default function AssessResultPage() {
         <Navbar backHref="/assess" />
 
         <main className="max-w-[700px] mx-auto px-6 pb-24">
-          <div className="text-center pt-10">
+          <div className="pt-4">
+            <Breadcrumb
+              items={[
+                { label: "Start", href: "/" },
+                { label: "Bedömning", href: "/assess" },
+                { label: "Resultat" },
+              ]}
+            />
+          </div>
+          <div className="text-center pt-6">
             <h1 className="text-[28px] font-medium text-ink">Er förmågeprofil</h1>
             <p className="text-[13px] text-muted mt-1">Bedömning genomförd {today}</p>
           </div>
@@ -168,10 +179,17 @@ export default function AssessResultPage() {
           <div className="flex flex-col items-center gap-3 mt-10">
             <button
               onClick={handleSaveSnapshot}
-              disabled={saving}
-              className="text-sm font-medium rounded-[10px] px-6 py-3 border border-line bg-white text-ink hover:border-ink transition-colors disabled:opacity-60"
+              disabled={saveState !== "idle"}
+              className="inline-flex items-center gap-2 text-sm font-medium rounded-[10px] px-6 py-3 border border-line bg-white text-ink hover:border-ink transition-colors disabled:opacity-70"
             >
-              {saving ? "Sparar..." : "Spara denna mätning"}
+              {saveState === "saving" && (
+                <span className="h-3.5 w-3.5 rounded-full border-2 border-line border-t-ink animate-spin" />
+              )}
+              {saveState === "saving"
+                ? "Sparar..."
+                : saveState === "saved"
+                ? "Sparat ✓"
+                : "Spara denna mätning"}
             </button>
             {snapshots.length > 0 && (
               <button

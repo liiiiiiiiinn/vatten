@@ -71,7 +71,9 @@ export default function MeasurementAreas({
                                 onClick={() => onRate(globalIndex, value)}
                                 title={RATING_LABELS[value]}
                                 aria-pressed={isSelected}
-                                className="h-6 w-6 rounded-full border text-[11px] font-medium transition-colors flex items-center justify-center"
+                                className={`h-6 w-6 rounded-full border text-[11px] font-medium transition-all duration-150 flex items-center justify-center hover:scale-110 ${
+                                  isSelected ? "rating-pop" : ""
+                                }`}
                                 style={{
                                   borderColor: isSelected
                                     ? color

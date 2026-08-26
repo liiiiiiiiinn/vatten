@@ -3,6 +3,7 @@ import type {
   AssessmentArea,
   AssessmentAreaId,
   AssessmentQuestion,
+  CapacityAreaId,
 } from "@/lib/types";
 
 function rating(
@@ -205,6 +206,22 @@ export function isQuestionAnswered(
   if (!answer) return false;
   if (question.type === "rating") return typeof answer.rating === "number";
   return !!answer.yesno;
+}
+
+/**
+ * Metodstödets kapacitetsområden (från playbook.ts) mappade mot
+ * förmågebedömningens områden — samma fyra förmågor, olika id/namn
+ * ("population" i metodstödet är "manniskor" i bedömningen).
+ */
+const CAPACITY_TO_ASSESSMENT: Record<CapacityAreaId, AssessmentAreaId> = {
+  infrastruktur: "infrastruktur",
+  metoder: "metoder",
+  population: "manniskor",
+  forvaltning: "forvaltning",
+};
+
+export function assessmentAreaForCapacity(capacityArea: CapacityAreaId): AssessmentArea {
+  return getAssessmentArea(CAPACITY_TO_ASSESSMENT[capacityArea])!;
 }
 
 export function countAnswered(

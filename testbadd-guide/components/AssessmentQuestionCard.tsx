@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { AssessmentAnswer, AssessmentArea, AssessmentQuestion, YesNoValue } from "@/lib/types";
+import ConfettiBurst from "./ConfettiBurst";
 
 const YES_NO_OPTIONS: { value: YesNoValue; label: string }[] = [
   { value: "ja", label: "Ja" },
@@ -28,6 +29,8 @@ export default function AssessmentQuestionCard({
   const savingTimer = useRef<ReturnType<typeof setTimeout>>();
   const savedTimer = useRef<ReturnType<typeof setTimeout>>();
   const commentDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const [burstValue, setBurstValue] = useState<number | null>(null);
+  const burstTimer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
     setComment(answer?.comment ?? "");
@@ -38,6 +41,7 @@ export default function AssessmentQuestionCard({
       clearTimeout(savingTimer.current);
       clearTimeout(savedTimer.current);
       clearTimeout(commentDebounce.current);
+      clearTimeout(burstTimer.current);
     };
   }, []);
 
@@ -52,8 +56,14 @@ export default function AssessmentQuestionCard({
   }
 
   function handleRating(value: number) {
-    onChange({ rating: answer?.rating === value ? undefined : value });
+    const wasSelected = answer?.rating === value;
+    onChange({ rating: wasSelected ? undefined : value });
     flashSaved();
+    if (!wasSelected) {
+      clearTimeout(burstTimer.current);
+      setBurstValue(value);
+      burstTimer.current = setTimeout(() => setBurstValue(null), 500);
+    }
   }
 
   function handleYesNo(value: YesNoValue) {
@@ -95,7 +105,7 @@ export default function AssessmentQuestionCard({
                   key={value}
                   type="button"
                   onClick={() => handleRating(value)}
-                  className={`rounded-[10px] py-4 px-3 text-center transition-transform duration-150 hover:scale-[1.02] ${
+                  className={`relative rounded-[10px] py-4 px-3 text-center transition-transform duration-150 hover:scale-[1.02] ${
                     isSelected ? "rating-pop" : ""
                   }`}
                   style={{
@@ -105,6 +115,7 @@ export default function AssessmentQuestionCard({
                   }}
                 >
                   <span className="text-xl font-medium">{value}</span>
+                  {burstValue === value && <ConfettiBurst color={area.color} />}
                 </button>
               );
             })}
