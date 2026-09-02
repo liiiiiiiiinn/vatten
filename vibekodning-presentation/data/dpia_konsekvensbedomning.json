@@ -1,0 +1,135 @@
+{
+  "_beskrivning": "Sammanställning av Konsekvensbedomning_FormAI_Skapa (2026-06-18 + tillägg 2026-08-31) och Troskelanalys_FormAI_Skapa (2026-06-18). Formuleringstext utelämnad (generiska GDPR-anvisningar); endast projektspecifikt innehåll medtaget.",
+
+  "roller_ansvar": {
+    "personuppgiftsansvarig": "Stadsbyggnadsnämnden, Helsingborgs stad. Stadsbyggnadsnämnden är personuppgiftsansvarig för plattformen FormA(I)/Skapa som sådan. Varje nämnd som bygger och driftsätter en egen applikation i plattformen är personuppgiftsansvarig för den behandling som sker i den applikationen.",
+    "dataskyddsombud": {"organisation": "DirSys AB", "kontaktperson": "Madhusha Silva", "adress": "Andra långgatan 46, 413 27 Göteborg", "telefon": "0724-027034", "epost": "dataskyddsombud@helsingborg.se"},
+    "ansvarig_for_dpia": "Andreas Gunnarsson, plattformsansvarig för FormA(I), Stadsbyggnadsförvaltningen — ansvarar för genomförande och innehåll. Uppföljning sker tillsammans med dataskyddssamordnare och informationssäkerhetsansvarig.",
+    "roller_i_arbetet": "Verksamhetsrepresentant och plattformsansvarig (Stadsbyggnadsförvaltningen), informationssäkerhetsansvarig, dataskyddssamordnare samt IT. OBS: underlaget är framtaget av plattformsansvarig — övriga roller bekräftar sin medverkan innan konsekvensbedömningen fastställs (ej bekräftat ännu)."
+  },
+
+  "planerad_behandling": {
+    "overgripande": "FormA(I)/Skapa är Helsingborgs stads egenutvecklade plattform för att ta fram interna verksamhetsverktyg med hjälp av generativ AI. En medarbetare beskriver i text vilket stöd verksamheten behöver, varpå plattformen genererar, kör och driftsätter en färdig webbapplikation med egen adress, eget datalager och inloggning med stadens konto. Plattformen innehåller även transkribering av ljud och möten, bildgenerering samt en AI-baserad felrättningsfunktion.",
+    "personuppgifter_tre_led": [
+      "1. Plattformens drift — inloggningsuppgift (e-postadress @helsingborg.se), lämnat samtycke, händelselogg samt de texter (prompter) medarbetaren skriver.",
+      "2. De verktyg som byggs — varje applikation får ett eget, isolerat datalager där verksamheten kan registrera uppgifter om exempelvis invånare, brukare, elever eller anställda.",
+      "3. Transkribering — ljud och text från möten, som kan innehålla uppgifter om deltagare och tredje part."
+    ],
+    "avgransning": "Denna konsekvensbedömning avser plattformen och dess gemensamma funktioner. Enskilda applikationer som utgör en egen personuppgiftsbehandling bedöms separat av respektive personuppgiftsansvarig nämnd.",
+    "bakgrund": "Verksamheterna har återkommande behov av små digitala stöd — register, checklistor, formulär, uppföljning — som är för små för att upphandlas som system men i dag löses med kalkylblad, papper eller manuella rutiner. Externa AI-byggverktyg på marknaden (t.ex. Lovable, Bolt) förutsätter att stadens uppgifter lämnas till en extern molntjänst utan stadens kontroll. FormA(I) togs fram för att ge samma möjlighet under stadens egen tekniska och rättsliga kontroll: känsligt material stannar på stadens egen server, och all modellanvändning passerar en gemensam styrpunkt där dataklassningen avgör vilken modell som får anropas.",
+    "sammanhang": {
+      "text": "Behandlingen är både ny och innovativ. Generativ AI används för att skapa programkod som sedan körs i stadens miljö, vilket saknar direkt motsvarighet i tidigare verksamhetssystem.",
+      "sarskilda_forhallanden": [
+        "Resultatet är inte förutsägbart på samma sätt som i ett upphandlat system. Två likalydande beskrivningar kan ge olika resultat, vilket ställer krav på granskning innan publicering.",
+        "Medarbetare utan systemutvecklarbakgrund skapar system som hanterar uppgifter om andra personer. Det förutsätter tydliga spärrar i plattformen, inte enbart instruktioner.",
+        "Behandlingen kan uppfattas som oförutsägbar av de registrerade, som normalt inte känner till att ett verktyg byggts med AI-stöd."
+      ],
+      "piloten": "Plattformen är i piloten begränsad till testdata. Skarpa personuppgifter införs först efter att denna konsekvensbedömning är genomförd och godkänd."
+    }
+  },
+
+  "omfattning": {
+    "antal_individer": "Plattformens egen behandling: i piloten ett trettiotal medarbetare. Vid fullt införande kan samtliga medarbetare i staden bli användare, dvs flera tusen personer. Applikationernas behandling: bestäms av respektive applikation och bedöms per app — kan omfatta allt från ett fåtal handläggare till ett stort antal invånare.",
+    "sarskild_kategori": "Samtliga användare av plattformen är anställda och därmed i beroendeställning till arbetsgivaren — de utgör en sårbar kategori i dataskyddsförordningens mening. Känsliga personuppgifter enligt artikel 9 behandlas inte i piloten. Vid skarp drift kan sådana uppgifter förekomma i transkriberat material och i applikationer i den säkra banan.",
+    "total_mangd": "Plattformen: begränsad mängd per användare (inloggningsuppgift, samtycke, händelselogg, texter). Volymen växer med antalet användare och loggarnas lagringstid. Applikationerna: varierar kraftigt, ett eget datalager per app gör mängden avgränsbar. Transkribering: hela mötesinspelningar kan innehålla stora mängder ostrukturerad text.",
+    "kategorier": "Plattformen: fyra kategorier — identitetsuppgift (e-postadress), samtycke, teknisk händelselogg (tidpunkt, anrop, modellval, kostnad) samt fritext som användaren själv skriver in. Applikationerna: antalet kategorier bestäms av respektive applikation och dokumenteras separat."
+  },
+
+  "geografisk_omfattning": {
+    "text": "Plattformen, den lokala språkmodellen, transkriberingen, applikationerna och deras datalager körs på stadens egen server hos Elastx AB i Sverige. Inloggningsskydd och krypterad tunnel tillhandahålls av Cloudflare, Inc., vars tjänst är global och innebär att trafik- och inloggningsmetadata kan behandlas utanför EU/EES. Molnbaserade språkmodeller anropas i EU-region respektive på leverantörens infrastruktur.",
+    "viktig_notering": "DENNA FORMULERING ANGER ELASTX AB SOM SERVERPLATS — vilket är i direkt konflikt med Docker-specens uppgift att linjen beslutat om on-prem-drift. Se öppna_beslut.json, post onprem-vs-moln, för den fulla motsägelsen.",
+    "tredjelandsoverforing": {
+      "forekommer": true,
+      "text": "Ja, för en avgränsad del av behandlingen. Plattformens dataklassning styr vilken modell som får anropas: Klass 'personuppgift' och 'känslig' — endast den lokala modellen, ingen tredjelandsöverföring. Klass 'intern' — lokal modell eller molnmodell i EU-region. Klass 'öppen' — får dessutom anropa en molnmodell som i nuläget körs på leverantörens infrastruktur utanför EU/EES (USA); förutsätter att materialet inte innehåller personuppgifter. Vid oklassat eller osäkert material väljer plattformen automatiskt den mest restriktiva nivån.",
+      "att_atgarda": [
+        "Överföringsgrund för leverantörer utanför EU/EES ska dokumenteras och kontrolleras",
+        "Den faktiska regionen för EU-molnmodellen ska verifieras mot gatewayens konfiguration",
+        "Cloudflares behandling av metadata ska beskrivas i registerförteckningen"
+      ]
+    }
+  },
+
+  "nodvandiga_tillgangar": {
+    "resurser": [
+      "Server med grafikkort (GPU) hos Elastx AB i Sverige, där hela plattformen körs (se notering om motsägelse ovan)",
+      "Lokal språkmodell (öppen licens) som körs på stadens egen GPU",
+      "Lokal taligenkänningsmodell, svensktränad, som körs på samma server",
+      "Molnbaserade språkmodeller och bildmodell — endast för material klassat som öppet eller internt",
+      "Cloudflare för inloggningsskydd och krypterad tunnel; ingen port öppen direkt mot internet",
+      "Databas för plattformens egna uppgifter och loggar, samt separat datalager per byggd applikation",
+      "Personella resurser: plattformsansvarig, byggcoach, applikationsgranskare, dataskyddsadministratör"
+    ]
+  },
+
+  "lagring_och_radering": {
+    "nulage": "Plattformens uppgifter (inloggning, samtycke, händelselogg, prompter) lagras i plattformens databas på stadens server. Applikationernas uppgifter lagras i ett eget datalager per applikation — raderas med applikationen. Ljudfiler och transkript lagras i plattformen tills användaren tar bort dem.",
+    "att_atgarda": "Gallringsfrister är ännu inte fastställda. Lagringstid för händelselogg, prompter, ljudfiler och transkript ska beslutas inom ramen för denna konsekvensbedömning, dokumenteras i dokumenthanteringsplanen och därefter genomföras automatiskt. Utgångspunkt: händelselogg och prompter bör gallras efter kort tid eftersom de kan innehålla fritext, medan applikationernas egna uppgifter följer gallringsfristen för respektive verksamhets behandling. Uppgifter i allmänna handlingar får inte gallras i strid med arkivlagen."
+  },
+
+  "personuppgiftsansvar_fordelning": {
+    "eget_gemensamt": "Gemensamt personuppgiftsansvar bedöms inte föreligga. Stadsbyggnadsnämnden är ansvarig för plattformen. När en annan nämnd bygger en egen applikation blir den nämnden ansvarig för sin egen behandling — ansvaret är alltså delat mellan behandlingar, inte gemensamt för samma behandling. Om plattformen görs stadsövergripande ska ansvarsfördelningen prövas på nytt."
+  },
+
+  "personuppgiftsbitraden": {
+    "lista": [
+      {"namn": "Elastx AB", "roll": "Drift av server och GPU (Sverige)", "notering": "Relevans beror på utfallet av on-prem/moln-beslutet"},
+      {"namn": "Cloudflare, Inc.", "roll": "Inloggningsskydd och krypterad tunnel"},
+      {"namn": "Leverantör av molnbaserad språkmodell i EU-region", "roll": "Modellanrop för klass 'intern'"},
+      {"namn": "Leverantör av molnbaserad språkmodell utanför EU/EES", "roll": "Endast för klassen öppen"}
+    ],
+    "att_atgarda": "Befintliga biträdesavtal ska inventeras och kontrolleras mot behandlingen, och saknade avtal tecknas, innan skarpa personuppgifter införs. Detaljtabellen med org.nr, land, kategorier av personuppgifter och ändamål per biträde är tom (se väntande punkt i öppna_beslut.json)."
+  },
+
+  "riskbedomning_sammanfattning": {
+    "underlag": "Den riskanalys för informationssäkerhet som genomförts tillsammans med stadens informationssäkerhetsfunktion samt en extern säkerhetsgranskning av plattformen i augusti 2026 (se riskanalys_sakerhet.json för fullständig detalj).",
+    "huvudsakliga_risker_kortversion": [
+      "1. Personuppgifter förs in i material som klassats som öppet och skickas till en molnmodell. Åtgärd: automatisk klassning, restriktivaste nivå vid osäkerhet, spärr i gatewayen, integritetsvakt.",
+      "2. En AI-genererad applikation innehåller en säkerhetsbrist som exponerar uppgifter. Åtgärd: kodsäkerhetsgranskning, isolerat datalager per applikation, sandlåda utan utgående nätverk.",
+      "3. Obehörig åtkomst till administrativa funktioner. Åtgärd: behörighetskontroll åtgärdad och verifierad, särskild roll för dataskyddsfunktioner.",
+      "4. Loggar och prompter sparas för länge. Åtgärd: gallringsfrister ska fastställas — kvarstår.",
+      "5. Beroende av en enskild nyckelperson. Åtgärd: andra person med full driftbehörighet ska tillsättas — kvarstår.",
+      "6. Felaktigt AI-genererat innehåll används i handläggning. Åtgärd: mänsklig granskning krävs, plattformen fattar inga beslut."
+    ],
+    "slutsats": "Efter genomförda åtgärder bedöms ingen kvarstående risk vara hög. Riskvärdena fastställs i riskhanteringsmallen innan konsekvensbedömningen godkänns (ej fastställt ännu — se öppna_beslut.json)."
+  },
+
+  "forhandssamrad_imy": {
+    "bedomning": "Förhandssamråd med Integritetsskyddsmyndigheten bedöms inte krävas, eftersom ingen kvarstående risk efter riskreducerande åtgärder bedöms vara hög.",
+    "villkor": "Bedömningen fastställs slutligt när riskvärdena är satta och dataskyddsombudets utlåtande inhämtat (ej gjort ännu)."
+  },
+
+  "sammantagen_bedomning": {
+    "forslag": "Behandlingen bedöms kunna genomföras, under förutsättning att följande är på plats innan skarpa personuppgifter införs:",
+    "villkor": [
+      "1. Gallringsfrister fastställda och automatisk gallring i drift.",
+      "2. Personuppgiftsbiträdesavtal inventerade, kontrollerade och vid behov tecknade, inklusive överföringsgrund för leverantörer utanför EU/EES.",
+      "3. Regionen för de molnbaserade modellerna verifierad mot gatewayens konfiguration.",
+      "4. Publicerad information till medarbetarna om behandlingen, inklusive vad loggarna används till.",
+      "5. En andra person med full driftbehörighet tillsatt.",
+      "6. Rutin för säkerhetskopiering och återläsning dokumenterad och provad.",
+      "7. Riskvärdena fastställda i riskhanteringsmallen och dataskyddsombudets utlåtande inhämtat."
+    ],
+    "under_piloten": "Under piloten, med enbart testdata, bedöms behandlingen kunna fortsätta utan ytterligare åtgärder.",
+    "status": "Detta är ETT FÖRSLAG till bedömning — inte ännu fastställt av den personuppgiftsansvarige (se öppna_beslut.json, post dpia-godkannande)."
+  },
+
+  "genomforande_ansvar": {
+    "text": "Plattformsansvarig ansvarar för att de tekniska åtgärderna genomförs och för att rapportera status till den personuppgiftsansvarige. Dataskyddssamordnaren ansvarar för gallringsfrister, biträdesavtal och information till de registrerade. Kvarstående risker ägs av den personuppgiftsansvarige nämnden. För att åtgärderna ska kunna genomföras och upprätthållas över tid förutsätts att den supportorganisation som beskrivs i separat underlag bemannas."
+  },
+
+  "troskelanalys_sammanfattning": {
+    "datum": "2026-06-18",
+    "ansvarig": "Andreas Gunnarsson, plattformsansvarig för FormA(I), Stadsbyggnadsförvaltningen",
+    "slutsats": "JA — bedöms finnas ett behov av att genomföra en konsekvensbedömning.",
+    "kriterier_uppfyllda": [
+      "Nr 4, känsliga eller mycket personliga uppgifter: kan förekomma i transkriberat material och i applikationer i den säkra banan.",
+      "Nr 5, stor omfattning: gäller vid fullt införande, inte under piloten.",
+      "Nr 7, sårbara registrerade: anställda i beroendeställning, samt brukare, elever och barn i verksamheternas applikationer.",
+      "Nr 8, ny teknik: generativ AI, både som byggverktyg och som funktion i det som byggs."
+    ],
+    "antal_uppfyllda_av_9": "4 av 9 IMY-kriterier",
+    "kriterium_ej_uppfyllt": "Kriterium 3 (systematisk övervakning) bedöms som EJ uppfyllt: plattformen för driftloggar över anrop och prompter, men syftet är felsökning, säkerhet och kostnadsuppföljning — inte att följa enskilda medarbetare. Loggningens omfattning och gallring bör ändå beskrivas i konsekvensbedömningen.",
+    "omfattning_dpia": "Konsekvensbedömningen bör omfatta plattformen som helhet, särskilt: dataklassningens styrning av modellval, den lokala modellens isolering, loggning och gallring, transkriberingen samt granskningen av de applikationer som byggs. Enskilda applikationer med egen personuppgiftsbehandling bedöms separat av respektive personuppgiftsansvarig nämnd.",
+    "under_piloten": "Under piloten behandlas endast testdata. Konsekvensbedömningen ska vara genomförd och godkänd innan skarpa personuppgifter införs."
+  }
+}

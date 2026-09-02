@@ -1,0 +1,131 @@
+{
+  "_beskrivning": "Samtliga öppna beslut, väntande punkter och preliminära bedömningar i underlaget. Statusfärger: öppet_beslut=orange/varningstriangel, väntar_på_input=grå/streckad platshållare, preliminär=ljusblå. Renderas konsekvent oavsett var på sajten de dyker upp. ALDRIG fyll i ett svar här som inte finns explicit i källmaterialet.",
+
+  "poster": [
+    {
+      "id": "onprem-vs-moln",
+      "typ": "öppet_beslut",
+      "allvarlighet": "hög",
+      "titel": "On-prem eller moln — och vilket dokument stämmer?",
+      "beskrivning": "Underlaget innehåller tre olika besked om var FormA(I) ska driftas, och de motsäger varandra på ett sätt som går längre än en teknisk detalj:\n\n1. Docker-tjänster-specen (2026-06-29) anger att linjen redan beslutat att driva allt on-prem, och att FormA(I) flyttats bort från en tidigare Elastx-plan.\n\n2. AI-hårdvaruspecen (2026-09-02, den senaste av dokumenten) presenterar fortfarande en molnlösning hos Elastx som ett jämbördigt alternativ att offerera, sida vid sida med on-prem.\n\n3. Konsekvensbedömningen/DPIA:n (2026-06-18 + tillägg 2026-08-31) är skriven med utgångspunkten att servern faktiskt körs hos Elastx AB i Sverige — detta är inte en gammal, övergiven uppgift utan en aktiv del av det juridiska underlag som ska godkännas av dataskyddsombudet.\n\nFrågan är avstämd med projektgruppen (2 sep 2026) och bekräftat fortsatt öppen — det finns inget fattat beslut att luta sig mot.",
+      "konsekvenser": [
+        "Kostnad: on-prem (1 server) ≈ 415–560 tkr initial investering, TCO 36 mån ≈ 455–620 tkr. On-prem (2 servrar) ≈ 565–760 tkr initial, TCO ≈ 630–840 tkr. Moln (Elastx, 48GB GPU) ≈ 0 kr initial, TCO 36 mån ≈ 940–1090 tkr.",
+        "Juridik: om on-prem blir det faktiska beslutet måste DPIA:ns avsnitt om geografisk omfattning, tredjelandsöverföring och personuppgiftsbiträden (Elastx, Cloudflare) skrivas om i grunden — inte bara uppdateras marginellt.",
+        "Tid: oavsett val krävs en formell offert innan investeringen kan genomföras, vilket tar tid utöver projektets tidsram (slutleverans 2026-09-25)."
+      ],
+      "koppladeSidor": ["spar-4-teknik-support", "spar-2-mojligheter-risker", "rekommendation"],
+      "ägare": null,
+      "deadline": null,
+      "status_text": "Ej avgjort"
+    },
+    {
+      "id": "mandat-beslutsforum",
+      "typ": "öppet_beslut",
+      "allvarlighet": "hög",
+      "titel": "Vad ska det aktuella forumet ta ställning till?",
+      "beskrivning": "Projektupplägget skriver självt ett frågetecken efter den funktionella ledningsgruppens fjärde uppgift: 'Fatta beslut (?)'. Samtidigt anger uppdragsbeskrivningens avgränsningar att 'beslut om införande och eventuella investeringar fattas i ordinarie linje' — inte nödvändigtvis av det forum som tar emot rekommendationen.",
+      "konsekvenser": [
+        "Om oklart vid presentationstillfället: formulera rekommendationssidan som underlag för godkännande att gå vidare till linjen, inte som ett formellt beslutstillfälle i sig."
+      ],
+      "koppladeSidor": ["rekommendation"],
+      "ägare": null,
+      "deadline": "innan presentationstillfället",
+      "status_text": "Ej avgjort"
+    },
+    {
+      "id": "finansieringsmodell",
+      "typ": "öppet_beslut",
+      "allvarlighet": "medel",
+      "titel": "Hållbar finansieringsmodell vid skalning",
+      "beskrivning": "Stadsbyggnadsförvaltningen bär idag hela kostnaden för en plattform som lägesbilden visar att minst fem förvaltningar har behov av. Ingen modell finns för hur kostnaden fördelas när fler förvaltningar ansluter sig och bemanningen växer enligt Steg 2/3.",
+      "konsekvenser": [
+        "Måste vara löst innan Steg 2 (bredare införande över förvaltningar) — annars ligger kostnadsansvaret fel i förhållande till vem som får nyttan."
+      ],
+      "koppladeSidor": ["spar-4-teknik-support", "rekommendation"],
+      "ägare": null,
+      "deadline": "innan Steg 2",
+      "status_text": "Ej avgjort"
+    },
+    {
+      "id": "dso-rekommendationer",
+      "typ": "väntar_på_input",
+      "allvarlighet": "medel",
+      "titel": "Dataskyddsombudets rekommendationer",
+      "beskrivning": "DPIA:ns tabell för dataskyddsombudets rekommendationer (post 001–003) är tom. Ska fyllas i av dataskyddsombudet (DirSys AB, Madhusha Silva) innan konsekvensbedömningen fastställs.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Väntar på dataskyddsombudet"
+    },
+    {
+      "id": "kvarstaende-risker",
+      "typ": "väntar_på_input",
+      "allvarlighet": "medel",
+      "titel": "Kvarstående höga risker efter åtgärd",
+      "beskrivning": "Tabellen för kvarstående höga risker (avsnitt 6.1 i konsekvensbedömningen) är tom. Riskvärdena ska fastställas formellt i riskhanteringsmallen innan DPIA:n godkänns. Förslaget i sammanfattningen är att ingen kvarstående risk bedöms hög, men det är ännu inte formellt fastställt.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Väntar på formellt fastställande"
+    },
+    {
+      "id": "andamalstabell-dpia",
+      "typ": "väntar_på_input",
+      "allvarlighet": "medel",
+      "titel": "Behandlingens ändamål (DPIA 3.4)",
+      "beskrivning": "Tabellen som ska beskriva syftet/ändamålet med behandlingen, noggrant och utförligt per ändamål, samt det avsedda utfallet för de registrerade, är helt tom i DPIA:n. Detta är grundläggande för att senare kunna bedöma nödvändighet och proportionalitet.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Ej ifylld"
+    },
+    {
+      "id": "personuppgiftskategorier-dpia",
+      "typ": "väntar_på_input",
+      "allvarlighet": "låg",
+      "titel": "Kategorier av personuppgifter (DPIA 3.1.1)",
+      "beskrivning": "Tabellen för att markera vilka kategorier av personuppgifter (känsliga enligt artikel 9, lagöverträdelser enligt artikel 10, extra skyddsvärda) som behandlas är tom.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Ej ifylld"
+    },
+    {
+      "id": "personuppgiftsansvarig-checkbox",
+      "typ": "väntar_på_input",
+      "allvarlighet": "låg",
+      "titel": "Formell markering av personuppgiftsansvarig nämnd (DPIA 3.7.1)",
+      "beskrivning": "Checkboxtabellen där en nämnd ska kryssas som personuppgiftsansvarig (eget eller gemensamt ansvar) är tom, trots att löptexten anger Stadsbyggnadsnämnden.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Ej ifylld"
+    },
+    {
+      "id": "bitraden-detaljtabell",
+      "typ": "väntar_på_input",
+      "allvarlighet": "medel",
+      "titel": "Personuppgiftsbiträden i detalj (DPIA 3.7.2)",
+      "beskrivning": "Detaljtabellen med organisationsnummer, land för verksamhetsställe, kategorier av personuppgifter och ändamål per personuppgiftsbiträde är tom — endast en sammanfattande lista i löptext finns (Elastx AB, Cloudflare Inc., molnmodell-leverantörer). Detta hänger ihop med on-prem/moln-frågan ovan, eftersom Elastx som biträde bara är relevant om moln-alternativet väljs.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Ej ifylld"
+    },
+    {
+      "id": "ovriga-mottagare",
+      "typ": "väntar_på_input",
+      "allvarlighet": "låg",
+      "titel": "Övriga mottagare av personuppgifter (DPIA 3.7.2)",
+      "beskrivning": "Tabellen för övriga mottagare (t.ex. andra myndigheter) som inte är personuppgiftsbiträden är tom.",
+      "koppladeSidor": ["spar-2-mojligheter-risker"],
+      "status_text": "Ej ifylld"
+    },
+    {
+      "id": "steg2-bemanning",
+      "typ": "preliminär",
+      "allvarlighet": "medel",
+      "titel": "Bemanningssiffror för Steg 2 och 3",
+      "beskrivning": "Supportbemanningsunderlaget anger självt: 'Bemanningssiffrorna är en bedömning, inte en mätning.' Plattformen är driftsatt men ännu inte använd i skala av testmedlemmar, så det finns ingen uppmätt frågevolym att räkna på.",
+      "koppladeSidor": ["spar-4-teknik-support"],
+      "status_text": "Ska följas upp efter tre månaders pilot och justeras"
+    },
+    {
+      "id": "dpia-godkannande",
+      "typ": "preliminär",
+      "allvarlighet": "hög",
+      "titel": "Konsekvensbedömningens slutliga fastställande",
+      "beskrivning": "Den sammantagna bedömningen ('behandlingen bedöms kunna genomföras, under förutsättning att...') är ett förslag till bedömning som ska fastställas av den personuppgiftsansvarige — inte ett redan fastställt beslut.",
+      "koppladeSidor": ["spar-2-mojligheter-risker", "rekommendation"],
+      "status_text": "Väntar på formellt fastställande av personuppgiftsansvarig"
+    }
+  ]
+}

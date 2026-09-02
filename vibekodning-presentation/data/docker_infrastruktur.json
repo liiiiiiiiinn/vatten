@@ -1,0 +1,189 @@
+{
+  "_beskrivning": "Fullständig data från Behovsspecifikation - Docker-tjänster (2026-06-29) och live-avläsning i AI-hårdvaruspecen (2026-09-02).",
+
+  "tillvaxt": {
+    "matpunkter": [
+      {"datum": "2026-04-23", "compose_projekt": 11, "containrar": 30, "images_gb": null, "volymer_gb": null, "ram_idle_gib": 10, "gpu_containrar": null, "subdomaner": null},
+      {"datum": "2026-06-29", "compose_projekt": 21, "containrar": 47, "images_gb": 126, "volymer_gb": 28.8, "ram_idle_gib": 13, "gpu_containrar": 5, "subdomaner": null},
+      {"datum": "2026-09-02", "compose_projekt": 30, "containrar": 67, "images_gb": 105.8, "volymer_gb": 56.7, "ram_idle_gib": 18, "gpu_containrar": 6, "subdomaner": "45 + catch-all"}
+    ],
+    "detaljer_090226": {"kor": 63, "stoppade": 4, "images_antal": 85, "volymer_antal": 33},
+    "prognos": "80–100 containrar inom 12 månader (inte dagens 67)",
+    "kommentar": "Antalet containrar har mer än dubblerats på fyra månader."
+  },
+
+  "gpu_behov": {
+    "gpu_containrar_idag": [
+      {"container": "ollama", "anvandning": "Lokal LLM-inferens", "vram_idag": "delar 12 GB"},
+      {"container": "fooocus", "anvandning": "Bildgenerering (SDXL)", "vram_idag": "delar 12 GB, 7,5 GiB RAM"},
+      {"container": "whisper-webui", "anvandning": "Transkribering", "vram_idag": "delar 12 GB"},
+      {"container": "jarvis-stt", "anvandning": "Whisper på CUDA", "vram_idag": "delar 12 GB"},
+      {"container": "hplus-insiktsmotor", "anvandning": "Embeddings / RAG", "vram_idag": "delar 12 GB"},
+      {"container": "skaparen-backend", "anvandning": "AI-assistentbygge", "vram_idag": "delar 12 GB"}
+    ],
+    "nuvarande_kort": "NVIDIA GeForce RTX 3060, 12 GB VRAM, konsumentklass, delas mellan sex tjänster, saknar ECC",
+    "anvandning_vid_avlasning": "4 GB av 12 GB — men det beror på att endast små modeller (Ollama-modeller totalt 7,8 GB på disk) kan köras alls",
+    "vram_behov_tabell": [
+      {"last": "LLM i produktionsklass (70B, 4-bitars kvantisering) laddad permanent", "vram": "40–48 GB", "kommentar": "Ersätter dagens små Ollama-modeller; gör Open WebUI/Skaparen användbara på riktigt"},
+      {"last": "Whisper large-v3 (whisper-webui + jarvis-stt)", "vram": "2 × 3–5 GB", "kommentar": "Kan köras samtidigt med LLM"},
+      {"last": "Fooocus / SDXL bildgenerering", "vram": "8–12 GB", "kommentar": "Laddas vid behov, behöver inte ligga permanent"},
+      {"last": "Embeddings (hplus-insiktsmotor, RAG)", "vram": "1–2 GB", "kommentar": "Marginell"},
+      {"last": "Summa vid full samtidighet", "vram": "~60 GB", "kommentar": ""},
+      {"last": "Summa med LLM + Whisper permanent, Fooocus på begäran", "vram": "~48 GB", "kommentar": "Dimensionerande"}
+    ],
+    "dimensionerande_krav": "48 GB VRAM på ett kort, med fysisk plats för fler kort",
+    "klotterprojekt_tillagg": "Om klotterprojektet återupptas tillkommer ca 30–40 GB för bildanalyspipelinen — löses genom att sätta i ett andra kort"
+  },
+
+  "tre_arbetslaster": [
+    {"arbetslast": "Tjänster i drift", "samlokalisering": "Ja", "placering": "Gemensam tjänsteserver"},
+    {"arbetslast": "AI-verktyg med GPU (ollama, fooocus, whisper)", "samlokalisering": "Ja — kan dela GPU", "placering": "Gemensam server (samma eller separat GPU)"},
+    {"arbetslast": "FormA(I) / byggverkstaden", "samlokalisering": "Delvis — app-sandbox kräver eget nätsegment utan egress", "placering": "Gemensam GPU-server med dedikerad GPU + isolerat nät"},
+    {"arbetslast": "Digital Klotterigenkänning", "samlokalisering": "NEJ — brottsmaterial, hård isolering", "placering": "Egen dedikerad maskin (bare metal)"}
+  ],
+
+  "formai_arkitektur": {
+    "referensspec": "Elastx g2-c6-m90-d800-g24: 6 vCPU, 90 GB RAM, 800 GB disk, GPU NVIDIA L4 24 GB VRAM. VIKTIGT: detta är den ursprungliga sizing-referensen, men beslut har enligt Docker-specen tagits om att driftas on-prem (Server 1) istället — se öppna_beslut.json för den olösta motsägelsen med senare dokument.",
+    "gpu_anvandning": "Hela L4:ans 24 GB till chattmodell Qwen3.6-27B (~17 GB + KV-cache) via vLLM. Embeddings (multilingual-e5-large, ~0,5 GB) körs på CPU för att undvika VRAM-konflikt.",
+    "containrar": ["bolt (UI)", "litellm (gateway)", "vllm (GPU-chatt)", "embeddings (lokal/CPU)", "policy (Eneo-wrap + RAG + OCR)", "postgres (plattform)", "app-datalager (SQLite per app / postgres-apps)", "postgres-rag (pgvector, intern)", "app-sandbox", "hbg-data (CRUD)", "Traefik + oauth2-proxy"],
+    "app_sandbox": "Kör AI-genererade appar server-side i isolerade containrar: non-root, resurstak (CPU/RAM/disk), INGEN egress, eget nätsegment skilt från hbg-net, inga plattformshemligheter. Godtycklig kodexekvering = hårdaste isoleringskravet.",
+    "datalagring": "SQLite-fil per projekt på persistent volym (stark isolering, snapshot/radering per app); CRUD via intern hbg-data-tjänst.",
+    "dataskydd_rag": "Klassningsstyrd RAG: öppen/intern → Eneo; personuppgift/känsligt → lokal pgvector med lokala embeddings. Känsligt material lämnar ALDRIG servern.",
+    "ocr": "Lokal PDF/bild-läsning: PyMuPDF + Tesseract (swe+eng), körs på servern — ingen molntjänst.",
+    "exponering": "Cloudflare Tunnel (inga öppna portar) → Traefik + SSO. Webb forma.sbfgid.se, appar /app/<id>, OpenAI-kompatibelt API /api/ med virtuella LiteLLM-nycklar."
+  },
+
+  "klotterigenkänning": {
+    "syfte": "Automatisk bildanalys av inkommet klotter: flaggar hatbrott/hets mot folkgrupp och gängmarkörer som akuta ärenden i Lime, så att stötande klotter prioriteras och saneras omedelbart. Idag granskas foton manuellt via kontaktcenter.",
+    "nulage": "10 000–16 000 klotter saneras/år, ca 2 MSEK. Manuell bedömning i Lime är långsam och kräver kunskap om symboler/logotyper.",
+    "arkitektur": "Docker-pipeline av små, specialiserade modeller i separata containrar: YOLOv8/v10 (objektdetektering), EasyOCR/Tesseract (OCR), lokal finjusterad LLM (textklassificering av hatbrott), LLaVA/VLM (komplex bild+text-kontext + motivering).",
+    "gpu": "32 GB VRAM — för att hålla YOLO + OCR + multimodal LLM inlästa samtidigt",
+    "drift": "Dedikerad bare-metal on-premise. Datasuveränitet kritisk — bilderna kan utgöra brottsmaterial och får INTE skickas till publika/utländska moln.",
+    "status": "Pausat och lyft ur dimensioneringen (revision 2026-09-02), men kan återupptas genom att sätta i fler GPU-kort."
+  },
+
+  "tjanster_i_drift": {
+    "self_hosted_ai_verktyg": [
+      {"tjanst": "ollama", "behov": "Lokal LLM-inferens", "vad": "Kör språkmodeller lokalt", "stack": "Go", "portar": "11434", "persistens": "vol ollama_data (7,8 GB modeller)", "ram_idle": "35 MiB", "gpu": true},
+      {"tjanst": "fooocus", "behov": "Bildgenerering", "vad": "Midjourney-liknande bildgenerering", "stack": "Python", "portar": "7865", "persistens": "vol fooocus_models (8,2 GB) + outputs", "ram_idle": "7,3 GiB", "gpu": true},
+      {"tjanst": "whisper-webui", "behov": "Transkribering", "vad": "Tal→text med talarigenkänning", "stack": "Python", "portar": "7860", "persistens": "vol models + outputs", "ram_idle": "615 MiB", "gpu": true},
+      {"tjanst": "libretranslate", "behov": "Översättning", "vad": "Self-hosted maskinöversättning (REST)", "stack": "Python", "portar": "5000", "persistens": "vol libretranslate_data (10,6 GB)", "ram_idle": "281 MiB", "gpu": false},
+      {"tjanst": "libpostal (+ui)", "behov": "Adresstolkning", "vad": "Parsar/normaliserar adresser globalt via REST", "stack": "C/REST + nginx", "portar": "4400; ui 4401→80", "persistens": "vol libpostal_data", "ram_idle": "1,9 GiB", "gpu": false},
+      {"tjanst": "open-webui", "behov": "Intern AI-chatt (UI)", "vad": "Chattgränssnitt mot Ollama-modeller", "stack": "Python", "portar": "3000→8080", "persistens": "vol open_webui_data (1,1 GB)", "ram_idle": "686 MiB", "gpu": false},
+      {"tjanst": "ai-portal", "behov": "Central dashboard för AI-verktyg", "vad": "Portal-frontend (nginx) som länkar verktygen", "stack": "nginx", "portar": "8088→80", "persistens": "--", "ram_idle": "16 MiB", "gpu": false},
+      {"tjanst": "user-notify", "behov": "Notifieringar", "vad": "Notifieringstjänst för portalen", "stack": "--", "portar": "intern", "persistens": "vol user_notify_data", "ram_idle": "18 MiB", "gpu": false}
+    ],
+    "verksamhetsstod_sbf": [
+      {"tjanst": "klimatberakning-hbg (+backend)", "behov": "Klimatredovisning för anläggningsprojekt", "vad": "Webbaserad redovisning/beräkning av klimatpåverkan", "stack": "Frontend + backend (Node)", "portar": "4402→80", "persistens": "vol klimat-feedback", "ram_idle": "15 + 13 MiB"},
+      {"tjanst": "hplus-insiktsmotor / PlanAssistenten", "behov": "AI-stöd i detaljplaneprocessen (PBL)", "vad": "Sammanställer yttranden, tar fram utkast till samrådsredogörelse och granskningsutlåtande", "stack": "Python/Streamlit + ChromaDB", "portar": "8502→8501", "persistens": "bind data/ + vol chromadb_data", "ram_idle": "43 MiB"},
+      {"tjanst": "gis-flask (GIS E-postanalys)", "behov": "Analys av GIS-funktionsbrevlådan", "vad": "AI-driven kunskapsbas, dashboard och chatbot över GIS-mejl (anonymiserat)", "stack": "Python/Flask + SQLite", "portar": "5050", "persistens": "bind emails.db", "ram_idle": "46 MiB"},
+      {"tjanst": "teknisk-handbok (api + crawler)", "behov": "Chatbot för Teknisk Handbok", "vad": "Crawlar tekniskhandbok-sajten och driver chatbot/RAG mot innehållet", "stack": "Node + crawler", "portar": "api 8791→8787, crawler 8501", "persistens": "--", "ram_idle": "38 + 50 MiB"}
+    ],
+    "interna_verktyg": [
+      {"tjanst": "preppis (+preppis-db)", "behov": "Behovs-/idéinsamling för Preppgruppen", "vad": "Tar emot nya behov och postar adaptive cards i Teams via Power Automate", "stack": "Node + PostgreSQL", "portar": "3020; db 5433→5432", "persistens": "vol preppis_pgdata (66 MB)", "ram_idle": "73 + 20 MiB"},
+      {"tjanst": "desk-booking", "behov": "Bokning av arbetsplatser", "vad": "Tidslucksbokning av 8 platser i 3 rum, live-statussida via QR per rum", "stack": "FastAPI + nginx + PostgreSQL", "portar": "web 8300→80; api/db interna", "persistens": "vol desk-booking_pgdata (48 MB)", "ram_idle": "15+60+40 MiB"},
+      {"tjanst": "broar-status", "behov": "Statusöversikt för broar", "vad": "Server-side lagrad statussida för broar, lägg till broar från UI", "stack": "Node", "portar": "3021", "persistens": "bind data/", "ram_idle": "21 MiB"},
+      {"tjanst": "hbgprojekttid (api+db)", "behov": "Projekttidsredovisning (PPS)", "vad": "Tidrapportering/projektstyrning enligt PPS-metodik", "stack": ".NET API + PostgreSQL", "portar": "api 7071→80; db 5432", "persistens": "vol hbgprojekttid_pgdata (50 MB)", "ram_idle": "162 + 31 MiB"},
+      {"tjanst": "developer-portal", "behov": "Intern utvecklarportal", "vad": "Internal Developer Portal (Azure-orienterad)", "stack": "Next.js", "portar": "3010→3000", "persistens": "--", "ram_idle": "29 MiB"},
+      {"tjanst": "windsurf-project-3 / Lime Builder", "behov": "CRM-planering & datamodell-utforskning", "vad": "Visualiserar/planerar Lime CRM-datamodell mot Limes REST API (endast läsning)", "stack": "Next.js", "portar": "3005→3000", "persistens": "--", "ram_idle": "24 MiB"},
+      {"tjanst": "flights (Billigaste Flyget)", "behov": "Hitta billigaste flyg", "vad": "Söker billigaste flygpriser från AGH/MMX/CPH", "stack": "HTML/Tailwind/JS", "portar": "3001→3000", "persistens": "--", "ram_idle": "15 MiB"}
+    ],
+    "ai_plattform_eneo_svea": [
+      {"tjanst": "agentstudio (agent-runtime + 2 MCP)", "behov": "Agent-plattform (pilot)", "vad": "Agent-runtime + MCP för upphandlingsbeslut och kommers-RAG; exponeras som agentstudio/upphandling.sbfgid.se", "stack": "Python", "portar": "runtime 8202→8000; mcp 8200, 8201", "persistens": "--", "ram_idle": "69+68+80 MiB"},
+      {"tjanst": "skaparen (frontend+backend)", "behov": "Skapa/testa/driftsätta AI-assistenter", "vad": "Internt verktyg mot Eneo & SveaGPT", "stack": "Frontend + backend", "portar": "fe 3024→3000; be 3023→8000", "persistens": "vol skaparen-data", "ram_idle": "30 + 73 MiB"},
+      {"tjanst": "dpiaassistent (fe/api/worker/pg)", "behov": "DPIA/GDPR-stöd", "vad": "AI-stödd DPIA-wizard med RAG-kunskapsbas och PII-anonymisering", "stack": "Express + PostgreSQL + Qdrant", "portar": "fe 3006; api 3007", "persistens": "vol postgres_data (110 MB) + qdrant", "ram_idle": "~80 MiB total"},
+      {"tjanst": "trinetolken (Trine Tolken)", "behov": "Röst→struktur (tankestöd)", "vad": "Röstinspelning → transkribering → AI-analys (sammanfattning, mindmap), RAG mot tidigare sessioner", "stack": "Frontend + API + PostgreSQL + Qdrant (Gemini)", "portar": "fe 3013; api 3014; qdrant 3015→6333", "persistens": "vol postgres_data + qdrant_data (454 MB)", "ram_idle": "~150 MiB total"},
+      {"tjanst": "avatar-bridge (Eneo + LiveAvatar)", "behov": "Interaktiv avatar mot kunskapsbank", "vad": "OpenAI-kompatibel brygga mellan LiveAvatar och Eneo-assistent", "stack": "Python", "portar": "8005", "persistens": "--", "ram_idle": "47 MiB"}
+    ],
+    "event_2026": [
+      {"tjanst": "sbf-sommarparty-2026", "behov": "Publikt bildspel + bilduppladdning", "vad": "Fullskärmsbildspel av festbilder, QR-uppladdning för gäster", "stack": "Python + nginx", "portar": "3022→80", "persistens": "bind Bilder/ + vol sommarparty-data (330 MB)", "ram_idle": "44 MiB"},
+      {"tjanst": "sbf-sommarquiz (web+server)", "behov": "Realtids-musikquiz", "vad": "Quiz för 17 bord, mobiler som svarsknappar, värd styr", "stack": "Web + server", "portar": "web 3026→80; server 3001", "persistens": "--", "ram_idle": "16 + 48 MiB"}
+    ],
+    "ovrigt_infrastruktur": [
+      {"tjanst": "formai-aarshjul (FormA(I) Årshjul)", "behov": "Interaktivt årshjul", "vad": "Plandisc-stil årshjul (SVG), OTP-skyddad", "stack": "Node/Express", "portar": "3030→3000", "persistens": "vol formai-aarshjul-data (119 kB)", "ram_idle": "18 MiB"},
+      {"tjanst": "hbg-m365-hub", "behov": "Workshop-dashboard", "vad": "Interaktiv learning hub för M365-masterclass, PIN-inloggning", "stack": "nginx", "portar": "8080→80", "persistens": "--", "ram_idle": "20 MiB"},
+      {"tjanst": "documentserver (OnlyOffice)", "behov": "Dokumentredigering", "vad": "OnlyOffice DocumentServer (delas av andra appar)", "stack": "C++/Node", "portar": "8090→80", "persistens": "intern", "ram_idle": "565 MiB"}
+    ]
+  },
+
+  "datavolymer": [
+    {"volym": "freeaitools_libretranslate_data", "storlek": "10,6 GB", "tillhor": "libretranslate", "kommentar": "Språkmodeller — kan laddas om vid behov"},
+    {"volym": "freeaitools_fooocus_models", "storlek": "8,2 GB", "tillhor": "fooocus", "kommentar": "Bildmodeller — kan laddas om"},
+    {"volym": "freeaitools_ollama_data", "storlek": "7,8 GB", "tillhor": "ollama", "kommentar": "LLM-modeller — kan laddas om"},
+    {"volym": "freeaitools_open_webui_data", "storlek": "1,1 GB", "tillhor": "open-webui", "kommentar": "Chattar/konfig — persistent, backup"},
+    {"volym": "trinetolken_qdrant_data", "storlek": "454 MB", "tillhor": "trinetolken", "kommentar": "Vektorindex — persistent, backup"},
+    {"volym": "sommarparty_sommarparty-data", "storlek": "330 MB", "tillhor": "sommarparty", "kommentar": "Bearbetade/cachade bilder"},
+    {"volym": "dpiaassistent_postgres_data", "storlek": "110 MB", "tillhor": "dpiaassistent", "kommentar": "DB — backup krävs"},
+    {"volym": "app_preppis_pgdata", "storlek": "66 MB", "tillhor": "preppis", "kommentar": "DB — backup krävs"},
+    {"volym": "hbgprojekttid_pgdata", "storlek": "50 MB", "tillhor": "hbgprojekttid", "kommentar": "DB — backup krävs"},
+    {"volym": "trinetolken_postgres_data", "storlek": "48 MB", "tillhor": "trinetolken", "kommentar": "DB — backup krävs"},
+    {"volym": "desk-booking_pgdata", "storlek": "48 MB", "tillhor": "desk-booking", "kommentar": "DB — backup krävs"},
+    {"volym": "skaparen-data", "storlek": "8 MB", "tillhor": "skaparen", "kommentar": "App-data — persistent"},
+    {"volym": "formai-aarshjul-data", "storlek": "119 kB", "tillhor": "formai-aarshjul", "kommentar": "App-data — persistent"}
+  ],
+  "bind_mounts": [
+    "broar-status → ...\\Status Broar\\data (server-side broar-data)",
+    "gis-flask → ...\\Email\\app\\emails.db (SQLite)",
+    "hplus-insiktsmotor → ...\\windsurf-project\\data",
+    "sbf-sommarparty-2026 → ...\\WhiteParty\\Bilder"
+  ],
+  "onedrive_varning": "Flera projekt och bind-mounts ligger idag under OneDrive. På servern bör källkod och data ligga på lokal disk, inte synkad OneDrive.",
+
+  "tekniska_forutsattningar": [
+    "GPU krävs för flera tjänster: ollama, fooocus, whisper-webui, hplus-insiktsmotor, skaparen-backend (alla har GPU device-request). Servern behöver NVIDIA-GPU + NVIDIA Container Toolkit.",
+    "fooocus drar 7,3 GiB RAM redan i idle — enskilt största minnesposten bland tjänsterna.",
+    "PostgreSQL i 5 projekt (preppis, desk-booking, hbgprojekttid, dpiaassistent, trinetolken) — behöver regelbunden backup (pg_dump).",
+    "Qdrant-vektordatabaser (dpiaassistent, trinetolken) — egna storage-volymer som ska säkras.",
+    "Publicering/auth: idag via Cloudflare Tunnel + Access (*.sbfgid.se). Mål: ersätta Cloudflare-auth med stadens SSO (Microsoft Entra ID) bakom intern reverse proxy.",
+    "Hemligheter/.env: varje projekt har nycklar (Eneo, SveaGPT, Gemini, SMTP, DB-lösenord, Lime API) — hanteras säkert, ej i klartext i repo.",
+    "Diskutrymme: ~41,7 GB build-cache + ~15,7 GB återvinningsbara images kan rensas (docker prune) för att frigöra plats.",
+    "Att utreda: tjänster som idag rapporterar unhealthy — upphandlingsbeslut-mcp, teknisk-handbok (crawler), libpostal-ui."
+  ],
+
+  "kommande_assistenter_ej_driftsatta": [
+    {"namn": "Skolskjuts-assistent", "behov": "Rådgivande bollplank för handläggare i skolskjutsutredningar — rätt lagrum, inga missade perspektiv (fattar inga beslut)", "plattform": "SveaGPT (systemprompt klar)", "status": "Definierad, ej driftsatt"},
+    {"namn": "Uteserveringsguiden", "behov": "RAG-bot som hjälper krögare förstå stadens riktlinjer för uteserveringar", "plattform": "FastAPI + Claude Sonnet 4.6 + FAISS, inbäddningsbar widget", "status": "Byggd, ej i lokal drift"},
+    {"namn": "Upphandlingsassistenten (Agent Studio)", "behov": "Stöd vid direktupphandling/upphandlingsbeslut", "plattform": "Agent-runtime (kör redan som agentstudio) + demo-webapp", "status": "Runtime i drift, demo separat"},
+    {"namn": "Bygglov-assistent", "behov": "Svea-assistent för bygglovsfrågor (anvisningar + handbok)", "plattform": "Svea (anvisningar klara)", "status": "Definierad"},
+    {"namn": "Eneo-assistentverktyg", "behov": "PowerShell-verktyg för att skapa/administrera Eneo-assistenter (medlemmar, retention, diagnostik)", "plattform": "Eneo API + PowerShell", "status": "Internt verktyg"}
+  ],
+  "kommande_appar_ej_driftsatta": [
+    {"namn": "Bildvisaren", "behov": "Självgående live-bildshow för projektor (White Party), offline-first", "stack": "Lokal app", "status": "Byggd (event-verktyg)"},
+    {"namn": "Jukebox", "behov": "Musik/jukebox-webapp", "stack": "Node (dist/public) + Cloudflare", "status": "Byggd"},
+    {"namn": "Pim (PIM Activation)", "behov": "Automatiserar daglig Azure PIM-rollaktivering 06:00 (8h)", "stack": "Schemalagt script", "status": "Klart (script, ej container)"},
+    {"namn": "outlook-time-tracker", "behov": "Tidsspårning från Outlook-kalender", "stack": "Statisk HTML + ICS", "status": "Prototyp"}
+  ],
+  "organisatoriska_referensmaterial": [
+    "Datadriven Stad — beställningar/underlag: Data Steward, Dataarkitekt, Förändringskonsult samt 'Hinder för stadens AI-utveckling' (roller/uppdrag, inte tekniska tjänster).",
+    "Sokigo APIs — integrationsdokumentation för Sokigo-gränssnitt (AGS, BYGGR, ECOS, FB, GATA m.fl.) — representerar integrationsbehov mot verksamhetssystem.",
+    "LIA Ansökan — rekrytering av LIA-praktikant inom Data Management (ej en tjänst).",
+    "Sharepoint, Svea Heldags UTB, Sommartider — presentationer/utbildningsmaterial (ej tjänster)."
+  ],
+
+  "rekommenderad_topologi": {
+    "princip": "Två fysiska servrar, dimensionerade för tillväxt (minst 12 månader framåt, med fysiskt utrymme att växa utan att byta hela maskinen)",
+    "server_1_tjanste_plattform": {
+      "roll": "Tjänster i drift + FormA(I)",
+      "dag1": {"cpu": "16–32 kärnor", "ram": "128 GB", "gpu": "NVIDIA L40S 48 GB (marginal över L4 24 GB)", "disk": "2 TB NVMe (RAID1)", "nat": "2× 10 GbE"},
+      "dimensionera_for_12man": {"cpu": "Socket/kort med plats för 32+ kärnor (ev. dual-socket)", "ram": "Lediga DIMM-platser → 256–512 GB", "gpu": "Ledig PCIe-plats + nätagg för ett andra GPU", "disk": "Lediga M.2/U.2-platser → 4–8 TB"}
+    },
+    "server_2_klotter": {
+      "roll": "Dedikerad klotterserver, bare metal, fysiskt åtskild — endast internt REST-API via Zero Trust-tunnel",
+      "dag1": {"cpu": "16 kärnor / 32 trådar", "ram": "64 GB DDR5", "gpu": "32 GB VRAM (t.ex. RTX 5000 Ada)", "disk": "1–2 TB NVMe"},
+      "dimensionera_for_12man": {"cpu": "Plats för fler kärnor", "ram": "→ 128 GB", "gpu": "Ledig PCIe-plats för fler modeller/parallellitet", "disk": "→ 2 TB+ (bild-/ärendehistorik)"}
+    },
+    "kostnad_server1": {"rackserver": 40000, "cpu_32c64t": 35000, "ram_128gb": 12000, "lagring": 9000, "gpu_48gb": 95000, "natverk": 3000, "support_3ar": 16000, "delsumma": 210000},
+    "kostnad_server2": {"rackserver": 35000, "cpu_16c32t": 18000, "ram_64gb": 7000, "lagring": 5000, "gpu_32gb": 58000, "natverk": 2000, "support_3ar": 12000, "delsumma": 137000},
+    "kringutrustning": {"rackskap": 15000, "ups": 20000, "backup_nas": 20000, "switch_10gbe": 15000, "delsumma": 70000},
+    "total_capex": {"belopp_ex_moms": "≈ 420 000 (spann 380 000–480 000)", "med_moms": "ca 475 000–600 000 kr", "mjukvarulicenser": "≈ 0 — öppen källkod (Linux, Docker, Ollama, vLLM); Cloudflare Tunnel gratis"},
+    "opex": "El för två GPU-servrar (~1–1,5 kW under last), underhåll, ev. Cloudflare Zero Trust-licens (gratis upp till 50 användare)"
+  },
+
+  "ansvar_drift": [
+    "Backup: krypterad off-site-kopia av databaser (pg_dump) och volymer; testad återställning.",
+    "Tillgänglighet: UPS, övervakning/larm samt en återställningsplan — en enskild host är en single point of failure (överväg warm/cold standby).",
+    "Underhåll: OS-patchning, NVIDIA-drivrutiner + Container Toolkit, uppdatering av images.",
+    "Åtkomst/auth: planera övergång från Cloudflare Access till stadens SSO (Entra ID) via intern reverse proxy/oauth2-proxy; säkerställ redundans i vald ingång.",
+    "Fysisk säkerhet: serverutrymme med åtkomstkontroll — särskilt för klottermaskinen."
+  ]
+}

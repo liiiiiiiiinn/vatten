@@ -1,0 +1,388 @@
+{
+  "_beskrivning": "Fullständig data från Spår 1: Lägesbild (lagesbild-egenutveckladeappar.lovable.app), publicerad 5 juli 2026. Intervjustudie om AI-apputveckling i fem förvaltningar i Helsingborgs stad.",
+
+  "metadata": {
+    "titel": "Vibekodade lösningar i Helsingborgs stad",
+    "undertitel": "En lägesbild av hur medarbetare på fem förvaltningar i staden själva utvecklar appar med AI-verktyg",
+    "publicerad": "2026-07-05",
+    "antal_forvaltningar": 5,
+    "antal_kartlagda_losningar": 33,
+    "antal_intervjuer": 16,
+    "intervjuade_roller": ["socialsekreterare", "stödpedagog", "teamchef", "avdelningschef", "verksamhetsutvecklare", "dataskyddssamordnare", "digitaliseringssamordnare", "studiecoach", "it-samordnare", "utvecklingsstrateg", "systemkoordinator"],
+    "forvaltningar": [
+      {"kod": "SBF", "namn": "Stadsbyggnadsförvaltningen", "farg": "#0F9D8C"},
+      {"kod": "AMF", "namn": "Arbetsmarknadsförvaltningen", "farg": "#E8A33D"},
+      {"kod": "SFF", "namn": "Skolförvaltningen", "farg": "#8B5FBF"},
+      {"kod": "VOF", "namn": "Vård- och omsorgsförvaltningen", "farg": "#E0526B"},
+      {"kod": "SLF", "namn": "Stadsledningsförvaltningen", "farg": "#3B7DD8"}
+    ]
+  },
+
+  "avsnitt_2_nulage": {
+    "titel": "Nuläge",
+    "ingress": "Alla fem förvaltningar befinner sig i ett tidigt, experimentellt skede. Det här är den gemensamma bilden – inte en jämförelse av hur långt var och en har kommit.",
+    "brodtext": "Nuläget för egenutvecklade appar inom Helsingborgs stad beskrivs som en ny rörelse, använd av ett fåtal, och där tekniken har gått före organisationen. Det finns en stor vilja och nyfikenhet hos medarbetare att lösa vardagliga problem med hjälp av AI och 'vibekodning', men arbetet sker till största delen på privata konton i brist på en gemensam infrastruktur.",
+    "nyckelinsikter": [
+      {
+        "titel": "Tekniken går fortare än organisationen",
+        "text": "Problem som inte kunnat lösas genom befintliga verksamhetssystem kan nu prototypas fram och lösas på timmar eller dagar – av dem som förstår behoven på golvet."
+      },
+      {
+        "titel": "Juridik och hosting är de stora hindren",
+        "text": "Osäkerhet kring GDPR och avsaknad av intern driftmiljö gör att lösningar hamnar på privata konton eller externa moln, och ofta pausas."
+      },
+      {
+        "titel": "Starkt personberoende",
+        "text": "Appar ägs ofta av den enskilde utvecklaren på privat inloggning, vilket skapar stor risk kring kunskap, ägande och support om personen slutar."
+      },
+      {
+        "titel": "Ingen förvaltningsstruktur ännu",
+        "text": "Det saknas produktägarskap, versionshantering och support för när apparna blir verksamhetskritiska."
+      }
+    ]
+  },
+
+  "avsnitt_3_behovsmatris": {
+    "titel": "Behovsmatris",
+    "ingress": "Vilka behov förvaltningarna har uttryckt. Raderna är sorterade med de mest gemensamma behoven överst.",
+    "rader": [
+      {"behov": "Säker, stadsintern hosting/plattform (inkl. inloggning)", "SBF": true, "AMF": true, "SFF": true, "VOF": true, "SLF": true, "antal": "5/5"},
+      {"behov": "Klassificering av data/risk (grön–gul–röd)", "SBF": true, "AMF": true, "SFF": true, "VOF": true, "SLF": true, "antal": "5/5"},
+      {"behov": "Beslutsstöd för chefer: vägledning i riskbedömning och förändringsledning", "SBF": true, "AMF": true, "SFF": true, "VOF": true, "SLF": true, "antal": "5/5"},
+      {"behov": "Livscykelstandard", "SBF": true, "AMF": true, "SFF": true, "VOF": false, "SLF": true, "antal": "4/5"},
+      {"behov": "Gemensamt bibliotek för återanvändning av kod/lösningar", "SBF": true, "AMF": false, "SFF": true, "VOF": true, "SLF": true, "antal": "4/5"},
+      {"behov": "Datatillgänglighet, klassade källor/API", "SBF": true, "AMF": true, "SFF": true, "VOF": false, "SLF": true, "antal": "4/5"},
+      {"behov": "Verksamhetsnära ägarskap, produktägare", "SBF": true, "AMF": true, "SFF": false, "VOF": true, "SLF": true, "antal": "4/5"},
+      {"behov": "Integration med befintliga verktyg", "SBF": true, "AMF": true, "SFF": true, "VOF": false, "SLF": true, "antal": "4/5"},
+      {"behov": "Tvärprofessionellt/juridiskt stöd (snabb väg till jurist, DSO, IT-säkerhet)", "SBF": true, "AMF": false, "SFF": false, "VOF": true, "SLF": true, "antal": "3/5"},
+      {"behov": "Dokumentationsstandard", "SBF": true, "AMF": true, "SFF": false, "VOF": false, "SLF": true, "antal": "3/5"},
+      {"behov": "Utbildning/workshops för att sänka tröskeln", "SBF": false, "AMF": false, "SFF": true, "VOF": true, "SLF": false, "antal": "2/5"},
+      {"behov": "Resurs-/tidsavsättning och kostnadsstyrning", "SBF": true, "AMF": false, "SFF": false, "VOF": false, "SLF": true, "antal": "2/5"},
+      {"behov": "Central förvaltningsfunktion (Digi) för drift/support över tid", "SBF": false, "AMF": true, "SFF": false, "VOF": false, "SLF": true, "antal": "2/5"},
+      {"behov": "Referensgrupper/samverkan över förvaltningsgränser", "SBF": false, "AMF": true, "SFF": false, "VOF": false, "SLF": false, "antal": "1/5"},
+      {"behov": "Involvering av slutanvändare i utvecklingsarbetet", "SBF": false, "AMF": false, "SFF": false, "VOF": true, "SLF": false, "antal": "1/5"}
+    ]
+  },
+
+  "avsnitt_4_appgalleri": {
+    "titel": "Appgalleri",
+    "ingress": "Varje kort motsvarar en app eller tjänst som byggts. Färgen på statusetiketten visar var i livscykeln lösningen befinner sig.",
+    "fordelning": {"SBF": 8, "AMF": 4, "SFF": 5, "VOF": 1, "SLF": 15, "totalt": 33},
+    "appar": [
+      {"namn": "Tekniska handboken", "forvaltning": "SBF", "status": "I drift", "beskrivning": "Sökbar AI-assistent tränad på stadens tekniska handbok.", "nytta": "Hjälper medarbetare snabbt hitta specifik information i ett omfattande regelverk.", "kommentar": "Fungerar bra, testad och justerad, ligger på driftmiljön Svea."},
+      {"namn": "Planassistent (Planarkitekt)", "forvaltning": "SBF", "status": "I drift", "beskrivning": "Sammanställer och strukturerar inkomna yttranden vid stadsplanering.", "nytta": "Automatiserar tidskrävande sammanfattning av synpunkter.", "kommentar": "Används i verksamheten, utbyggd för att hantera bildmaterial."},
+      {"namn": "DPIA-assistent", "forvaltning": "SBF", "status": "Vilande", "beskrivning": "Assistent med eget gränssnitt och vektordatabas för DPIA-stöd.", "nytta": "Stöttar arbetet med dataskydds-konsekvensbedömningar.", "kommentar": "Ligger för närvarande stilla och används inte aktivt."},
+      {"namn": "Preppis", "forvaltning": "SBF", "status": "Oklar", "beskrivning": "Förberedelseverktyg inför möten i utvecklingsnätverket.", "nytta": "Säkerställer att förfrågningar följer samma struktur.", "kommentar": "Skapad men oklar löpande användning."},
+      {"namn": "AI-portal (GIS-enheten)", "forvaltning": "SBF", "status": "I drift", "beskrivning": "Säker intern instans där GIS kan köra och bygga smått.", "nytta": "Snabb framtagning av kart-/dataunderlag.", "kommentar": "Används i enhetens arbete."},
+      {"namn": "Skaparen", "forvaltning": "SBF", "status": "Pilot", "beskrivning": "Verktyg som låter icke-tekniker skapa egna AI-assistenter.", "nytta": "Sänker tröskeln genom att automatisera prompt engineering.", "kommentar": "Används då och då av användare."},
+      {"namn": "Jordfuktighets-dashboard (exportknapp)", "forvaltning": "SBF", "status": "I drift", "beskrivning": "Vibe-kodad knapp i Thingsboard som exporterar sensordata.", "nytta": "Kontrollerar om entreprenörer utfört bevattning som fakturerats.", "kommentar": "I aktiv användning vid byggmöten."},
+      {"namn": "LIME-automatiseringar", "forvaltning": "SBF", "status": "I drift", "beskrivning": "Automatiseringar och filter i ärendesystemet LIME.", "nytta": "Löser dagliga adminbehov (mejl/spegling/felsökning).", "kommentar": "I aktiv användning."},
+      {"namn": "Digital ärendefördelning (digital tavla)", "forvaltning": "AMF", "status": "Pausad", "beskrivning": "Digitaliserar en manuell tavla för ärendefördelning.", "nytta": "Effektiviserar fördelning av ekonomiskt bistånd.", "kommentar": "Fungerar i tester men ej i drift. Fungerar som underlag för kommande upphandling av verksamhetssystem."},
+      {"namn": "Incheckningssystem för receptionen", "forvaltning": "AMF", "status": "Oklar", "beskrivning": "Incheckning via skärm och SMS-kod för bokade besök.", "nytta": "Effektiviserar receptionsflödet.", "kommentar": "Fungerande prototyp."},
+      {"namn": "Studiecoach-appen", "forvaltning": "AMF", "status": "Avslutad/omvandlad", "beskrivning": "Samlar info från Försäkringskassan/Af på ett ställe.", "nytta": "Ger överblick åt handläggare och invånare.", "kommentar": "Använder ej den genutvecklade lösningen - implementerades istället på webben."},
+      {"namn": "Webbsida för aktivitetskrav", "forvaltning": "AMF", "status": "Prototyp", "beskrivning": "Hantering av information kring invånares aktivitetskrav.", "nytta": "Löser ett informationsbehov kring aktivitetskrav.", "kommentar": "Befinner sig i prototypstadiet - kan inte gå vidare utan mer beslut men används för att visualisera behovet."},
+      {"namn": "Matematikverkstan", "forvaltning": "SFF", "status": "I drift", "beskrivning": "Central sajt med laborativa mattverktyg och visualiseringar.", "nytta": "Stödjer professionsutveckling och laborativ matematik.", "kommentar": "Publicerad centralt och delas med andra förvaltningar."},
+      {"namn": "Digitala 'namnsnurror'", "forvaltning": "SFF", "status": "I drift", "beskrivning": "Slumpar fram vilken elev som ska svara i klassrummet.", "nytta": "Skapar rättvis fördelning bland eleverna.", "kommentar": "Används aktivt av lärare."},
+      {"namn": "Differentierad mattesajt", "forvaltning": "SFF", "status": "I drift", "beskrivning": "Anpassat mattematerial till elevers nivå via AI.", "nytta": "Anpassar undervisning efter elevers nivå.", "kommentar": "Används i undervisningen, uppmärksammad i media (HD)."},
+      {"namn": "Slumpade quiz", "forvaltning": "SFF", "status": "I drift", "beskrivning": "Digitala quiz kopplade till Google Kalkylark.", "nytta": "Ger variation i undervisningen.", "kommentar": "Används i undervisningen."},
+      {"namn": "Chatbottar för manualer/dokument", "forvaltning": "SFF", "status": "I drift", "beskrivning": "Egna botar (t.ex. via NotebookLM) tränade på manualer/dokument.", "nytta": "Fungerar som personlig assistent för läraren.", "kommentar": "Används i dagsläget av lärarna själva."},
+      {"namn": "LSS-appen (Gäddegatan)", "forvaltning": "VOF", "status": "Pilot", "beskrivning": "Digital tavla för boende med schema/väder/meddelanden.", "nytta": "Ersätter fysiska tavlan och ökar boendes självständighet.", "kommentar": "I drift/pilot sen maj/juni månad — sidvisningar/vecka betraktas fortfarande som test."},
+      {"namn": "Ekonomicoach (prototyp)", "forvaltning": "SLF", "status": "Avslutad/omvandlad", "beskrivning": "Steg-för-steg-guide med handlingsplan för ekonomisk oro (inkl AI-avatar).", "nytta": "Hjälper invånare visualisera och få vägledning kring sin ekonomi.", "kommentar": "Användes för användningstest men implementerades istället i stadens befintliga Wordpress-mall på grund av oro för uppdaterings-/ansvarsfrågor av en lösning gjord med Lovable."},
+      {"namn": "Visualisering av innovationsintervjuer", "forvaltning": "SLF", "status": "I drift", "beskrivning": "Interaktiv rapport med visualisering av intervjuer med stadens chefer.", "nytta": "Låter intresserade filtrera per förvaltning och läsa citat och statistik.", "kommentar": "Används internt, lätt att sprida och har relativt välbesökt."},
+      {"namn": "Visualisering av produktportfölj (Stratsys)", "forvaltning": "SLF", "status": "I drift", "beskrivning": "Interaktiv rapport för redovisning av resultat från intern kontroll.", "nytta": "Visuell sammanställning av intervjuresultat och intern kontroll i innovationsportföljen i Stratsys.", "kommentar": "Färdigställd och använd för sitt syfte."},
+      {"namn": "Verktyg för att underlätta beslut i initiativet AI-baserat skrivstöd", "forvaltning": "SLF", "status": "I drift", "beskrivning": "Lovable-lösning som testar/betygsätter språkmodeller och tekniskt underlag för att skapa underlag inom socialtjänsten.", "nytta": "Ger visuellt beslutsunderlag och verktyg för utvärdering.", "kommentar": "Genomfört och använt i det utforskande arbetet."},
+      {"namn": "Omvärldsbevakning för forskning", "forvaltning": "SLF", "status": "Pilot", "beskrivning": "Automatiserat flöde som hämtar/sammanfattar forskningsnyheter.", "nytta": "Ger månadsvis digest efter stadens kontext.", "kommentar": "Första fungerande version som levererar sammanfattningar varje månad."},
+      {"namn": "Automatisering av grafiska mallar", "forvaltning": "SLF", "status": "I drift", "beskrivning": "Skapar bilder för digitala skärmar utifrån skärmdumpar.", "nytta": "Automatiserar manuellt arbete – sparar 30-60 min/vecka.", "kommentar": "I aktiv användning."},
+      {"namn": "Playbook för testbäddar", "forvaltning": "SLF", "status": "Pilot", "beskrivning": "Steg-för-steg-guide med AI-stöd för att etablera/testa testbäddar.", "nytta": "Hjälper fylla i rätt data och generera rapporter.", "kommentar": "Första iterationen - planeras integreras på ny webbplats."},
+      {"namn": "Transkriberingsapp", "forvaltning": "SLF", "status": "Pilot", "beskrivning": "Lokal transkriberingslösning byggd som tekniskt experiment.", "nytta": "Möjlig användning i möten där data får skickas externt.", "kommentar": "Används vid behov - inte i löpande drift."},
+      {"namn": "Visualisering av ljudnivåer", "forvaltning": "SLF", "status": "Pilot", "beskrivning": "Dashboard för sensordata över ljudvolym i skolmatsal.", "nytta": "Ger tydligare/mer anpassad vy än en standard-IoT-plattform.", "kommentar": "Tillfällig lösning som fortsätter användas under hösten."},
+      {"namn": "DPIA-generator (idé)", "forvaltning": "SLF", "status": "Idé", "beskrivning": "AI-assistent tänkt hjälpa skriva risk-/konsekvensbedömningar.", "nytta": "Ska förenkla tidskrävande juridisk dokumentationsarbete.", "kommentar": "Endast idé-/prototypstadiet."},
+      {"namn": "Portfölj för sysselsättning (idé/skiss)", "forvaltning": "SLF", "status": "Idé", "beskrivning": "Tänkt lösning för att visualisera/följa upp sysselsättningsportfölj.", "nytta": "Skulle ge uppdaterad överblick istället för manuell sammanställning.", "kommentar": "Endast idéskiss/diskussion med AI-stöd – inget byggt än."},
+      {"namn": "Workforce-planning-app", "forvaltning": "SLF", "status": "Pilot", "beskrivning": "Forecasting och schemaläggning som beräknar bemanningsbehov/timme.", "nytta": "Ersätter externa schemaläggningssystem.", "kommentar": "Publicerad på Firebase för kollegor, ej fullt utrullad i linjen."},
+      {"namn": "Integrationsskript (OneX till Pussel)", "forvaltning": "SLF", "status": "Pilot", "beskrivning": "Skript som flyttar data mellan telefonisystem och kontaktcenterlösning.", "nytta": "Förhindrar manuellt dubbelarbete.", "kommentar": "Körs manuellt av utvecklaren på egen dator – ingen automatiserad driftmiljö."},
+      {"namn": "Digital plattform för aktiviteter på Drottninghög", "forvaltning": "SLF", "status": "Prototyp", "beskrivning": "Webbplattform där föreningar kan lägga in aktiviteter på lokala aktiviteter.", "nytta": "Samlar spridd information på ett ställe för invånare.", "kommentar": "Prototyp vibe-kodad på minuter/lanserad – används för att visualisera projektets kommunikationsbehov."},
+      {"namn": "Automatisering av behörighetsförfrågningar", "forvaltning": "SLF", "status": "Avslutad", "beskrivning": "Automatiskt flöde i Power Automate/Teams för systembehörigheter.", "nytta": "Skulle minska manuellt blankett-hantering.", "kommentar": "Fungerade tekniskt men rann ut i sanden på grund av licens-/AD-drift."}
+    ]
+  },
+
+  "avsnitt_5_monster": {
+    "titel": "Mönster i användningen",
+    "ingress": "En analys av vilka typer av användning som återkommer bland de 33 kartlagda apparna, oavsett förvaltning.",
+    "monster": [
+      {"namn": "Automatisering av manuellt arbete", "antal": 8},
+      {"namn": "Idévisualisering / Proof-of-concept", "antal": 5},
+      {"namn": "Kunskapsassistent (sök i information)", "antal": 4},
+      {"namn": "Möjliggörande meta-verktyg", "antal": 4},
+      {"namn": "Pedagogiskt verktyg", "antal": 4},
+      {"namn": "Dashboard baserad på data/sensorer", "antal": 3},
+      {"namn": "Interaktiv rapport / redovisning", "antal": 3},
+      {"namn": "Medborgar-/brukarnära digital tjänst", "antal": 2}
+    ],
+    "gransdragning": "Gränsdragning mellan 'Idévisualisering' och 'Dashboard baserad på data': det avgörande är om lösningen bygger på faktisk, löpande data (sensorer, ärendesystem, samtalsstatistik) och används för fortlöpande uppföljning eller beslut – då är det en dashboard. Om syftet istället är att snabbt visa eller testa ett koncept, utan att en riktig datakälla är kopplad eller utan att lösningen gått vidare till löpande användning, räknas den som idévisualisering – även om den visuellt liknar en dashboard.",
+    "indikationer": [
+      "Automatisering dominerar stort (8 av 33) – det vanligaste användningsfallet är fortfarande att lösa ett konkret, tidskrävande vardagsproblem. Det talar för att en framtida plattform främst behöver vara enkel att komma igång med för just den typen av småskaliga automatiseringar.",
+      "Idévisualisering är näst vanligast (5) – tekniken används för att snabbt visa upp en idé för kollegor eller beslutsfattare, utan att den nödvändigtvis är kopplad till skarp data. En signal om att många bra idéer riskerar att stanna på skissstadiet utan en tydlig väg vidare – precis det spår 3 behöver adressera.",
+      "Möjliggörande meta-verktyg är ett eget, återkommande mönster (4) – några bygger inte en lösning för ett enda behov, utan ett verktyg som gör det lättare för fler att själva bygga. En signal om organisk efterfrågan på precis den typen av plattform spår 4 ska utforska.",
+      "Interaktiv rapportering är ett tydligt, avgränsat mönster (3, samtliga från SLF hittills) – att redovisa resultat som ett utforskningsbart gränssnitt istället för ett Word-dokument. Värt att undersöka om fler exempel finns i andra förvaltningar.",
+      "Pedagogiska verktyg är en egen, förvaltningsspecifik klunga (samtliga 4 från SFF) – värt att notera att inget liknande mönster hittills syns lika tydligt i andra förvaltningar.",
+      "Medborgarnära tjänster är ovanligast (2) – de flesta exemplen löser interna, medarbetarnära behov. Öppen fråga: är behovet mindre, eller känns tröskeln/riskerna högre när slutanvändaren är en invånare?"
+    ]
+  },
+
+  "avsnitt_6_omvarld": {
+    "titel": "Omvärldsbevakning",
+    "ingress": "Så ser läget ut med vibekodning och skugg-AI i Sverige, EU och världen – och varför fenomenet varken går att stoppa eller att ignorera.",
+    "vad_ar_vibekodning": "Begreppet myntades av AI-forskaren Andrej Karpathy i februari 2025 för att beskriva hur man kan bygga fungerande applikationer genom att beskriva vad man vill ha i vanligt språk till en AI-modell, snarare än att skriva kod manuellt. Verktyg som Lovable, Replit, Bolt.new och Cursor låter både utvecklare och personer utan teknisk bakgrund (citizen developers) gå från idé till körbar applikation på minuter till timmar.",
+
+    "nulaget_sverige": {
+      "text": "Sverige är själva ursprungslandet för ett av de ledande vibekodningsverktygen: Lovable, grundat i Stockholm 2023 av Anton Osika och Fabian Hedin, har vuxit till ett av Europas snabbast växande techbolag med över två miljoner användare och 25+ miljoner byggda projekt globalt.",
+      "punkter": [
+        "AI Sweden har uppmärksammat fenomenet direkt kopplat till Lovable och adresserar det som en strategisk fråga för innovationsrådgivare: vilka frågor om datasäkerhet, produktsäkerhet och äganderätt (IP) som uppstår när alla kan bygga mjukvara.",
+        "Samtidigt varnar svensk teknikpress. Computer Sweden har rapporterat att vibekodning pekas ut som en säkerhetsrisk av branschanalytiker – bland annat Forrester, som konstaterar att verktygen gör det lättare för team som saknar erfarenhet av utveckling eller säkerhet att skriva appar, vilket utökar företagets angreppsyta.",
+        "En separat Computer Sweden-artikel varnar specifikt för att vibekoda egna företagsappar, och citerar experter som pekar på att sådana punktlösningar ofta fungerar bra på kort sikt men blir svåra att underhålla och integrera med större system i takt med att de sprids okontrollerat.",
+        "Det finns också en växande svensk entusiastcommunity (bland annat Vibe Coding Sverige med runt 4 000 medlemmar), vilket visar att fenomenet inte bara är ett företagsinternt problem utan en bredare folkrörelse kring AI-byggda applikationer.",
+        "Helsingborgs stads egen kartläggning – 33 vibekodade lösningar hos fem förvaltningar, framtagna av medarbetare i roller som socialsekreterare, teamchef och digitaliseringssamordnare – är alltså ett konkret, tidigt svenskt exempel på precis det AI Sweden och Computer Sweden beskriver på ett generellt plan."
+      ]
+    },
+
+    "eu_perspektiv": [
+      {
+        "titel": "Apples inbromsning",
+        "text": "Apple har under 2026 skärpt sina regler i App Store specifikt mot vibekodningsappar och blockerat uppdateringar från populära verktyg som Replit och Vibecode för brott mot utvecklarriktlinjerna. Lovable har anpassat sin mobilapp för att uttryckligen marknadsföras som ett verktyg för webbappar snarare än fristående mobilapp – för att följa de skärpta reglerna – ett signal om att plattformsägare börjar se AI-genererade appar som ett eget riskperspektiv."
+      },
+      {
+        "titel": "Regulatoriskt osäkerhetsläge",
+        "text": "Ingen EU-specifik lagstiftning riktar sig ännu mot vibekodning som fenomen, men flera generella spår i AI-förordningen berör det indirekt – exempelvis kravet att organisationer ska säkerställa tillräcklig AI-litteracitet hos personal som använder AI-system (artikel 4), vilket rimligen omfattar medarbetare som självständigt bygger applikationer med AI. Säkerhetsforskning pekar också på att GDPR aktualiseras direkt och konkret: de flesta vibekodningsverktyg för konsumenter körs på amerikansk molninfrastruktur, vilket innebär att en AI-genererad app som hanterar EU-medborgares personuppgifter kan bryta mot GDPR redan i det ögonblick den distribuerar appen – utan att någon människa aktivt tagit ett sådant beslut."
+      }
+    ],
+
+    "globala_laget": [
+      {"varde": "4,7", "enhet": "miljarder USD", "beskrivning": "värderades marknaden för renodlade vibekodningsplattformar (Cursor, Replit, Lovable, Bolt.new m.fl., exklusive utvecklarverktyg som GitHub Copilot) till cirka 2026."},
+      {"varde": "340", "enhet": "%", "beskrivning": "växte företagsanvändningen från 2024 till tidigt 2026."},
+      {"varde": "40", "enhet": "%", "beskrivning": "av all ny företagsprogramvara kommer att byggas med vibekodningstekniker senast 2028, enligt Gartner."},
+      {"varde": "2500", "enhet": "%", "beskrivning": "fler mjukvarudefekter till 2028 om okontrollerad prompt-till-app-användning av icke-utvecklare fortsätter utan styrning och kvalitetskontroll, varnar Gartner."},
+      {"varde": "63", "enhet": "%", "beskrivning": "av vibekodningsanvändarna identifierar sig som icke-utvecklare (produktchefer, marknadsförare, verksamhetsutvecklare m.fl.) – vilket ligger mycket nära den yrkesspridning som Helsingborgs egen kartläggning visar."},
+      {"varde": "1,7", "enhet": "gånger", "beskrivning": "fler allvarliga problem hittades i AI-medskriven kod i en analys av 470 öppna kodbidrag."},
+      {"varde": "45", "enhet": "%", "beskrivning": "av AI-genererade kodprover innehöll sårbarheter från OWASP:s topp-10-lista över kritiska säkerhetsrisker."},
+      {"varde": "69", "enhet": "sårbarheter", "beskrivning": "hittades i ett test av fem populära vibekodningsverktyg (inklusive Lovable och Replit) som byggde 15 identiska appar, varav sex kritiska."}
+    ],
+    "ncsc_varning": "Storbritanniens cybersäkerhetsmyndighet NCSC har offentligt varnat för att vibekodning introducerar nya säkerhetsrisker och efterlyst tydligare skyddsåtgärder, sedan AI-genererad kod redan lett till sårbarheter och säkerhetsincidenter hos organisationer.",
+
+    "sammanfattande_bild": [
+      {"nr": 1, "titel": "Mönstret är identiskt, bara skalan skiljer.", "text": "Icke-tekniska medarbetare som löser verksamhetsproblem genom att själva vibekoda applikationer är exakt det globala analytiker som Gartner och Forrester beskriver som den dominerande utvecklingen inom mjukvaruutveckling just nu – inte ett lokalt Helsingborgsfenomen."},
+      {"nr": 2, "titel": "Sverige sitter i en ovanlig position", "text": "som hemland för en av de globalt ledande verktygen (Lovable) och samtidigt en tidig kommunal kartläggare av hur verktyget faktiskt används i offentlig verksamhet."},
+      {"nr": 3, "titel": "Styrningsgapet är den återkommande varningen i alla led", "text": "från Gartners defektprognos, via Apples plattformsrestriktioner, till NCSC:s säkerhetsvarningar och GDPR-riskerna kring molnbaserade vibekodningsverktyg. Genomgående är budskapet detsamma: verktygen är kraftfulla och redan i utbredd användning, men den organisatoriska styrningen (granskning, säkerhetstestning, dataskyddsbedömning) ligger konsekvent efter."}
+    ],
+
+    "varfor_stopp_inte_fungerar": [
+      "Det är strukturellt, inte en trend som rinner ut. Gartner räknar med att 40 % av all ny företagsprogramvara byggs med vibekodningstekniker 2028, och adoptionskurvan (340 % tillväxt på under två år) är snarare än nästan all annan företagsteknik i modern tid. Det är inte ett verktyg utan en ny arbetsmetod som redan finns hos era medarbetare, oavsett policy.",
+      "Förbud har en dokumenterad motsatt effekt. Det mönster som återkommer i researchen (både för skugg-AI generellt och specifikt) är att förbud driver användningen längre in i skuggan – och minskar spårbarhet. Det är sämre än nuläget, inte bättre.",
+      "Trycket kommer underifrån, inte uppifrån. 63 % av vibekodningsanvändarna är icke-utvecklare som löser ett verkligt verksamhetsbehov de annars inte hade fått hjälp med i tid. Det var precis det Helsingborgs egen kartläggning visade – socialsekreterare, studiecoacher, avdelningschefer. Att förbjuda det de faktiskt behöver bygger sällan hållbart förtroende i längden."
+    ],
+    "varfor_bara_acceptera_ar_fel": [
+      "Gartners egen varning är att just den okontrollerade varianten ('prompt-till-app' utan styrning) ger 2500 % fler defekter till 2028 – det är inte ett argument mot vibekodning, det är ett argument mot vibekodning utan ramar.",
+      "Säkerhetsdata (45 % av AI-genererad kod med OWASP-topp-10-sårbarheter, 69 sårbarheter i 15 testade appar) visar att detta inte är teoretiska risker.",
+      "GDPR-exponeringen är konkret och akut: konsumentverktyg körs ofta på amerikansk molninfrastruktur, vilket för en kommun som hanterar känsliga personuppgifter (socialtjänst, vård- och omsorg) inte är en marginell risk utan ett direkt lagöverträdelserisk redan vid publicering."
+    ],
+
+    "kallor": {
+      "sverige": [
+        {"titel": "Computer Sweden – Vibe-kodning pekas ut som en säkerhetsrisk"},
+        {"titel": "Computer Sweden – Vibe-koda egna företagsappar? En riskabel affär"},
+        {"titel": "Ny Teknik – Lovable släpper vibe coding-app till Iphone och Android"},
+        {"titel": "AI Sweden – Vibe-kodning med Lovable, vad händer när alla kan bygga mjukvara?"},
+        {"titel": "Mediatell – Lovable AI-guide till appen som bygger appar"},
+        {"titel": "Ny Teknik – Stor guide till vibe coding"},
+        {"titel": "Vibe Coding Sverige"}
+      ],
+      "eu_plattformsstyrning": [
+        {"titel": "Ny Teknik – uppgifter om Apples skärpta App Store-regler mot vibekodningsappar"},
+        {"titel": "Clarista – Vibe Coding Security: 12 Real Risks & How to Mitigate Them"}
+      ],
+      "globalt_marknad_adoption": [
+        {"titel": "Hostinger – Vibe coding statistics 2026"},
+        {"titel": "Keyhole Software – Vibe Coding Trends 2026"},
+        {"titel": "Taskade – State of Vibe Coding in 2026"},
+        {"titel": "Second Talent – Top Vibe Coding Statistics & Trends (2026)"},
+        {"titel": "Axis Intelligence – Vibe Coding Statistics 2026"},
+        {"titel": "Museum of Vibe Coding – Vibe Coding for Enterprise: The Governance Framework"}
+      ],
+      "globalt_sakerhet": [
+        {"titel": "Hashnode – The state of vibe coding in 2026: Adoption won, now what?"},
+        {"titel": "Cloud Security Alliance – Vibe Coding's Security Debt: The AI-Generated CVE Surge"},
+        {"titel": "eBuilder Security – AI-Generated Code Security: The 2026 Risk Picture"},
+        {"titel": "OECD.AI – UK Cyber Agency Warns of Security Risks from AI-Generated Code"}
+      ],
+      "kallnot": "Flera av marknadssiffrorna (särskilt från Hostinger, Keyhole, Axis Intelligence, Second Talent) sammanställs av leverantörer eller marknadsföringsbyråer snarare än oberoende forskningsinstitut, och siffrorna varierar en del sinsemellan beroende på definition och urval. De bör läsas som indikationer på storleksordning, inte exakta tal."
+    }
+  },
+
+  "avsnitt_7_livscykelforvantningar": {
+    "titel": "Medarbetarnas förväntningar på livscykeln",
+    "underlag_till": "Spår 3 (Livscykelmodell)",
+    "ingress": "Det här är medarbetarnas förväntningar – hämtade från alla fem förvaltningar och grupperade per fas.",
+    "faser": [
+      {
+        "nr": 1,
+        "namn": "Idé & utforskande (sandlåda)",
+        "punkter": [
+          {"text": "Stark förväntan på att kunna börja i en sandlåda/testmiljö med fiktiv eller syntetisk data innan man rör vid skarp information.", "forvaltningar": ["SBF", "AMF", "VOF", "SFF"]},
+          {"text": "Grunden ska alltid vara ett verkligt verksamhetsbehov – undvik att bygga för att det är möjligt, inte för att det behövs.", "forvaltningar": ["SBF", "SFF", "SLF"]},
+          {"text": "På SFF ses processen som kopplad till det redan lagstadgade systematiska kvalitetsarbetet (SKA), inte som ett fristående spår.", "forvaltningar": ["SFF"]}
+        ]
+      },
+      {
+        "nr": 2,
+        "namn": "Klassificering & bedömning (trafikljuset)",
+        "punkter": [
+          {"text": "Genomgående efterfrågan på en enkel grön/gul/röd-klassificering som gör tydligt vad som är okej att experimentera med, pilotera eller kräver särskild prövning.", "forvaltningar": ["SBF", "AMF", "SFF", "VOF", "SLF"]},
+          {"text": "Önskemål om att kommunicera 'vad man FÅR göra' istället för att bara lista hinder och förbud.", "forvaltningar": ["SBF", "SFF", "VOF"]},
+          {"text": "Dataskyddssamordnare vill vara delaktiga redan när livscykelförslag tas fram, för att kunna bidra med sina perspektiv tidigt.", "forvaltningar": ["VOF"]}
+        ]
+      },
+      {
+        "nr": 3,
+        "namn": "Övergång från prototyp till pilot/drift",
+        "punkter": [
+          {"text": "En app ska inte kunna tas i drift 'huller om buller' – den måste först genomgå förvaltningens process och godkännande innan den tas i användning.", "forvaltningar": ["AMF", "SBF"]},
+          {"text": "Automatiserad driftsättning efterfrågas för tekniskt kunniga (t.ex. ett GitHub-flow), parallellt med ett enklare spår för icke-tekniker.", "forvaltningar": ["SLF", "SBF"]},
+          {"text": "En pilotfas/testperiod innan bred utrullning.", "forvaltningar": ["SLF"]}
+        ]
+      },
+      {
+        "nr": 4,
+        "namn": "Dokumentation & hantering av personberoende",
+        "punkter": [
+          {"text": "Krav på en standardiserad dokumentation (t.ex. en 'projekt.md-fil') som loggar prompthistorik och kodval, så att andra kan ta över eller supporta en lösning.", "forvaltningar": ["SBF", "AMF", "SFF", "SLF"]},
+          {"text": "Livscykeln måste tydligt adressera vem som tar över ansvaret om en lösning blir verksamhetskritisk eller om utvecklaren slutar/byter roll.", "forvaltningar": ["SBF", "VOF", "SLF"]},
+          {"text": "Efterfrågan på en tydlig ägarmodell/förvaltningsmodell över tid, inte bara vid övergången till drift.", "forvaltningar": ["SLF", "AMF"]}
+        ]
+      },
+      {
+        "nr": 5,
+        "namn": "Avveckling",
+        "punkter": [
+          {"text": "Vikten av en inbyggd mekanism för att städa bort inaktiva lösningar lyfts fram, för att undvika en 'app-kyrkogård'.", "forvaltningar": ["SBF", "SFF", "AMF"]}
+        ]
+      },
+      {
+        "nr": 6,
+        "namn": "Vilka som bör vara involverade",
+        "punkter": [
+          {"text": "Tvärprofessionella team tidigt i processen: innovatör, jurist, IT-säkerhet/dataskydd.", "forvaltningar": ["SBF", "AMF", "SLF", "VOF"]},
+          {"text": "Centralt IT-stöd (Digi/Plattform) för teknisk infrastruktur, säkra servrar och drift.", "forvaltningar": ["Samtliga"]},
+          {"text": "Chefer/ledningsgrupper för mandat och tidsavsättning.", "forvaltningar": ["SBF", "AMF", "VOF"]},
+          {"text": "Behovsägaren/slutanvändaren bör finnas kvar som stödperson/motor även efter att lösningen lämnat utvecklarens skrivbord.", "forvaltningar": ["SBF", "VOF", "SFF"]},
+          {"text": "På SFF lyfts även rektorer/skolledare och en 'processägare' som håller ihop beslutsvägen så att projekt inte fastnar.", "forvaltningar": ["SFF", "AMF", "SLF"]}
+        ]
+      }
+    ]
+  },
+
+  "avsnitt_8_plattformskrav": {
+    "titel": "Krav och behov på plattform och verktyg",
+    "underlag_till": "Spår 4 (Målbild teknik och support)",
+    "ingress": "Krav och önskemål som medarbetarna har uttryckt, hämtade från alla fem förvaltningar och grupperade per tema. Detta är underlag – inte en färdig kravspecifikation.",
+    "teman": [
+      {
+        "nr": 1,
+        "namn": "Infrastruktur & säkerhet",
+        "krav": [
+          {"text": "Stadsintern hosting på egna/kraftfulla servrar, så att data stannar inom stadens kontroll.", "forvaltningar": ["Samtliga"]},
+          {"text": "Single Sign-On (SSO)/Entra ID-koppling för inloggning med vanliga Helsingborgskonton.", "forvaltningar": ["SBF", "AMF", "SFF", "SLF"]},
+          {"text": "Tydlig separation mellan en 'sandlåda' för experiment och en produktionsmiljö.", "forvaltningar": ["SBF", "AMF", "VOF", "SLF"]}
+        ]
+      },
+      {
+        "nr": 2,
+        "namn": "Funktionalitet",
+        "krav": [
+          {"text": "Low-code/no-code-enkelhet som liknar Lovable, så att verksamhetsnära medarbetare kan bygga själva.", "forvaltningar": ["AMF", "SBF", "SLF"]},
+          {"text": "Parallellt spår för tekniskt kunniga med mer avancerade flöden (t.ex. GitHub flow).", "forvaltningar": ["SLF", "SBF"]},
+          {"text": "App-interoperabilitet – att lösningar ska kunna 'prata med varandra' och kopplas till exempelvis M365/Teams/Outlook.", "forvaltningar": ["SBF", "AMF"]},
+          {"text": "Automatiserad klassning/publicering utifrån risknivå.", "forvaltningar": ["SBF"]}
+        ]
+      },
+      {
+        "nr": 3,
+        "namn": "Resurser & bibliotek",
+        "krav": [
+          {"text": "Ett gemensamt app-/kodbibliotek ('sno och glo') där färdiga lösningar och kodsträngar kan återanvändas.", "forvaltningar": ["SBF", "SFF", "VOF", "SLF"]},
+          {"text": "Tillgång till fiktiv/syntetisk data och mallar för att kunna testa säkert.", "forvaltningar": ["VOF", "SLF"]},
+          {"text": "Vägledning kring verktygsval – vilken AI-modell passar vilken uppgift.", "forvaltningar": ["SBF", "SLF"]},
+          {"text": "Centralt hanterade licenser, så att enskilda medarbetare slipper betala privat för utvecklingsverktyg.", "forvaltningar": ["VOF", "SBF"]}
+        ]
+      },
+      {
+        "nr": 4,
+        "namn": "Support & styrning",
+        "krav": [
+          {"text": "Inbyggda kostnadstak för att undvika skenande utgifter vid användning av dyra externa modeller.", "forvaltningar": ["SBF", "AMF"]},
+          {"text": "Tillgång till både teknisk support och hjälp med prompt engineering.", "forvaltningar": ["AMF", "VOF", "SFF"]},
+          {"text": "Självrensande funktioner som städar bort inaktiva appar automatiskt.", "forvaltningar": ["SBF"]},
+          {"text": "Rättsligt stöd integrerat i gränssnittet (t.ex. checklistor/tröskelanalyser) snarare än som ett separat steg man måste komma ihåg.", "forvaltningar": ["SBF", "VOF"]}
+        ]
+      }
+    ]
+  },
+
+  "avsnitt_9_medskick": {
+    "titel": "Medskick till fortsatt arbete",
+    "ingress": "Fem temaområden som framträder i lägesbilden och som arbetsgruppen bör ha med sig när resultatet tas vidare i spår 2–5.",
+    "teman": [
+      {
+        "nr": "01",
+        "titel": "Teknisk infrastruktur och hosting",
+        "ikon": "server",
+        "punkter": [
+          "Stark efterfrågan på en säker, intern miljö (motsvarande Lovable men inom stadens nät) för att undvika skugg-IT på privata konton.",
+          "Appar behöver kunna flyttas från lokala datorer till stadsövergripande servrar för kontroll över data och stabil drift.",
+          "Single Sign-On (SSO) via Entra ID/AD för säker inloggning och minskat personberoende.",
+          "Två spår: ett grafiskt gränssnitt för icke-tekniker och mer avancerade flöden (t.ex. GitHub flow) för tekniskt kunniga."
+        ]
+      },
+      {
+        "nr": "02",
+        "titel": "Juridik, säkerhet och klassificering",
+        "ikon": "vag",
+        "punkter": [
+          "En tydlig klassificeringsmodell (trafikljuset) för grön/gul/röd baserat på informationskänslighet (GDPR/sekretess).",
+          "Fokus på 'vad man får göra' – tydliga ramar som uppmuntrar laglig innovation, inte bara hinder.",
+          "Centralt juridiskt stöd: en snabbväg till DSO, jurister och CISO för DPIA:er och säkerhetsprövningar tidigt."
+        ]
+      },
+      {
+        "nr": "03",
+        "titel": "Livscykelhantering och förvaltning",
+        "ikon": "recycle",
+        "punkter": [
+          "En stegvis process från utforskande/labb med fiktiv data till godkänd prototyp och stabil produktion.",
+          "Dokumentationskrav ('projekt.md-fil') som loggar prompthistorik och kodval för överlämning och support.",
+          "Hantering av personberoende: ansvar ska kunna flyttas från individ till team eller central funktion (Digi).",
+          "Planerad avveckling så att det inte uppstår en 'app-kyrkogård'."
+        ]
+      },
+      {
+        "nr": "04",
+        "titel": "Ledarskap och organisatorisk mognad",
+        "ikon": "users",
+        "punkter": [
+          "Chefer behöver kunskapsstöd och checklistor för att förstå vad de säger ja till ur risk- och ansvarsperspektiv.",
+          "Resurssättning: tid och budget måste kunna avsättas i medarbetarens ordinarie tjänst om en app ska förvaltas.",
+          "Tvärprofessionell samverkan där innovatörer, IT-experter och jurister möts tidigt ('antiloopp')."
+        ]
+      },
+      {
+        "nr": "05",
+        "titel": "Support, kultur och lärande",
+        "ikon": "graduation_cap",
+        "punkter": [
+          "Ett app-bibliotek ('sno och glo') för att dela kodsträngar och färdiga lösningar.",
+          "Workshops och 'AI-labb' med praktisk hjälp i prompt engineering för att sänka tröskeln.",
+          "Vägledning kring verktygsval – vilka AI-modeller passar vilka uppgifter, till exempel att Claude ofta är bättre på kodning än ChatGPT.",
+          "Behovet före tekniken – utveckling ska alltid utgå från ett verkligt verksamhetsbehov."
+        ]
+      }
+    ]
+  }
+}

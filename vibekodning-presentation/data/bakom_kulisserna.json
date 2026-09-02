@@ -1,0 +1,173 @@
+{
+  "_beskrivning": "Fullständig data från forma.sbfgid.se/bakom-kulisserna, uppdaterad 1 september 2026.",
+
+  "intro": {
+    "titel": "Bakom kulisserna",
+    "undertitel": "Så bygger och driftar vi FormA(I) — och vad som faktiskt krävs för att hålla en AI-byggplattform säker och igång.",
+    "text": "Med FormA(I) skriver du en mening och får en färdig app. Det ser enkelt ut — och det ska det göra. Men bakom den enkla rutan ligger en hel plattform av säkerhet, drift och felsökning. Den här sidan visar, steg för steg, vad som byggts och varför — på vanlig svenska."
+  },
+
+  "hur_mycket_jobb": {
+    "text": "En plattform som denna byggs inte en gång — den underhålls varje dag. Siffrorna nedan är räknade (inte uppskattade) den 1 september 2026.",
+    "loggade_steg_rattningar": 90,
+    "byggande_daglig_drift_veckor": 11,
+    "samverkande_tjanster": 18,
+    "sakerhetslager": 9,
+    "de_nio_sakerhetslagren": ["Inloggning med stadens konto (SSO)", "Samtyckesgrind", "Automatisk klassning som styr vilken AI som får användas", "Maskering av personuppgifter före molnanrop", "Isolerat byggsteg", "Appar som inte kan ringa hem", "Automatisk kodgranskning", "Sårbarhetsskanning av appens beroenden", "Integritetsvakt som larmar om plattformen ändras"]
+  },
+
+  "funktioner": [
+    {"nr": 1, "titel": "Egen AI på vår egen server", "fraga": "Vad gör att man kan chatta fram en app?", "punkter": [
+      {"rubrik": "En språkmodell som kör hos oss — inte hos någon annan", "tekniskt": "På en server med grafikkort (GPU) kör vi en lokal AI-modell via en gateway (LiteLLM) som dirigerar varje förfrågan. För tyngre appbyggen kan vi också använda kraftfulla molnmodeller — men alltid genom samma kontrollerade gateway.", "vanlig_svenska": "AI:n som bygger dina appar bor på en maskin vi själva styr över. Vi vet var den körs och vad den får och inte får göra — inget skickas i smyg vidare."},
+      {"rubrik": "Allt på svenska, med stadens egna regler inbyggda", "tekniskt": "En systemprompt tvingar svenska, rätt teknik och stadens säkerhetsregler. Den finns på flera ställen i bygg-kedjan och måste hållas i synk.", "vanlig_svenska": "Du skriver på vanlig svenska. AI:n är förinställd att bygga på det sätt som passar kommunen — du behöver inte kunna något om programmering."}
+    ]},
+    {"nr": 2, "titel": "Att bygga en app genom att skriva", "fraga": "Från en mening till en färdig app.", "punkter": [
+      {"rubrik": "Appen växer fram medan du skriver — i realtid", "tekniskt": "Byggaren strömmar AI:ns svar löpande (SSE) och tolkar filerna den skapar direkt. Vill du ändra något skickas hela samtalet med, så AI:n minns vad den byggt.", "vanlig_svenska": "Du ser appen ta form framför ögonen och kan be om ändringar i fler meningar. Det känns som att prata med en kollega som kodar åt dig."},
+      {"rubrik": "Färdiga mallar för olika förvaltningar", "tekniskt": "Ett bibliotek av kod-skelett (enkät, dashboard, dokument-Q&A, kunskapsbank m.fl.) förinläses så AI:n bygger ovanpå en känd, byggbar grund i stället för från noll.", "vanlig_svenska": "Behöver du inte börja från ett tomt blad — välj en mall som liknar det du vill ha och bygg vidare därifrån."},
+      {"rubrik": "Ladda upp eget underlag — bygg ovanpå din egen data", "tekniskt": "Du kan bifoga filer (text, CSV, Word, PDF, Excel) direkt i prompten. Texten läses ut i din webbläsare och följer med som underlag till AI:n. Samma automatiska personuppgifts-klassning gäller det bifogade innehållet som texten du själv skriver.", "vanlig_svenska": "Har du t.ex. intervjuresultat eller en lista i en fil? Ladda upp den när du beskriver appen, så bygger AI:n direkt utifrån din data. Innehåller filen personuppgifter växlar plattformen automatiskt till det säkra läget."}
+    ]},
+    {"nr": 3, "titel": "Att apparna faktiskt körs — på vår server", "fraga": "En app är inte klar förrän den kör säkert någonstans.", "punkter": [
+      {"rubrik": "Appen byggs och driftas på vår infrastruktur", "tekniskt": "När du klickar 'Kör på server' byggs appens kod i en isolerad, avskärmad byggmiljö (eget nätverk, begränsad åtkomst till systemet) och publiceras sedan på vår server.", "vanlig_svenska": "Din färdiga app lever hos oss, inte på någon okänd extern tjänst. Du får en egen adress bakom inloggning som du kan dela med kollegor."},
+      {"rubrik": "Byggmiljön kan inte komma åt resten av systemet", "tekniskt": "Byggsteget pratar med Docker genom en kraftigt begränsad proxy och körs på isolerade nät — en app som byggs kan inte påverka andra appar eller servern.", "vanlig_svenska": "Även om någon skulle försöka bygga något illasinnat är bygget inlåst i sin egen bubbla och kan inte ta sig vidare."}
+    ]},
+    {"nr": 4, "titel": "Att det 'bara funkar' — robusthet", "fraga": "Det svåraste är inte att bygga något en gång, utan att det fungerar varje gång.", "punkter": [
+      {"rubrik": "Om ett bygge misslyckas lagar plattformen det själv", "tekniskt": "En reparationsloop matar tillbaka byggfelen till AI:n ('skriv om bara dessa filer') och bygger om — flera gånger vid behov. Vanliga fel lagas automatiskt innan publicering.", "vanlig_svenska": "Du behöver inte förstå felmeddelanden. Plattformen försöker fixa problemen åt dig och säger till om något ändå inte gick."},
+      {"rubrik": "Den hänger sig inte och fastnar inte i 'Genererar...'", "tekniskt": "Vakthundar och hjärtslag (heartbeat) i strömmen upptäcker en död anslutning och ger ett rent felmeddelande med möjlighet att försöka igen, i stället för att frysa.", "vanlig_svenska": "Det här är en stor del av jobbet: att verktyget känns pålitligt. Mycket arbete läggs på att det inte ska hänga sig eller visa en vit ruta."}
+    ]},
+    {"nr": 5, "titel": "Säkerhetskontroll av den genererade koden", "fraga": "Frågan juristerna ställde: hur vet vi att koden är ofarlig?", "punkter": [
+      {"rubrik": "All kod granskas automatiskt innan publicering", "tekniskt": "En statisk säkerhetsscan läser igenom appens källkod och letar efter risker — hårdkodade lösenord, insmugglad körbar kod, försök att skicka data till okända adresser. Träffar ger ett spårbart, granskningsbart utlåtande.", "vanlig_svenska": "Innan en app blir tillgänglig kontrolleras den automatiskt. Det som ser riskabelt ut måste granskas av en människa innan det får publiceras."},
+      {"rubrik": "Förbjudna användningar stoppas", "tekniskt": "Appens beskrivning kontrolleras mot 'röda linjer' (EU:s AI-regler och stadens egna gränser). En förbjuden användning blockerar publicering.", "vanlig_svenska": "Plattformen säger nej till sådant som inte får byggas — du kan inte råka skapa något som bryter mot reglerna."}
+    ]},
+    {"nr": 6, "titel": "Skydd för personuppgifter", "fraga": "Det känsligaste får aldrig lämna huset.", "punkter": [
+      {"rubrik": "Appar med personuppgifter byggs bara med den lokala modellen", "tekniskt": "En automatisk klassning läser appens beskrivning. Nämns personuppgifter klassas appen om automatiskt och byggs enbart med den lokala AI:n på vår server — aldrig i molnet.", "vanlig_svenska": "Du behöver inte själv bedöma känslighet. Beskriver du persondata växlar plattformen automatiskt till det säkra läget."},
+      {"rubrik": "Vi byter till en starkare lokal modell så fort en sådan finns", "tekniskt": "I juni 2026 bytte vi till en kod-specialiserad modell (Codestral) och i augusti 2026 vidare till en nyare, större öppen modell (Qwen3.8-27B) som klarade alla test-appar i bygg-kedjan medan den förra bara klarade en av fyra. Modellen får plats i grafikkortets minne och svarar i samma takt som förra modellen.", "vanlig_svenska": "Den lokala AI:n bygger nu märkbart bättre appar — så även känsliga appar, som måste byggas hos oss och aldrig i molnet, blir användbara på riktigt."},
+      {"rubrik": "Extra maskering som skyddsnät mot molnet", "tekniskt": "För de fall en molnmodell används finns ett guardrail-lager (Presidio) på ett isolerat nät som kan maska personnummer, e-post och liknande innan något skickas.", "vanlig_svenska": "Flera lager säkerställer att känsliga uppgifter inte råkar skickas till en extern tjänst — ett bälte och hängslen."}
+    ]},
+    {"nr": 7, "titel": "Apparna kan inte 'ringa hem'", "fraga": "En färdig app ska inte kunna läcka data.", "punkter": [
+      {"rubrik": "Strikt regel om vad appen får kontakta", "tekniskt": "Färdiga appar serveras med en säkerhetspolicy (CSP) som låser fast vad de får ansluta till. I det säkra läget: ingenting utanför vår egen server.", "vanlig_svenska": "En app du byggt kan inte i smyg skicka information vidare till okända sidor på internet. Den är instängd till det den ska göra."}
+    ]},
+    {"nr": 8, "titel": "Två lägen: Säkert och Öppet ('Skapa')", "fraga": "Olika behov kräver olika frihet — utan att tappa säkerheten.", "punkter": [
+      {"rubrik": "Du väljer läge när du börjar bygga", "tekniskt": "Säkert läge är avskärmat (för interna verktyg och persondata). Öppet läge ('Skapa') tillåter inbäddningar från en kurerad lista av betrodda tjänster och använder en kraftfullare modell — men bara för appar UTAN personuppgifter.", "vanlig_svenska": "Behöver appen visa en karta eller en YouTube-film väljer du öppet läge. Beskriver du persondata flyttas du automatiskt tillbaka till det säkra läget."},
+      {"rubrik": "Det farliga öppnas aldrig", "tekniskt": "Även i öppet läge förblir det mest riskabla låst: appen kan inte köra extern kod och kan inte skicka data till okända adresser. En dataskydds-admin styr listan av tillåtna tjänster.", "vanlig_svenska": "Mer frihet att göra snygga appar — men samma grundskydd mot att data läcker."}
+    ]},
+    {"nr": 9, "titel": "En säker liten databas till varje app", "fraga": "Riktiga appar behöver spara data — på ett tryggt sätt.", "punkter": [
+      {"rubrik": "Varje app får sitt eget, isolerade datalager", "tekniskt": "Inbyggda funktioner låter appar spara strukturerad data, ladda upp filer och läsa den redan inloggade användarens identitet — allt på vår egen infrastruktur, isolerat per app.", "vanlig_svenska": "Appar kan komma ihåg saker mellan besök utan att du behöver sätta upp någon databas själv — och utan att data hamnar utanför."}
+    ]},
+    {"nr": 10, "titel": "Vem som ser vad", "fraga": "Du bestämmer vem appen är till för.", "punkter": [
+      {"rubrik": "Inloggning, delning och godkännande", "tekniskt": "Hela plattformen ligger bakom inloggning (Cloudflare Access, @helsingborg.se). Appens ägare kan begära att dela den med en kollegas e-postadress; en administratör godkänner innan delningen aktiveras.", "vanlig_svenska": "Bara du och de du väljer kommer åt din app. Du delar med en kollega, en admin nickar, och då — men först då — får hen tillgång."}
+    ]},
+    {"nr": 11, "titel": "Spårbarhet och styrning", "fraga": "Allt som byggs ska gå att följa upp.", "punkter": [
+      {"rubrik": "AI-register, byggdagbok och loggar", "tekniskt": "Varje app får en byggdagbok (project.md) med syfte och datahantering, hamnar i stadens AI-register med sin känslighetsnivå, och fel loggas så de snabbt kan rättas.", "vanlig_svenska": "Det finns alltid svar på 'vad är den här appen, vem byggde den och hur känslig är den?' — viktigt för en offentlig verksamhet."}
+    ]},
+    {"nr": 12, "titel": "Ett eget gränssnitt — och drift dygnet runt", "fraga": "Plattformen är byggd, bytt ut och underhålls kontinuerligt.", "punkter": [
+      {"rubrik": "Vi bytte ut motorn under huven", "tekniskt": "Vi började med ett befintligt open source-verktyg, men byggde sedan ett eget gränssnitt (forma-ui) anpassat för staden — med mörkt läge, tillgänglighet och stadens profil.", "vanlig_svenska": "Verktyget du använder är skräddarsytt för Helsingborg, inte en generisk produkt."},
+      {"rubrik": "Servern, uppdateringar och kostnadskontroll sköts löpande", "tekniskt": "Plattformen körs som ett tiotal samverkande tjänster (Docker) på en server i Sverige/EU, bakom en säker tunnel. En budgetvakt larmar om AI-kostnaden närmar sig en gräns.", "vanlig_svenska": "Bakom en enkel ruta att skriva i ligger ständig drift: uppdateringar, övervakning och felsökning — ofta flera gånger om dagen."}
+    ]},
+    {"nr": 13, "titel": "En knapp för att anmäla fel — som AI:n själv försöker laga", "fraga": "Om något krånglar ska det vara enkelt att säga till — och snabbt att laga.", "punkter": [
+      {"rubrik": "Du beskriver problemet, en AI-agent försöker laga det", "tekniskt": "En separat felanmälningssida (bakom inloggning) låter dig beskriva ett problem och bifoga en skärmbild. En AI-agent arbetar på en ISOLERAD kopia av plattformens kod, försöker rätta felet och kör automatiska tester innan något går vidare.", "vanlig_svenska": "Stöter du på ett fel behöver du inte kunna beskriva det tekniskt. En AI försöker laga själva plattformen — inte bara din app."},
+      {"rubrik": "En människa godkänner alltid innan en fix går live", "tekniskt": "Endast om AI:ns lagning klarar testgrinden förbereds den som ett granskningsbart förslag som en människa läser igenom och godkänner innan det driftsätts. Automatisk driftsättning är avstängd som standard.", "vanlig_svenska": "AI:n får föreslå en lösning, men aldrig ändra den skarpa plattformen på egen hand. En människa säger alltid ja först."}
+    ]},
+    {"nr": 14, "titel": "Full koll på AI-kostnaden", "fraga": "Molnmodeller kostar pengar — så vi följer varenda krona.", "punkter": [
+      {"rubrik": "Vi ser i klartext vad AI:n kostar och hur nära budgettaket vi är", "tekniskt": "En kostnadsöversikt (för administratörer) visar den samlade AI-kostnaden och hur mycket av budgeten som förbrukats, uppdelat på de olika modellerna. Lokala byggen på vår egen server är gratis och räknas inte mot molnbudgeten.", "vanlig_svenska": "Molnmodeller kostar per användning. Vi följer kostnaden löpande så att den aldrig skenar iväg — och det mesta som byggs lokalt är helt gratis."},
+      {"rubrik": "Varje del har sin egen budget — en gräns stoppar bara sig själv", "tekniskt": "De olika funktionerna använder var sin budgetbegränsade tillgång till AI:n, med egen loggning. Slår en del i taket stoppas just den, utan att påverka övriga.", "vanlig_svenska": "Om en funktion skulle använda ovanligt mycket AI stoppas just den — resten fungerar vidare, och vi ser direkt var det hände."}
+    ]},
+    {"nr": 15, "titel": "Färdiga verktyg — du behöver inte bygga en app", "fraga": "Bildskaparen och de två transkriberingssidorna: ligger i menyn för alla.", "punkter": [
+      {"rubrik": "Bildskaparen — beskriv en bild i text", "tekniskt": "Sidan (forma.sbfgid.se/bild) skickar din beskrivning genom samma kontrollerade gateway som allt annat, till en molnbaserad bildmodell med inbyggd innehållssäkerhet. Varje färdig bild märks som AI-genererad: en synlig etikett OCH information inbäddad i själva bildfilen.", "vanlig_svenska": "Skriv vad du vill se, få en bild. Den är märkt som AI-skapad. OBS: detta är den enda funktionen som använder en modell utanför kommunen, så beskriv aldrig något som innehåller personuppgifter eller känsligt material."},
+      {"rubrik": "Transkribering — ladda upp en ljud- eller videofil", "tekniskt": "Sidan (forma.sbfgid.se/transkribering) skickar filen till stadens EGEN tal-till-text på servern (KB-Whisper, tränad på svenska). Ingen ljuddata går till någon extern leverantör och ingen ljudfil sparas hos oss.", "vanlig_svenska": "Har du en mötesinspelning? Ladda upp den och få texten. Modellen skriver inte ut vem som säger vad, och den hör fel ibland — läs alltid igenom texten innan du använder den."},
+      {"rubrik": "Transkript — spela in mötet direkt i webbläsaren", "tekniskt": "Sidan (forma.sbfgid.se/transkript) spelar in mikrofonen och/eller mötesljudet och skickar inspelningen i korta avsnitt till tal-till-texten under mötet. En knapp skriver mötesanteckningar med den LOKALA språkmodellen, eftersom mötestext kan innehålla personuppgifter.", "vanlig_svenska": "Du slipper leta efter en inspelningsfil: starta sidan när mötet börjar och texten kommer löpande. Berätta för deltagarna att mötet transkriberas. Att bjuda in FormA(I) som en egen deltagare i Teams kräver behörigheter från IT och är inte igång än."}
+    ]}
+  ],
+
+  "utvecklingslogg": [
+    {"datum": "17 juni", "titel": "Servern föds", "punkter": ["Vi sätter upp en server med grafikkort, härdar den och installerar grunden för att kunna köra AI lokalt."]},
+    {"datum": "18 juni", "titel": "Verktyg du kan använda utan att bygga något", "punkter": [
+      "Två färdiga sidor läggs till i menyn för alla: Bildskaparen (beskriv en bild i text och få den ritad, med innehållssäkerhet och AI-märkning) och Transkribering (ladda upp en ljud- eller videofil och få texten).",
+      "Transkriberingen använder stadens EGEN tal-till-text på servern — ljudfilen lämnar aldrig kommunen.",
+      "Ärligt om baksidan: tal-till-texten var trasig i det tysta ända till 17 augusti (tjänsten lyssnade på fel port). Sidan fanns, men gav ingen text."
+    ]},
+    {"datum": "20–23 juni", "titel": "Första byggaren fungerar", "punkter": [
+      "Du kan bygga en app genom att chatta, köra den på servern och dela den via e-post.",
+      "Automatisk översikt (byggdagbok) per app, app-översikt med grön/gul/röd känslighet.",
+      "PDF-läsning och kunskapssökning (RAG) i byggda appar.",
+      "Robusthetsregler, isolerat byggsteg och en reparationsloop som lagar byggfel.",
+      "Agentiska flöden (n8n) driftsatta för automatisering."
+    ]},
+    {"datum": "24 juni", "titel": "Träffsäkerheten höjs", "punkter": [
+      "Rättar fel som gjorde att nästan alla byggen misslyckades (fel arbetsbeskrivning till AI:n).",
+      "Reparationsloopen får se den trasiga kodraden; paket hanteras automatiskt.",
+      "Vi mäter byggkvaliteten per modell för att kunna jämföra."
+    ]},
+    {"datum": "25 juni", "titel": "Ett eget gränssnitt byggs — på en dag", "punkter": [
+      "Eget gränssnitt (forma-ui) byggs från grunden: chatt, kodvy, live-förhandsvisning.",
+      "Mallar, 'Mina appar', identitet och inloggning, dela-funktion och admin-godkännande.",
+      "Snabbare laddning, mörkt läge, tillgänglighet, animationer och professionell startsida."
+    ]},
+    {"datum": "26 juni", "titel": "Säkerhetslager och bytet av motor", "punkter": [
+      "Personuppgiftsskydd (Presidio) på isolerat nät; maskering mot molnmodeller.",
+      "Appar kan inte längre 'ringa hem' (säkerhetspolicy på körda appar).",
+      "Översikt, delning och en server-sida modell-grind i byggaren.",
+      "Cutover: det egna gränssnittet ersätter det gamla verktyget."
+    ]},
+    {"datum": "28 juni", "titel": "Automatisk granskning + stort test", "punkter": [
+      "Automatisk säkerhetsgranskning av all genererad kod (juristernas fråga).",
+      "Ett stort test (13 av 13 godkända) av bygge, datalagring, sökning, delning och färgklassning."
+    ]},
+    {"datum": "29 juni", "titel": "Skarpa rättningar och öppen lane börjar", "punkter": [
+      "Rättar ett fel där en maskeringsregel korrumperade moln-byggen.",
+      "Öppna läget ('Skapa') börjar byggas: lägesväljare och säker hantering av inbäddningar."
+    ]},
+    {"datum": "30 juni", "titel": "Lovable-paritet och finputs", "punkter": [
+      "Öppna läget kör en kraftfull modell och får en egen säker databas (data, filer, identitet).",
+      "Robusthet: slutar fastna i 'Genererar', lagar sig själv bättre.",
+      "Lägesmedveten profil, byggdagbok skapas direkt vid start, och 'Öppna & fortsätt redigera' för befintliga appar.",
+      "Sidan 'Bakom kulisserna' skapas."
+    ]},
+    {"datum": "1 juli", "titel": "Självläkning och kostnadsöversikt", "punkter": [
+      "En felanmälningssida där en AI-agent försöker laga plattformen själv — men en människa godkänner alltid innan något går live.",
+      "Kostnadsöversikt för administratörer: samlad AI-kostnad och budgetläge per modell."
+    ]},
+    {"datum": "3 juli", "titel": "Ladda upp filer i prompten", "punkter": [
+      "Du kan nu bifoga eget underlag (text, CSV, Word, PDF, Excel) när du beskriver appen.",
+      "Skarpt testat mot riktiga Word-, PDF- och Excel-filer så att texten läses ut korrekt."
+    ]},
+    {"datum": "9–30 juli", "titel": "Plattformen stod stabil utan tillsyn", "punkter": [
+      "Tre veckor utan någon som byggde eller lagade: alla tjänster uppe, inga serverfel, inga avbrott.",
+      "Vid genomgången efteråt hittade vi ändå EN användarhändelse i loggarna att gå till botten med — den blev grunden till rättningarna nedan."
+    ]},
+    {"datum": "30 juli", "titel": "Bygget som såg lyckat ut fast ingenting hände", "punkter": [
+      "Ett bygge kunde säga 'klart' utan att ha skapat en enda fil. Nu sägs det rakt ut i gränssnittet med tydligt felmeddelande och en 'Försök igen'-knapp.",
+      "Grundorsaken var en för lång beskrivning: den lokala AI:n svarade med löptext i stället för kod. Nu finns en gräns med klarspråk INNAN du trycker på knappen.",
+      "Följdfrågor som bara ska besvaras i text räknas inte längre som fel."
+    ]},
+    {"datum": "30 juli (2)", "titel": "Stora underlag i öppna läget — och en lucka som stängdes på vägen", "punkter": [
+      "Förberedelsen avslöjade att bara början av din beskrivning lästes när plattformen avgjorde om texten innehöll personuppgifter. Nu klassas HELA underlaget.",
+      "Gränsen för hur mycket underlag du får skicka med beror nu på läget: generös i öppna läget, striktare i det säkra läget.",
+      "Innehåller texten personuppgifter flyttas bygget automatiskt till det säkra läget — och den striktare gränsen gäller, även om du bad om öppet läge."
+    ]},
+    {"datum": "17 augusti", "titel": "Starkare lokal AI, dubblad kontext och lagad transkribering", "punkter": [
+      "Vi bytte den lokala modellen till en nyare öppen modell (Qwen3.8-27B) efter att ha mätt den genom hela bygg-kedjan: 3 av 3 test-appar fungerade, mot 1 av 4 för den förra.",
+      "Grafikkortet ställdes om så att AI:n kan hålla dubbelt så mycket text i huvudet — samma hårdvara, ingen extra kostnad.",
+      "Transkriberingstjänsten hade aldrig fungerat: tjänsten lyssnade på fel port, så noll ljudfiler blev text. Nu lagad — men den identifierar inte vem som säger vad."
+    ]},
+    {"datum": "28 augusti", "titel": "Svar på säkerhetsgranskningen", "punkter": [
+      "Stadens säkerhetschef gjorde en riskanalys av FormA(I). Vi byggde klart det som saknades: automatisk sårbarhetsskanning, kontroll mot tillgänglighetskraven (WCAG), extra kodgranskning.",
+      "Skyddet mot personuppgifter gjordes 'fail-safe': om maskeringstjänsten inte svarar stoppas anropet i stället för att släppas igenom.",
+      "Varje app fick en egen gräns för hur många AI-anrop en enskild användare kan göra.",
+      "Granskningsrapporterna för en app kan nu läsas av appens ägare — inte bara av admin."
+    ]},
+    {"datum": "31 augusti", "titel": "Möten: inspelning och transkribering — plus Word- och PDF-filer", "punkter": [
+      "Ny sida FormA(I) — Transkript: spela in ett möte direkt i webbläsaren och få texten löpande. Ljudet skickas bara till stadens egen tal-till-text och ingen ljudfil sparas.",
+      "En knapp skriver mötesanteckningar (sammanfattning, beslut, åtgärder, öppna frågor) — med den lokala AI:n.",
+      "Word-, ODT-, PDF- och textfiler kan nu laddas upp på båda transkriberingssidorna.",
+      "Rättade AI-registret (admin): sidan visade inga appar pga en trafikregelbugg. 49 appar syns nu igen.",
+      "AI-registret visar nu bara appar som klarat den automatiska kodgranskningen och inte väntar på ett beslut.",
+      "Ny integritetsvakt: två gånger om dygnet (06:00 och 18:00) tas ett fingeravtryck av plattformens kod och konfiguration och jämförs med ett godkänt normalläge. Avviker något larmar den."
+    ]},
+    {"datum": "1 september", "titel": "Guidade rundturer med berättarröst", "punkter": [
+      "Åtta guidade rundturer som lägger sig ovanpå de riktiga sidorna, pekar på rätt knapp och berättar vad den gör — med inspelad svensk röst.",
+      "Rutan där du beskriver din app visade bara två rader, så det gick inte att läsa sin egen text. Den växer nu med innehållet."
+    ]}
+  ],
+
+  "avslutning": "Det här är en levande sida. Plattformen utvecklas hela tiden, och listan fylls på i takt med att nya funktioner och förbättringar driftsätts."
+}

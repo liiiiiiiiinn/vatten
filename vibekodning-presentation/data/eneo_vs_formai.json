@@ -1,0 +1,85 @@
+{
+  "_beskrivning": "Fullständig data från Eneo_vs_FormAI_en-sidare.docx, av Andreas Gunnarsson.",
+
+  "intro": {
+    "rubrik": "Eneo eller FormA(I)",
+    "text": "Två AI-system, två helt olika jobb. Eneo är där vi frågar AI:n. FormA(I) är där AI:n bygger verktyget.",
+    "huvudpoang": "Det ena ersätter inte det andra — och överlappningen är liten. FormA(I) använder till och med Eneo där det passar. Eneo ger dig ett svar. FormA(I) ger dig ett system som blir kvar och som en hel arbetsgrupp använder i vardagen. Att välja bort FormA(I) för att vi har Eneo är som att välja bort Word för att vi har Teams. Alternativet till FormA(I) är inte Eneo — det är att köpa in externa verktyg som Lovable eller Bolt, där kommunens data lämnar vår kontroll."
+  },
+
+  "oversikt": {
+    "eneo": {"url": "eneo.helsingborg.se", "beskrivning": "Kommunens chattplattform. Du skriver en fråga, laddar upp dokument, bygger assistenter med egna kunskapsbaser — och får text tillbaka. Byggd på det öppna intric-ramverket, med sitt eget assistent-API.", "slogan": "Samtalet med experten."},
+    "formai": {"url": "forma.sbfgid.se · skapa.sbfgid.se · fix.sbfgid.se", "beskrivning": "Stadsbyggnadsförvaltningens byggverkstad. Du beskriver ett verktyg, och plattformen skriver koden, kör den i sandlåda och driftsätter en färdig webbapp med egen adress, egen databas och inloggning med kommunkonto.", "slogan": "Experten som bygger verktyget åt dig."}
+  },
+
+  "jamforelse": [
+    {"kategori": "GRUNDLÄGGANDE", "fraga": "Grundidé", "eneo": "Chatta med AI — en assistent du för en dialog med.", "formai": "Bygga med AI — en verkstad som producerar körbara system."},
+    {"kategori": "GRUNDLÄGGANDE", "fraga": "Det du får ut", "eneo": "Text i ett chattfönster — svar, sammanfattning, utkast.", "formai": "En fungerande webbapp med egen adress, som andra kan logga in i."},
+    {"kategori": "GRUNDLÄGGANDE", "fraga": "Livslängd", "eneo": "Samtalet är över när du stänger fliken. Du kopierar ut det du vill ha kvar.", "formai": "Appen finns kvar, används dagligen och kan byggas vidare på."},
+    {"kategori": "GRUNDLÄGGANDE", "fraga": "Vem använder resultatet", "eneo": "Du själv, en person åt gången.", "formai": "Hela arbetsgruppen eller verksamheten — appen är ett fleranvändarverktyg."},
+    {"kategori": "GRUNDLÄGGANDE", "fraga": "Tid till nytta", "eneo": "Sekunder. Öppna och skriv.", "formai": "Timmar till dagar. Du bygger något som sedan sparar tid varje vecka."},
+    {"kategori": "GRUNDLÄGGANDE", "fraga": "Teknisk grund", "eneo": "intric — öppen källkod, utvecklad för kommunsektorn.", "formai": "Egen stack: gateway, policytjänst, kodsandlåda, egen GPU-server."},
+
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Ställa frågor, sammanfatta, skriva utkast", "eneo": "Ja. Det är hela poängen.", "formai": "Delvis. Går, men är inte det FormA(I) är till för."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Egna kunskapsbaser på uppladdade dokument", "eneo": "Ja. Kärnfunktion, med assistenter och delade ytor.", "formai": "Delvis. Per projekt, styrt av klassning: öppet material via Eneo, känsligt i lokal databas."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Bygga en app utan att kunna koda", "eneo": "Nej.", "formai": "Ja. Kärnfunktionen. Beskriv i text, få en körbar app."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Egen databas i det som byggs", "eneo": "Nej. Chatten sparar inga strukturerade uppgifter åt en verksamhet.", "formai": "Ja. Varje app får sin egen databas och sitt eget filutrymme."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Skapa bilder", "eneo": "Nej. Eneo ger enbart tillgång till språkmodeller.", "formai": "Ja. Bildgenerering direkt i prompten, via samma styrning som texten."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Transkribera möten och ljudfiler", "eneo": "Nej. Ingår inte i det vi har dokumenterat.", "formai": "Ja. Svensktränad KB-Whisper som körs på vår egen server. Även inbyggt i byggda appar."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Läsa Word och PDF", "eneo": "Ja. Som underlag i chatten.", "formai": "Ja. Både i transkriptverktyget och i byggda appar."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Automatisk felrättning av en app", "eneo": "Nej.", "formai": "Ja. AI-felfixaren tar emot felrapporter och föreslår en färdig rättning."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Säkerhetsgranskning av kod och tillgänglighet", "eneo": "Nej.", "formai": "Ja. Kodgranskning, beroendekontroll och WCAG-kontroll på det som byggs."},
+    {"kategori": "VAD DU KAN GÖRA", "fraga": "Publicera något andra kan använda", "eneo": "Delvis. Du kan dela en assistent — men inte ett verktyg med egen logik.", "formai": "Ja. Appen får en adress och släpps in bakom kommunens inloggning."},
+
+    {"kategori": "DATA OCH SÄKERHET", "fraga": "Var körs känsligt material", "eneo": "I molnmodeller — delar av dem körs i USA.", "formai": "På vår egen GPU-server i EU. Känsligt material lämnar aldrig huset."},
+    {"kategori": "DATA OCH SÄKERHET", "fraga": "Vem avgör vart datan går", "eneo": "Användaren, genom att välja rätt assistent.", "formai": "Systemet. Klassningen av projektet styr automatiskt vilka modeller som får användas."},
+    {"kategori": "DATA OCH SÄKERHET", "fraga": "Maskning av personuppgifter", "eneo": "Nej. Inte i vår dokumentation.", "formai": "Ja. Integritetsvakt och registerfilter som larmar på personuppgifter."},
+    {"kategori": "DATA OCH SÄKERHET", "fraga": "Spärr mot att data läcker ut", "eneo": "Enligt Eneos egna villkor.", "formai": "Egress-spärr: bara gatewayen får nå internet. Byggda appar kan inte ringa ut alls."},
+    {"kategori": "DATA OCH SÄKERHET", "fraga": "Körs okänd AI-genererad kod säkert", "eneo": "Frågan uppstår inte — ingen kod körs.", "formai": "Ja — allt körs i isolerad sandlåda med niolagers skydd."},
+    {"kategori": "DATA OCH SÄKERHET", "fraga": "Inloggning", "eneo": "Kommunkonto.", "formai": "Kommunkonto (@helsingborg.se) framför hela plattformen."},
+
+    {"kategori": "STYRNING, KOSTNAD OCH INTEGRATION", "fraga": "API-nycklar", "eneo": "Personliga. Bundna till en enskild medarbetare — går inte att bygga fleranvändarverktyg på.", "formai": "Tjänstenycklar. Styrs per projekt och arbetsyta av vår egen gateway."},
+    {"kategori": "STYRNING, KOSTNAD OCH INTEGRATION", "fraga": "Budgettak", "eneo": "Följer Eneos uppsättning.", "formai": "Eget tak per projekt och nyckel, med loggning av varje anrop."},
+    {"kategori": "STYRNING, KOSTNAD OCH INTEGRATION", "fraga": "Gränssnitt mot andra system", "eneo": "Eget assistent-API (intric-format).", "formai": "Branschstandard (OpenAI-format) — går att koppla ihop med n8n och andra verktyg direkt."},
+    {"kategori": "STYRNING, KOSTNAD OCH INTEGRATION", "fraga": "Val av modell", "eneo": "Eneos utbud.", "formai": "Två banor: lokal modell på egen GPU för känsligt, starkare molnmodeller för öppet material."},
+    {"kategori": "STYRNING, KOSTNAD OCH INTEGRATION", "fraga": "Förhållande till varandra", "eneo": "Fristående plattform.", "formai": "Använder Eneo där det passar — samma lokala modellpool och Eneos kunskapsfunktioner."},
+
+    {"kategori": "VEM DET ÄR TILL FÖR", "fraga": "Typisk användare", "eneo": "Alla medarbetare, i det dagliga skrivandet och läsandet.", "formai": "Verksamhetsutvecklare och handläggare som saknar ett systemstöd och inte får ett upphandlat."},
+    {"kategori": "VEM DET ÄR TILL FÖR", "fraga": "Typiskt behov", "eneo": "'Sammanfatta det här yttrandet.'", "formai": "'Vi behöver ett sätt att registrera och följa upp våra ärenden.'"},
+
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Var plattformen körs", "eneo": "Eneos egen drift, med molnmodeller bakom.", "formai": "Dedikerad GPU-server hos svensk molnleverantör (Elastx), bakom Traefik och Cloudflare-tunnel."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Modell för känsligt material", "eneo": "Ingen lokal modell under vår egen kontroll.", "formai": "Qwen3.8-27B (Apache 2.0) via Ollama på GPU:n — 65k kontextfönster, hela modellen i eget VRAM."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Styrpunkt för modellanrop", "eneo": "Eneos egen dirigering.", "formai": "En gateway (LiteLLM) som allt passerar: loggning, budget, tillåtna modeller per nyckel."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Klassningsregler", "eneo": "Ingen maskinläsbar klassning i vår regi.", "formai": "En regelfil kopplar dataklass till tillåtna modeller — koden kan inte gå förbi den."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Sök i egna dokument (RAG)", "eneo": "Kunskapsbaser i Eneos egen lagring.", "formai": "Klassningsstyrt: öppet och internt material via Eneo, känsligt i lokal vektordatabas som aldrig lämnar servern."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Isolering av genererad kod", "eneo": "Ej relevant.", "formai": "Sandlåda utan utgående nätverk, låst innehållspolicy i webbläsaren och separat byggnät."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Tal till text", "eneo": "Ingår inte.", "formai": "KB-Whisper large i CTranslate2-format, int8 på CPU. Ingen talaridentifiering."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Källkod och ägande", "eneo": "Öppen källkod (intric), men driften följer plattformen.", "formai": "All plattforms- och appkod i vårt eget git-repo — kan exporteras, granskas och flyttas."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Kostnadsspårning", "eneo": "Passerar aldrig vår gateway — kostnaden syns bara hos leverantören.", "formai": "Varje anrop loggas per projekt och nyckel i gatewayen."},
+    {"kategori": "UNDER HUVEN — TEKNISKA DETALJER", "fraga": "Uppdatering och drift", "eneo": "Görs av Eneo-teamet.", "formai": "Docker compose på servern — hämta, bygg, starta om. Driftsättningarna loggas i en levande logg."}
+  ],
+
+  "vilket_ska_jag_anvanda": [
+    {"scenario": "Sammanfatta ett långt dokument", "val": "Eneo"},
+    {"scenario": "Skriva om en text, få förslag, bolla en formulering", "val": "Eneo"},
+    {"scenario": "Fråga mot en samling styrdokument", "val": "Eneo"},
+    {"scenario": "Ett formulär som flera personer ska fylla i, med uppföljning", "val": "FormA(I)"},
+    {"scenario": "Ett litet register eller en checklista som ska leva vidare", "val": "FormA(I)"},
+    {"scenario": "Transkribera ett möte utan att ljudet lämnar kommunen", "val": "FormA(I)"},
+    {"scenario": "Skapa en bild till en presentation", "val": "FormA(I)"},
+    {"scenario": "Ett verktyg som hanterar personuppgifter", "val": "FormA(I)"},
+    {"scenario": "Prova en idé innan vi vet om den är värd att upphandla", "val": "FormA(I)"},
+    {"scenario": "Utforska ett område och sedan bygga stödet för det", "val": "Båda — i den ordningen"}
+  ],
+
+  "fyra_saker_eneo_inte_kan": [
+    {"titel": "Bygger inga appar.", "text": "Eneo ger text. FormA(I) genererar kod, kör den i sandlåda och driftsätter den."},
+    {"titel": "Skapar inga bilder.", "text": "Eneo ger tillgång till språkmodeller, inte bildmodeller."},
+    {"titel": "Personliga nycklar.", "text": "Eneos API-nycklar är bundna till en enskild medarbetare. En plattform för flera verksamheter behöver tjänstenycklar som styrs per projekt."},
+    {"titel": "Fel sorts gränssnitt.", "text": "Eneo nås via sitt eget assistent-API. Att tvinga in byggverktyget den vägen vore att bygga om det från grunden och ändå tappa funktioner."}
+  ],
+
+  "kortsvaret": "Eneo är där vi frågar AI:n. FormA(I) är där AI:n bygger verktyget. Det ena ersätter inte det andra — FormA(I) använder till och med Eneo där det passar.",
+
+  "kallnot": "Uppgifterna om FormA(I) kommer från plattformens egen dokumentation och driftsättningslogg. Uppgifterna om Eneo bygger på vår dokumenterade genomgång inför Azure-beställningen 2026-06-07 och bör stämmas av med Eneo-teamet innan de används i ett formellt beslutsunderlag."
+}

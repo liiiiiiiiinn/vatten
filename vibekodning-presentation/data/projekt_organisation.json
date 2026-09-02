@@ -1,0 +1,108 @@
+{
+  "_beskrivning": "Data från Uppdragsbeskrivning AI-genererade applikationer och Projektupplägg - vibekodade lösningar.",
+
+  "uppdrag": {
+    "bakgrund": "Med hjälp av generativ AI går det idag att på kort tid bygga små, skräddarsydda applikationer utan traditionell systemutvecklingsprocess. Metoden brukar kallas vibe-coding eller AI-assisterad utveckling och innebär att en användare beskriver sitt behov i naturligt språk och låter AI:n generera den kod som krävs. Resultatet är inte en chatbot eller AI-assistent, utan ett fungerande mikrosystem — ett verktyg som löser en specifik uppgift för en specifik del av verksamheten.",
+    "varfor_arbetsgrupp": "Fenomenet sänker tröskeln för vem som kan bygga digitala lösningar och hur snabbt det kan ske. Det skapar nya möjligheter att möta verksamhetens behov, men reser också frågor om säkerhet, förvaltning, juridik och kvalitet. AI-utvecklingsgruppen har därför beslutat att tillsätta en arbetsgrupp som ska utforska området.",
+    "syfte": "Arbetsgruppen ska bygga en gemensam förståelse för vad egenbyggda AI-lösningar innebär i vår kontext, identifiera möjligheter och risker, samt föreslå hur vi kan ta tillvara potentialen utan att kompromissa med informationssäkerhet, integritet och förvaltningsbarhet.",
+    "huvudfraga": "Rekommenderar vi att Helsingborg stad möjliggör AI-genererad apputveckling i förvaltningarna och i så fall under vilka villkor? Rekommendationen ska vara hanterbar för beslutsfattare, inte lämna frågan öppen."
+  },
+
+  "mal_och_leveranser": [
+    {"namn": "Lägesbild", "beskrivning": "En kortfattad beskrivning av vad fenomenet innebär, exempel på användningsområden och hur det förhåller sig till befintlig systemutveckling och förvaltning."},
+    {"namn": "Möjligheter och risker", "beskrivning": "Analys av nyttor, risker och beroenden, inklusive aspekter kring säkerhet, juridik, dataskydd och kvalitet."},
+    {"namn": "Livscykelmodell för AI-genererade mikrosystem", "beskrivning": "En enkel styrningsmodell för hela livscykeln, från idé till avveckling. Ska som minimum adressera: registrering/ägarskap, informationsklassning, kunskapsberoende, verktygs-/modellberoende, avvecklingsprocess. Ska vara praktiskt tillämpbar för en verksamhetsutvecklare utan IT-bakgrund."},
+    {"namn": "Prototyprapport", "beskrivning": "Dokumentation av minst ett verkligt experiment där arbetsgruppen själv använt ett AI-utvecklingsverktyg för att bygga ett enkelt mikrosystem. Ska beskriva: vad som byggdes, vilka verktyg som användes, vad som fungerade, vad som var problematisk, vilka frågeställningar som uppstod i praktiken."},
+    {"namn": "Rekommendation", "beskrivning": "Arbetsgruppens svar på huvudfrågan, hanterbar för beslutsfattare."}
+  ],
+
+  "avgransningar": [
+    "Fokus ligger på små, verksamhetsspecifika applikationer som tas fram med stöd av AI — inte på AI-assistenter, chatbottar eller större systemupphandlingar.",
+    "Arbetsgruppen tar fram underlag och rekommendationer. Beslut om införande och eventuella investeringar fattas i ordinarie linje.",
+    "Upphandling och faktiskt införande av nya plattformar eller verktyg ingår inte, men kan föreslås som nästa steg.",
+    "Uppdraget utgår från att vibe-coding redan sker eller kommer att ske i verksamheten, med eller utan formellt stöd. Syftet är inte att hindra detta, utan att skapa förutsättningar för att det sker på ett säkert och förvaltningsbart sätt."
+  ],
+  "avgransningar_projektupplagg": ["Projektet levererar inte: utbildningsprogram, fullständig klassning för alla möjliga datatyper, färdiga avtal eller upphandlingsunderlag. Det som tas fram är principer och rekommendationer."],
+
+  "organisation": {
+    "gruppledare": "Linn Frick — driver arbetet, kallar till möten och rapporterar till AI-utvecklingsgruppen. Rollbeskrivning i projektupplägget: intraprenör, projektledare och sammanhållare.",
+    "arbetsdrivande_team": [
+      {"namn": "Linn", "roll": "Intraprenör, projektledare och sammanhållare"},
+      {"namn": "Maria Sjödin", "roll": "UX-designer — behov, nuläge, typfall, intervjuer och användarperspektiv (deltagare innovation)"},
+      {"namn": "Ehsan Zilaei", "roll": "Stödmodell, livscykel, tekniska principer (deltagare systemutveckling)"},
+      {"namn": "Björn Lindell", "roll": "Förankring i IT och vägval (deltagare AI-utvecklingsgrupp)"},
+      {"namn": "Person från IT-plattform", "roll": "Driftbarhet, målbild, realism (tillsätts efter dialog mellan Björn och Maria)"},
+      {"namn": "Andreas Gunnarsson", "roll": "Dra nytta av hans kompetens och erfarenheter (deltagare SBF)"}
+    ],
+    "ovriga_deltagare": [
+      {"namn": "Maral Sohrabi Mobarakabadi", "roll": "Deltagare SBF"},
+      {"namn": "Max Larcombe", "roll": "Deltagare AI-utvecklingsgrupp"}
+    ],
+    "expertresurser_punktvis": [
+      {"namn": "Armin Pendek", "roll": "Omvärldsbevakning"},
+      {"namn": "Elisabeth Edström", "roll": "Juridisk kompetens"},
+      {"namn": "Oliver Zellweger", "roll": "CSO / informationssäkerhet"},
+      {"namn": "Dataskyddssamordnare", "roll": "Namn ej specificerat"},
+      {"namn": "DSO / Madhusha Silva", "roll": "En kontrollpunkt (dataskyddsombud, DirSys AB)"}
+    ],
+    "referensgrupp": ["Maral från SBF", "Verksamhetsperson från AMF eller annan förvaltning (t.ex. SOF eller VOF)", "Verksamhetsperson från Pedagogiskt center (Ola eller Simon)", "1–2 chefer från två olika verksamheter"],
+    "funktionell_ledningsgrupp_digitalisering": {
+      "anvands_for": ["1. Bekräfta uppdrag och begränsning", "2. Ev. testa preliminära vägval", "3. Ta emot rekommendation", "4. Fatta beslut (?)"],
+      "notering": "Frågetecknet efter punkt 4 finns i originaldokumentet — mandatet för detta forum att fatta ett formellt beslut är alltså inte helt klarlagt i projektupplägget självt. Se öppna_beslut.json, post mandat-beslutsforum."
+    },
+    "arbetssatt": "Arbetsgruppen träffas regelbundet (förslagsvis varannan vecka) under uppdragstiden. Arbetet bedrivs iterativt: tidiga hypoteser och frågeställningar stäms av med AI-utvecklingsgruppen så att riktningen kan justeras löpande. För att bygga förståelse i praktiken kan gruppen själv experimentera med relevanta verktyg."
+  },
+
+  "tidplan": [
+    {"milstolpe": "Uppstart", "datum": "2026-05-25"},
+    {"milstolpe": "Förankrat uppdrag och avgränsningar", "datum": "2026-06-10"},
+    {"milstolpe": "Delrapport/lägesbild", "datum": "2026-06-24, 2026-08-19, 2026-09-02 (avstämning med Max och Björn)"},
+    {"milstolpe": "Prototypexperiment genomfört", "datum": "2026-08-28"},
+    {"milstolpe": "Förslag på modell för livscykelhantering", "datum": "2026-09-15"},
+    {"milstolpe": "Slutleverans med rekommendationer", "datum": "2026-09-25"}
+  ],
+  "rapportering": "Arbetsgruppen rapporterar löpande till AI-utvecklingsgruppen och lämnar en slutlig avrapportering med rekommendationer för beslut om fortsatt arbete. På uppdrag av AI-utvecklingsgrupp som en del av den funktionella ledningsgruppen för digitalisering.",
+
+  "fyra_arbetsspar": [
+    {
+      "nr": 1,
+      "namn": "Lägesbild",
+      "undertitel": "Behov och användning i verksamheten",
+      "syfte": "Förstå varför vibekodade lösningar uppstår, vilka problem de löser, och vad som krävs för att medarbetare och chefer faktiskt ska kunna använda en framtida modell.",
+      "utforskar": ["varför medarbetare bygger lösningar", "vilka problem de löser", "vad chefer behöver för att våga säga ja", "vad som krävs när något går från test till faktisk användning"],
+      "aktiviteter": ["Intervjua personer (medarbetare och chefer, ca 10-15 st från olika förvaltningar)", "Kartlägga nuläget", "Identifiera de vanligaste behovstyperna", "Identifiera chefers beslutshinder", "Vilket stödbehov efterfrågas"],
+      "leverans": ["tydliga behovsinsikter", "typfall från verkligheten", "en bild av vilket stöd verksamheten faktiskt behöver", "prototyprapport"],
+      "status": "Genomfört — se lagesbild.json för fullständigt resultat (publicerad 5 juli 2026, faktiskt 16 intervjuer, 5 förvaltningar, 33 kartlagda lösningar)."
+    },
+    {
+      "nr": 2,
+      "namn": "Möjligheter och risker",
+      "undertitel": "Ramar och risknivåer",
+      "syfte": "Samla juridik, informationssäkerhet och grundläggande styrning i en gemensam bedömning.",
+      "ramverk": ["okej att experimentera med", "okej att pilota", "inte okej utan särskild prövning"],
+      "aktiviteter": ["samla in typfall", "kategorisera typer av lösningar", "ta fram en kort bedömningsmall", "sortera typfall i grön/gul/röd", "formulera röda linjer", "definiera minimikrav för grönt och gult", "kvalitetssäkra med jurist, CSO och sent med DSO"],
+      "leverans": ["SWOT-analys", "kategorisering av typ av lösning (t.ex. för eget bruk, mer än 5 användare på egen förvaltning, kan användas av flera förvaltningar, central verksamhetsfunktion)", "en enkel riskmodell i 3 nivåer: grön, gul, röd"],
+      "status": "Delvis genomfört via FormA(I)-relaterad DPIA, tröskelanalys, riskanalys och riskhantering — men flera fält i dessa underlag är fortfarande tomma (se öppna_beslut.json)."
+    },
+    {
+      "nr": 3,
+      "namn": "Livscykelmodell",
+      "undertitel": "Vägen från prototyp till hållbar lösning",
+      "syfte": "Definiera hur en vibekodad lösning ska kunna röra sig från idé och test till bedömning och eventuellt fortsatt liv.",
+      "fragor_att_besvara": ["var får prototyper finnas?", "vilka krav ställs innan en vibekodad lösning sätts i drift?", "vem är systemägare och vilket ansvar innebär det?", "hur avgörs vilken typ av data som lösningen får hantera", "vad händer när en ägare till vibekodad lösning slutar eller byter roll?", "vilka dokumentationskrav ska finnas?", "vad händer vid uppdateringar eller andra ändrade förutsättningar för verktyget som genererat koden — finns koden bevarad?", "hur avvecklas/avslutas en vibekodad lösning på ett säkert och kontrollerat sätt?"],
+      "aktiviteter": ["Ta fram en enkel livscykel, från idé till avveckling", "Bestäm övergångskriterier — när går en lösning från ett steg till nästa", "Vilka bedömningar behöver göras under livscykeln", "Definiera vad som måste finnas när något går vidare till skarp verksamhetsanvändning", "Beskriv vem som tar ansvar för vad", "Formulera principer för avveckling"],
+      "leverans": ["en enkel livscykel: idé → prototyp → bedömning → pilot/drift → förvaltning/avveckling", "Interaktiv modell som beskriver processen och guidar medarbetaren vidare i processen"],
+      "status": "Underlag finns i lägesbildens avsnitt 7 (medarbetarnas förväntningar) och i FormA(I):s faktiska implementation (byggdagbok, AI-register, klassning). Modellen ska levereras 2026-09-15."
+    },
+    {
+      "nr": 4,
+      "namn": "Målbild för teknik och support",
+      "undertitel": "",
+      "syfte": "Ta fram en målbild för en fungerande arkitektur utifrån stadens strategi och perspektiv och som ger tillräckligt med underlag för att kunna fatta ett beslut.",
+      "fragor_att_besvara": ["hur det förhåller sig till befintlig systemutveckling och förvaltning", "ska kommunen ha en gemensam plats för dessa lösningar?", "vilka grundkrav ska gälla där?", "vilken minsta support behöver finnas från digitaliseringsavdelningen?"],
+      "aktiviteter": ["Beskriv målscenarie för drift", "Identifiera krav på driftmiljön", "Beskriv vad IT måste kunna säga ja till", "Beskriv vad IT behöver stötta med för resurser", "Beskriv minsta stöd till medarbetare och chefer", "Ta fram ett beslutsunderlag för teknik och support"],
+      "leverans": ["ett principförslag för driftmiljö", "ett beslutsunderlag för support och ansvar", "en rekommendation om hur digitaliseringsavdelningen bör involveras"],
+      "status": "Underlag finns i docker_infrastruktur.json, hardware_alternativ.json och supportbemanning.json — men on-prem/moln-beslutet och finansieringsmodellen är fortfarande öppna (se öppna_beslut.json)."
+    }
+  ]
+}

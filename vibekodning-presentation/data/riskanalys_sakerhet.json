@@ -1,0 +1,143 @@
+{
+  "_beskrivning": "Fullständig data från Riskanalys_FormAI (arbetsgruppens svar, implementerat) och Riskhantering_FormAI_Skapa_2026-08-31.xlsx.",
+
+  "de_14_sakerhetsfragorna": {
+    "intro": "Vad informationssäkerhet frågade om och vad som byggts — i klartext. Status: KLART = skyddet är på plats och i drift · DELVIS = skydd finns, byggs vidare · RUTIN = en fråga som gäller ALLA system och sköts av staden (utbildning, lås, datorhantering) — inte specifikt i FormA(I). Datum: 2026-08-28.",
+    "fragor": [
+      {"nr": 1, "fraga": "Kan hemlig eller personlig information läcka ut till en extern AI-tjänst?", "svar": "Nej. Så fort ett bygge rör personuppgifter eller känsligt tvingar verktyget automatiskt över det till en AI som körs på stadens EGEN server — informationen skickas aldrig ut på internet. Bara godkända AI-modeller får användas.", "status": "KLART", "bevis": "classification.py, pii.py"},
+      {"nr": 2, "fraga": "Kan någon använda AI:n för att skapa skadlig kod?", "svar": "All kod som skapas granskas automatiskt av verktyget, och själva bygget sker i en avskärmad, slängbar miljö där skadlig kod inte kan nå stadens information. Allt loggas.", "status": "KLART", "bevis": "codereview.py, isolerat bygge"},
+      {"nr": 3, "fraga": "Kan AI:n skapa kod med fel eller säkerhetshål?", "svar": "Verktyget granskar koden automatiskt, provkör appen och rättar många fel av sig självt innan den publiceras. Det som flaggas måste en människa godkänna.", "status": "KLART", "bevis": "codereview.py, rök-test"},
+      {"nr": 4, "fraga": "Kan en medarbetare råka mata in personuppgifter i tjänsten?", "svar": "Personuppgifter hanteras bara av den lokala AI:n på stadens server. Som extra skydd döljs (maskeras) t.ex. personnummer och mejladresser innan något skickas till moln. Förutsätter att användaren markerar rätt typ av information.", "status": "KLART", "bevis": "classification.py, pii.py"},
+      {"nr": 5, "fraga": "Kan appen använda osäkra färdiga kodbibliotek?", "svar": "Verktyget kontrollerar nu automatiskt om appens byggstenar (kodbibliotek) har kända säkerhetshål och flaggar dem. Bara godkända byggstenar tillåts och bygget har ingen internetkoppling.", "status": "KLART", "bevis": "depscan.py (npm audit)"},
+      {"nr": 6, "fraga": "Kan inloggning och behörighet bli fel i koden?", "svar": "Inloggning och behörighet granskas automatiskt. Ett djupare säkerhetstest — där någon medvetet försöker bryta sig in — görs av människor vid behov. (Detta gäller ALLA IT-system i staden — Word, e-post, alla plattformar — inte bara FormA(I).)", "status": "DELVIS", "bevis": "codereview.py + pentest"},
+      {"nr": 7, "fraga": "Kan lösenord eller nycklar hamna direkt i koden?", "svar": "Om ett lösenord eller en nyckel råkar hamna i koden upptäcks det automatiskt och appen stoppas (rött) tills en människa har tittat.", "status": "KLART", "bevis": "codereview.py"},
+      {"nr": 8, "fraga": "Blir vi så beroende av AI att vi tappar egen kompetens?", "svar": "Det här kan inget verktyg bygga bort — det handlar om att medarbetare behåller sin egen kunskap. Löses med utbildning och att flera kan systemen. (Gäller ALLA IT-system i staden — inte bara FormA(I).)", "status": "RUTIN", "bevis": "utbildning"},
+      {"nr": 9, "fraga": "Är det oklart vem som ansvarar för säkerheten i AI-koden?", "svar": "Varje app har en tydlig ägare, ett syfte och en risknivå samlat i ett register. Vem som ansvarar bekräftas i beslut.", "status": "DELVIS", "bevis": "AI-register (registry.py)"},
+      {"nr": 10, "fraga": "Kan AI:n användas i strid med lagen eller stadens regler?", "svar": "Verktyget blockerar automatiskt sådant som EU:s AI-lag förbjuder, kräver att användaren godkänner villkoren först, och loggar allt i registret.", "status": "KLART", "bevis": "redlines.py, consent.py"},
+      {"nr": 11, "fraga": "Kan känslig info synas på en skärm i en offentlig miljö?", "svar": "Det här kan inget verktyg bygga bort — det handlar om att inte visa känsligt på skärmen där andra ser. Löses med rutiner och sekretessfilter. (Gäller ALLA IT-system i staden.)", "status": "RUTIN", "bevis": "riktlinjer"},
+      {"nr": 12, "fraga": "Vad händer om en dator med kod eller inloggningar tappas bort?", "svar": "Det här kan inget verktyg bygga bort — det handlar om borttappade datorer. Löses med stadens datorhantering (kryptering och fjärradering). (Gäller ALLA IT-system i staden.)", "status": "RUTIN", "bevis": "stadens enhetsskydd"},
+      {"nr": 13, "fraga": "Blir apparna tillgängliga för alla (t.ex. skärmläsare)?", "svar": "Verktyget kontrollerar nu automatiskt att appen fungerar för alla användare (tillgänglighet/WCAG) och ger en lista på det som bör åtgärdas.", "status": "KLART", "bevis": "accessreview.py (axe-core)"},
+      {"nr": 14, "fraga": "Kan AI:n bygga lösningar som avviker från stadens arkitektur?", "svar": "Verktyget begränsar automatiskt riskabla mönster. Om en app passar stadens långsiktiga arkitektur bedöms av en människa (arkitekt). (Gäller ALLA IT-system i staden.)", "status": "DELVIS", "bevis": "appcheck.py + granskning"}
+    ],
+    "viktig_notering": "Rad 6, 8, 11, 12 och 14 (märkta RUTIN eller DELVIS) är inte något FormA(I) skapar. En borttappad dator, en känslig skärm, att man tappar egen kompetens, behovet av säkerhetstest och arkitekturstyrning — det gäller lika mycket Word, e-post och verksamhetssystemen som en byggplattform. De sköts av staden gemensamt. FormA(I) tar bort de risker som är särskilda för AI-byggande, och lutar sig på stadens vanliga skydd för resten.",
+    "ovriga_fragor_svar": [
+      {"fraga": "Är det realistiskt att granska AI-kod manuellt, rad för rad?", "svar": "Nej — och därför bygger vi inte så. Kontrollerna sitter inbyggda i verktyget och sköts automatiskt. En människa behöver bara titta på det som flaggas (gult/rött). Det är precis arbetssättet CISO efterfrågade."},
+      {"fraga": "Gäller riskerna bara FormA(I) eller alla byggplattformar?", "svar": "Många av grundkraven (bara godkända AI-tjänster, tekniska spärrar, förhandskoll) är i FormA(I) redan lösta i tekniken. En extern tjänst som Lovable uppfyller dem oftast inte, eftersom informationen då lämnar staden."},
+      {"fraga": "Har ni byggt bort ALLA risker?", "svar": "Nej, och det ska ingen påstå. Vi har byggt bort eller kraftigt sänkt de TEKNISKA riskerna. Det som är kvar är mänskliga/organisatoriska frågor (utbildning, fysisk säkerhet, datorhantering) som gäller alla system och sköts av staden."},
+      {"fraga": "Hur loggar man in? Är det säkert?", "svar": "Både plattformen och Skapa-ytan ligger bakom stadens inloggning (Cloudflare Access, @helsingborg.se) — kontrollerat i drift 2026-08-28. Ingen kommer in utan att logga in."}
+    ]
+  },
+
+  "riskmatris_resultat": {
+    "beskrivning": "Sammanställning av samtliga identifierade risker (1–14) placerade i en 4×4-matris efter sannolikhet (1 mindre sannolik – 4 säker) och konsekvens (1 försumbar – 4 allvarlig), före och efter åtgärder.",
+    "fore_atgard": {
+      "allvarlig_konsekvens": {"risk_4": "risk nr 13 (endast)", "risk_3": "risker nr 1,2,3,4,5,6,7,8,9,10,11,12", "risk_1_2": "risk nr 14"}
+    },
+    "efter_atgard": {
+      "allvarlig_konsekvens": {"risk_4": "risker nr 10,11,12,13,14", "risk_3": "risker nr 1,2,3,4,5,6,7,8,9"}
+    },
+    "tolkning": "Efter åtgärder har riskerna generellt flyttats till lägre sannolikhetsnivåer även om vissa fortfarande har allvarlig konsekvens vid ett inträffande — det är sannolikheten för att de inträffar som sänkts, inte nödvändigtvis den potentiella konsekvensen."
+  },
+
+  "de_6_huvudriskerna_fran_riskhantering": [
+    {
+      "risk_nr": 1,
+      "titel": "Personuppgifter behandlas av molnmodell utanför EU/EES",
+      "beskrivning_overgripande": "Material som innehåller personuppgifter skickas felaktigt till en molnbaserad AI-modell istället för den lokala.",
+      "delrisker": [
+        {
+          "beskrivning": "Den automatiska klassningen missar personuppgifter i texten användaren skriver.",
+          "sannolikhet_fore": "3 - hög", "konsekvens_fore": "3 - allvarliga", "riskvarde_fore": 9,
+          "atgard": "Automatisk klassning där användaren aldrig klassar själv, restriktivaste nivå vid osäkerhet.",
+          "ansvarig": "Plattformsansvarig", "status_atgard": "Klar",
+          "sannolikhet_efter": "2 - medel", "konsekvens_efter": "3 - allvarliga", "riskvarde_efter": 6,
+          "kommentar": "Sannolikheten sänks men kan inte elimineras helt.", "agare_kvarstaende": "Personuppgiftsansvarig nämnd"
+        },
+        {
+          "beskrivning": "Användaren laddar upp en fil eller ett textunderlag som innehåller personuppgifter i det öppna läget.",
+          "sannolikhet_fore": "3 - hög", "konsekvens_fore": "3 - allvarliga", "riskvarde_fore": 9,
+          "atgard": "Registerfilter och integritetsvakt som larmar.",
+          "ansvarig": "Plattformsansvarig + dataskyddsadministratör", "status_atgard": "Pågår",
+          "sannolikhet_efter": "2 - medel", "konsekvens_efter": "3 - allvarliga", "riskvarde_efter": 6,
+          "kommentar": "Åtgärden är delvis på plats. Kvarstående risk tills fullt genomförd.", "agare_kvarstaende": "Personuppgiftsansvarig nämnd"
+        }
+      ]
+    },
+    {
+      "risk_nr": 2,
+      "titel": "Säkerhetsbrist i en AI-genererad applikation exponerar personuppgifter",
+      "beskrivning_overgripande": "En applikation som byggts med AI-stöd innehåller en säkerhetsbrist som gör personuppgifter tillgängliga för obehöriga.",
+      "delrisker": [
+        {
+          "beskrivning": "Genererad kod saknar behörighetskontroll eller har annan säkerhetsbrist.",
+          "sannolikhet_fore": "3 - hög", "konsekvens_fore": "3 - allvarliga", "riskvarde_fore": 9,
+          "atgard": "Kodsäkerhetsgranskning av genererad kod före publicering.",
+          "ansvarig": "Applikationsgranskare", "status_atgard": "Pågår",
+          "sannolikhet_efter": "2 - medel", "konsekvens_efter": "2 - relativt allvarliga", "riskvarde_efter": 4,
+          "kommentar": "Granskningen fångar de vanligaste bristerna.", "agare_kvarstaende": "Personuppgiftsansvarig nämnd"
+        },
+        {
+          "beskrivning": "Ett sårbart programvaruberoende dras in i en applikation.",
+          "sannolikhet_fore": "3 - hög", "konsekvens_fore": "2 - relativt allvarliga", "riskvarde_fore": 6,
+          "atgard": "Automatisk beroendekontroll (sårbarhetsskanning).",
+          "ansvarig": "Plattformsansvarig", "status_atgard": "Klar",
+          "sannolikhet_efter": "2 - medel", "konsekvens_efter": "2 - relativt allvarliga", "riskvarde_efter": 4,
+          "kommentar": "Nya sårbarheter upptäcks löpande i beroenden.", "agare_kvarstaende": "Plattformsansvarig"
+        },
+        {
+          "beskrivning": "En applikation skickar uppgifter till en extern adress ('ringer hem').",
+          "sannolikhet_fore": "2 - medel", "konsekvens_fore": "4 - mycket allvarliga", "riskvarde_fore": 8,
+          "atgard": "Applikationerna körs i en sandlåda utan utgående nätverk.",
+          "ansvarig": "Plattformsansvarig", "status_atgard": "Klar",
+          "sannolikhet_efter": "1 - låg", "konsekvens_efter": "4 - mycket allvarliga", "riskvarde_efter": 4,
+          "kommentar": "Tekniskt förhindrad i nuvarande arkitektur.", "agare_kvarstaende": "Plattformsansvarig"
+        }
+      ]
+    },
+    {
+      "risk_nr": 3,
+      "titel": "Obehörig åtkomst till administrativa funktioner",
+      "beskrivning_overgripande": "En användare utan rätt behörighet når funktioner som ska vara förbehållna administratörer.",
+      "delrisker": [
+        {
+          "beskrivning": "Bruten behörighetskontroll på administrativa endpoints (identifierad i extern säkerhetsgranskning).",
+          "sannolikhet_fore": "3 - hög", "konsekvens_fore": "3 - allvarliga", "riskvarde_fore": 9,
+          "atgard": "Bristen identifierades i extern säkerhetsgranskning och har åtgärdats.",
+          "ansvarig": "Plattformsansvarig", "status_atgard": "Klar",
+          "sannolikhet_efter": "1 - låg", "konsekvens_efter": "3 - allvarliga", "riskvarde_efter": 3,
+          "kommentar": "Åtgärdad och verifierad. Kvarstående risk låg.", "agare_kvarstaende": "Plattformsansvarig"
+        },
+        {
+          "beskrivning": "För breda administratörsbehörigheter i förhållande till uppgift.",
+          "sannolikhet_fore": "2 - medel", "konsekvens_fore": "3 - allvarliga", "riskvarde_fore": 6,
+          "atgard": "Två skilda roller (administratör och dataskyddsadmin) med separat behörighet.",
+          "ansvarig": "Dataskyddsadministratör", "status_atgard": "Pågår",
+          "sannolikhet_efter": "1 - låg", "konsekvens_efter": "3 - allvarliga", "riskvarde_efter": 3,
+          "kommentar": "Rollerna finns i plattformen. Rutinen för tilldelning pågår.", "agare_kvarstaende": "Personuppgiftsansvarig nämnd"
+        }
+      ]
+    },
+    {
+      "risk_nr": 4,
+      "titel": "Personuppgifter lagras längre än nödvändigt",
+      "beskrivning_overgripande": "Händelselogg, prompter, ljudfiler och transkript sparas utan fastställd gallringsfrist.",
+      "delrisker": [],
+      "status_sammanfattning": "Åtgärd pågår — gallringsfrister ska fastställas och genomföras automatiskt. Kvarstår tills detta är på plats."
+    },
+    {
+      "risk_nr": 5,
+      "titel": "Beroende av en enskild nyckelperson för drift och åtgärder",
+      "beskrivning_overgripande": "En enda person har idag full driftbehörighet till plattformen.",
+      "delrisker": [],
+      "status_sammanfattning": "Åtgärd pågår — en andra person med full driftbehörighet ska tillsättas. Kvarstår tills detta är genomfört."
+    },
+    {
+      "risk_nr": 6,
+      "titel": "Felaktigt AI-genererat innehåll används i handläggning",
+      "beskrivning_overgripande": "AI-genererat innehåll (t.ex. från en assistent eller transkribering) används felaktigt som grund för beslut.",
+      "delrisker": [],
+      "status_sammanfattning": "Åtgärd klar — mänsklig granskning krävs, och plattformen fattar inga beslut."
+    }
+  ],
+  "sammanfattning_efter_atgarder": "Efter genomförda åtgärder bedöms ingen kvarstående risk vara hög. Riskvärdena fastställs formellt i riskhanteringsmallen innan konsekvensbedömningen godkänns (se väntande punkt i öppna_beslut.json)."
+}

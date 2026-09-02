@@ -1,0 +1,95 @@
+{
+  "_beskrivning": "Fullständig data från FormAI_Supportgrupp_bemanning.docx, av Andreas Gunnarsson.",
+
+  "kort_svar": {
+    "text": "Fyra personer, motsvarande 2,5 årsarbetskrafter, för piloten.",
+    "detalj": "Åtta roller behöver finnas — men de kan bäras av fyra personer så länge plattformen är i pilotskede. Vid brett införande växer det till sju personer och 4,2 årsarbetskrafter. Det enda som inte går att skala ned är kravet på två personer med full driftbehörighet: i dag vilar hela plattformen på en enda person, och det är den största enskilda risken i förvaltningen av tjänsten."
+  },
+
+  "vad_som_ska_stodjas": [
+    {"titel": "Byggytan.", "text": "Användare som bygger appar och kör fast — den överlägset största frågevolymen."},
+    {"titel": "Apparna i drift.", "text": "Varje färdig app blir ett litet system som lever vidare, med användare, data och fel."},
+    {"titel": "Transkribering och bildgenerering.", "text": "Egna verktyg med egna frågor och egna gränser."},
+    {"titel": "Adminfunktionerna.", "text": "Delningar, granskning av appar, klassningsord, domäner, AI-registret, behörigheter."},
+    {"titel": "Plattformen under huven.", "text": "Server, GPU, modeller, gateway, sandlåda, säkerhetsuppdateringar, driftsättningar."},
+    {"titel": "Efterlevnad.", "text": "Dataskydd, informationsklassning, tillgänglighet och den löpande säkerhetsgranskningen."},
+    {"titel": "Kostnad.", "text": "Förbrukning per projekt och nyckel — utan uppföljning syns en skenande kostnad först på fakturan."}
+  ],
+
+  "roller": [
+    {"roll": "Produktägare / tjänsteansvarig", "vad_den_gor": "Äger tjänsten. Prioriterar vad som byggs, tar emot beställningar från förvaltningarna, följer upp nytta och kostnad, är avsändare mot ledning och IT.", "kompetens": "Verksamhetskunskap och mandat att prioritera. Vana att driva en intern tjänst. Ingen teknisk bakgrund krävs — men måste förstå skillnaden mellan öppen och känslig data."},
+    {"roll": "Plattformsingenjör (huvudansvarig)", "vad_den_gor": "Driften: servern, modellerna, gatewayen, driftsättningar, felsökning, säkerhetsuppdateringar. Åtgärdar det som andra linjen inte löser.", "kompetens": "Linux, Docker/compose, git. Nätverk och reverse proxy (Traefik, Cloudflare). Grundläggande Python/TypeScript. Förstår hur en språkmodell driftas — GPU, minne, kontextfönster."},
+    {"roll": "Plattformsingenjör (andra person)", "vad_den_gor": "Samma sak som ovan, men som andrahandsansvarig. Finns för att plattformen inte ska stanna när en person är sjuk, ledig eller slutar.", "kompetens": "Samma kompetens som huvudansvarig, på lägre nivå. Ska självständigt kunna göra en driftsättning och en återställning — det är kravet, inte att kunna allt."},
+    {"roll": "Byggcoach / användarstöd", "vad_den_gor": "Första linjen mot användarna. Hjälper verksamheter formulera vad de vill bygga, väljer mall, tolkar felmeddelanden, tar emot felanmälningar och sorterar dem vidare.", "kompetens": "Pedagogisk och tålmodig. Verksamhetsnära. Behöver inte kunna koda — men ska vara van vid att arbeta med AI-verktyg och förstå vad plattformen får och inte får användas till."},
+    {"roll": "Applikationsgranskare (kod och tillgänglighet)", "vad_den_gor": "Går igenom appar innan de publiceras: säkerhetsgranskning av den genererade koden, beroendekontroll, WCAG-kontroll. Godkänner eller skickar tillbaka.", "kompetens": "Kan läsa kod utan att nödvändigtvis skriva den. Känner till vanliga webbsårbarheter och tillgänglighetskraven (WCAG 2.1 AA, DOS-lagen). Får inte vara samma person som byggt appen."},
+    {"roll": "Dataskydds-admin", "vad_den_gor": "Den särskilda adminrollen i plattformen: klassningsord, domäner, AI-registret, bedömning av appar som ska hantera personuppgifter, underlag till DPIA.", "kompetens": "GDPR och stadens informationsklassning. Hämtas ur den befintliga dataskyddsfunktionen — ska inte vara en ny tjänst, och ska inte vara samma person som bygger apparna."},
+    {"roll": "Modell- och kostnadsansvarig", "vad_den_gor": "Följer förbrukningen per projekt och nyckel, sätter budgettak, utvärderar modellval, larmar när något drar iväg.", "kompetens": "Vana vid uppföljning och siffror. Behöver förstå prissättningsmodellen för språkmodeller. Kan vara samma person som produktägaren i ett tidigt skede."},
+    {"roll": "Utbildning och kommunikation", "vad_den_gor": "Onboarding av nya användare, utbildningssidan, mallbibliotek, intern kommunikation om vad plattformen kan och inte kan.", "kompetens": "Pedagogik och skrivande. Kan slås ihop med byggcoachrollen — samma person möter ofta samma frågor två gånger."}
+  ],
+
+  "bemanning_tre_steg": [
+    {"steg": "Steg 1 — Pilot", "omfattning": "Upp till ca 30 användare på en förvaltning. Inga skarpa personuppgifter.", "vad_klarar": "Stöd på kontorstid, en byggcoach som möter alla frågor, en ingenjör som håller plattformen igång.", "personer": 4, "arsarbetskrafter": 2.5},
+    {"steg": "Steg 2 — Införande", "omfattning": "100–300 användare över flera förvaltningar. Skarp persondata i utvalda appar.", "vad_klarar": "Egen coach per större förvaltning, separat granskningsfunktion, två personer som kan driftsätta.", "personer": 7, "arsarbetskrafter": 4.2},
+    {"steg": "Steg 3 — Hela staden", "omfattning": "Stadsövergripande tjänst med bred användning.", "vad_klarar": "Uthållig drift med jour, formella servicenivåer, egen budget.", "personer": 10, "arsarbetskrafter": 7.5}
+  ],
+
+  "bemanningstabell_per_roll": [
+    {"roll": "Produktägare / tjänsteansvarig", "steg1": 0.2, "steg2": 0.4, "steg3": 0.6},
+    {"roll": "Plattformsingenjör (huvudansvarig)", "steg1": 1.0, "steg2": 1.0, "steg3": 1.0},
+    {"roll": "Plattformsingenjör (andra person)", "steg1": 0.3, "steg2": 0.8, "steg3": 2.0},
+    {"roll": "Byggcoach / användarstöd", "steg1": 0.5, "steg2": 1.0, "steg3": 2.0},
+    {"roll": "Applikationsgranskare", "steg1": 0.2, "steg2": 0.4, "steg3": 0.8},
+    {"roll": "Dataskydds-admin", "steg1": 0.1, "steg2": 0.2, "steg3": 0.4},
+    {"roll": "Modell- och kostnadsansvarig", "steg1": 0.1, "steg2": 0.2, "steg3": 0.3},
+    {"roll": "Utbildning och kommunikation", "steg1": 0.1, "steg2": 0.2, "steg3": 0.4}
+  ],
+  "summa_arsarbetskrafter": {"steg1": 2.5, "steg2": 4.2, "steg3": 7.5},
+  "antal_personer": {"steg1": 4, "steg2": 7, "steg3": 10},
+
+  "pilotbemanning_forslag": [
+    {"person": "Person A — 100%", "roller": "Plattformsingenjör, huvudansvarig. Drift, utveckling och driftsättning."},
+    {"person": "Person B — 50%", "roller": "Andra plattformsingenjören plus applikationsgranskare. Ska självständigt klara en driftsättning och en återställning."},
+    {"person": "Person C — 60%", "roller": "Byggcoach plus utbildning. Möter användarna varje dag och äger utbildningsmaterialet."},
+    {"person": "Person D — 30%", "roller": "Produktägare plus kostnadsuppföljning. Prioriterar, håller i beställningarna och följer förbrukningen."},
+    {"person": "Därtill 10%", "roller": "Dataskydds-admin, som hämtas ur stadens befintliga dataskyddsfunktion — inte en ny tjänst."}
+  ],
+
+  "fyra_krav_ej_kompromissbara": [
+    {"titel": "Två personer med full driftbehörighet.", "text": "I dag kan en enda person driftsätta, felsöka och återställa plattformen. Semester, sjukdom eller en uppsägning stoppar tjänsten. Detta är den första bemanningsåtgärden, före allt annat."},
+    {"titel": "Granskaren får inte vara byggaren.", "text": "Den som godkänner en app före publicering ska inte vara den som byggt den. Annars är granskningen bara en formalitet."},
+    {"titel": "Dataskydds-admin ska vara en egen person.", "text": "Rollen finns redan som en särskild behörighet i plattformen. Den ska bäras av dataskyddsfunktionen, inte av utvecklaren."},
+    {"titel": "Första linjen ska vara verksamhetsnära.", "text": "Nio av tio frågor handlar om hur man beskriver det man vill bygga — inte om teknik. Läggs de på ingenjören försvinner driftstiden i användarstöd."}
+  ],
+
+  "supportflode": [
+    {"niva": "0:e linjen", "vem": "Användaren själv", "tar_hand_om": "Guider, utbildningssidan, mallar och AI-felfixaren som föreslår en rättning direkt i appen.", "svarstid": "Direkt"},
+    {"niva": "1:a linjen", "vem": "Byggcoach", "tar_hand_om": "Frågor om hur man bygger, varför bygget inte blev som tänkt, delning, behörighet, felanmälan.", "svarstid": "1 arbetsdag"},
+    {"niva": "2:a linjen", "vem": "Plattformsingenjör", "tar_hand_om": "Fel i själva plattformen: byggen som inte startar, modellen som inte svarar, driftstopp, säkerhetsincidenter.", "svarstid": "4 timmar vid stopp"},
+    {"niva": "3:e linjen", "vem": "Leverantörer", "tar_hand_om": "Serverleverantören, Cloudflare, modellleverantörerna. Kontaktas alltid av plattformsingenjören, aldrig av användaren.", "svarstid": "Enligt avtal"}
+  ],
+
+  "forutsattningar_for_start": [
+    "Behörigheter: admin respektive dataskydds-admin i plattformen, åtkomst till servern för de två ingenjörerna, tillgång till kod och driftsdokumentation.",
+    "En gemensam ingång: en Teams-kanal eller funktionsbrevlåda som användarna vet om — annars hamnar frågorna hos den de råkar känna.",
+    "Överlämning: de två ingenjörerna behöver gå igenom driftsättningen tillsammans minst två gånger innan bemanningen kan anses fungera.",
+    "Tid i tjänsten: rollerna måste vara avsatt tid i någons uppdrag. En procentsats som ingen chef har godkänt blir noll i praktiken."
+  ],
+
+  "konsekvenser_om_ej_tillsatt": [
+    "Plattformen fortsätter fungera tekniskt, men stannar den dag den enda personen med driftbehörighet är borta.",
+    "Användarstödet hamnar på utvecklaren, som då slutar utveckla.",
+    "Granskningen av appar före publicering blir en formalitet, och de risker som säkerhetsgranskningen pekade ut byggs in igen.",
+    "Kostnaden följs inte upp per projekt och syns först på fakturan.",
+    "Införandet stannar på pilotnivå — inte för att verktyget saknar värde, utan för att ingen kan ta emot fler användare."
+  ],
+
+  "forslag_till_beslut": [
+    "1. Tillsätt en andra plattformsingenjör på 30% omgående. Detta är den enda punkten som är brådskande.",
+    "2. Peka ut en byggcoach på 60% och en dataskydds-admin på 10% inför att piloten öppnas för testmedlemmarna.",
+    "3. Besluta om steg 2-bemanningen först när piloten har mätt den faktiska frågevolymen — siffrorna här är en uppskattning, inte en mätning."
+  ],
+
+  "viktig_brasklapp": "Bemanningssiffrorna är en bedömning, inte en mätning. Plattformen är driftsatt men ännu inte använd i skala av testmedlemmar, så det finns ingen uppmätt frågevolym att räkna på. Talen bygger på plattformens omfattning, de adminfunktioner som redan finns och de brister som säkerhetsgranskningen i augusti 2026 pekade ut. Följ upp dem efter tre månaders pilot och justera.",
+
+  "kallnot": "Underlag: FormA(I):s arkitekturbeskrivning, adminguiden, driftsättningsloggen och säkerhetsgranskningen 2026-08-28."
+}

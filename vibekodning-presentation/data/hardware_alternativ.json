@@ -1,0 +1,139 @@
+{
+  "_beskrivning": "Fullständig data från Behovsspecifikation AI-hårdvara 2026-09-02 (rev2, utan klotter). Detta är den SENASTE hårdvaruspecen och den som presenterar tre alternativ, inklusive moln — se öppna_beslut.json för motsägelsen mot Docker-specens on-prem-beslut.",
+
+  "metadata": {
+    "ansvarig": "Andreas Gunnarsson, Stadsbyggnadsförvaltningen",
+    "datum": "2026-09-02",
+    "revision_kommentar": "Projektet Digital Klotterigenkänning är pausat och har lyfts ur dimensioneringen. Kravet på 96 GB VRAM och fysisk maskinseparering utgår; specifikationen är nedskalad med bibehållen expansionsmöjlighet om projektet återupptas.",
+    "tidsram": "Snarast. Nuvarande miljö är en arbetsstation och utgör en single point of failure.",
+    "underlag": "Live-avläsning av Docker-miljön 2026-09-02 (docker ps, docker stats, docker system df, docker inspect, nvidia-smi)"
+  },
+
+  "avvikelser_mot_ursprungligt_underlag": [
+    "Klotterprojektet är pausat. VRAM-kravet sänks från 96 GB (2 kort) till 48 GB (1 kort). Kravet på fysisk maskinseparering utgår. Detta halverar GPU-kostnaden och gör en 48 GB-instans hos Elastx tillräcklig.",
+    "Ursprungligt serverpris 350 000–450 000 kr för 2× L40S var för lågt (440 000–580 000 kr med retail-kort). Med ett kort landar servern på 345 000–490 000 kr, dvs. inom det ursprungliga spannet.",
+    "Elastx har lagt till L40S 48 GB- och RTX PRO 6000 96 GB-flavors. Påståendet att fyra 24 GB-instanser krävs är inaktuellt.",
+    "RTX PRO 6000 96 GB ger bäst pris per GB VRAM (ca 1 300 kr/GB mot ca 2 100 kr/GB för L40S) och rekommenderas som förstahandsval — marginalen täcker klotterprojektet om det återupptas utan nytt kort."
+  ],
+
+  "ovriga_krav_alla_alternativ": {
+    "databaser": "8 PostgreSQL-instanser (hbgprojekttid, preppis, dpiaassistent, trinetolken, desk-booking, sharepoint-akademin, gpk, trading-agent) och 3 Qdrant-vektordatabaser (trinetolken, gpk, trading-agent). Kräver NVMe-lagring och schemalagd pg_dump/volymbackup.",
+    "lagring": "Images 106 GB + volymer 57 GB = 163 GB idag. Med modellvikter (100–200 GB), tillväxt och backup-retention krävs minst 2 TB användbar NVMe, gärna 4 TB.",
+    "natverksisolering": "FormA(I):s app-sandbox ska köra i ett nät utan utgående trafik (egress). Löses med Docker-nätverk/VLAN — inget krav på separat fysisk maskin kvarstår.",
+    "autentisering": "SSO mot stadens Microsoft Entra ID. Idag publiceras tjänsterna via Cloudflare Tunnel + Cloudflare Access; fyra tjänster (dpia, sharepoint-akademin, gpk-ntfy, avatar) har egen inloggning. Ny miljö ska ha en reverse proxy (t.ex. Traefik/Caddy) med OIDC mot Entra ID, alternativt Cloudflare Access federerat mot Entra ID.",
+    "os": "Linux (Ubuntu Server LTS eller RHEL-derivat). Samtliga 67 containrar är Linux-images; Docker Desktop/WSL2-overhead försvinner.",
+    "backup": "Daglig snapshot av volymer och pg_dump, 14–30 dagars retention, off-host."
+  },
+
+  "alternativ": [
+    {
+      "id": "alt1-en-server",
+      "namn": "Alternativ 1 — En konsoliderad fysisk server (CAPEX)",
+      "beskrivning": "En GPU-server (2U eller 4U) i stadens egna serverhall. Dimensioneras för dagens 67 containrar plus tillväxt, med ett GPU-kort vid leverans och ledig plats för fler om klotterprojektet återupptas eller fler förvaltningar ansluts.",
+      "komponenter": [
+        {"komponent": "GPU", "krav_vid_leverans": "1 × NVIDIA L40S 48 GB eller 1 × RTX PRO 6000 Blackwell Server Edition 96 GB", "expansion": "Chassi + PSU för minst 2, helst 4 dubbelbreda kort"},
+        {"komponent": "CPU", "krav_vid_leverans": "Dual-socket, 2 × 24–32 kärnor (AMD EPYC 9004 / Intel Xeon 4:e gen)", "expansion": "–"},
+        {"komponent": "RAM", "krav_vid_leverans": "256 GB DDR5 ECC", "expansion": "Lediga DIMM-platser till 512 GB+"},
+        {"komponent": "Lagring", "krav_vid_leverans": "4 × 1,92 TB Enterprise NVMe i RAID 10 (≈ 3,8 TB användbart)", "expansion": "Lediga U.2/E3.S-platser"},
+        {"komponent": "Nätverk", "krav_vid_leverans": "2 × 10 GbE (LACP) + 1 GbE IPMI/BMC", "expansion": "25 GbE-uppgradering"},
+        {"komponent": "Ström", "krav_vid_leverans": "Redundanta nätaggregat, dimensionerade för 4 GPU:er (≥ 2 × 2 000 W)", "expansion": "–"},
+        {"komponent": "OS/stack", "krav_vid_leverans": "Ubuntu Server LTS, Docker Engine, NVIDIA Container Toolkit, Traefik med Entra ID OIDC", "expansion": "–"}
+      ],
+      "fordelar": ["Lägst TCO över 36 månader", "Full kontroll över data", "Ingen hyra som växer med VRAM", "GPU-expansion utan ny upphandling av server"],
+      "nackdelar": ["Enskild nod — planerat underhåll ger driftstopp", "Kräver rackplats, kyla (~1,5–2 kW) och driftteamets medverkan"],
+      "ekonomi": {
+        "server_2u4u": "250 000 – 350 000 kr",
+        "gpu_l40s": "95 000 – 115 000 kr",
+        "gpu_rtxpro6000": "120 000 – 138 000 kr",
+        "server_totalt": "345 000 – 490 000 kr",
+        "ups_backup_rack": "ca 70 000 kr",
+        "totalt": "ca 415 000 – 560 000 kr",
+        "tco_36man_indikativt": "~455–620 tkr"
+      },
+      "varning_oem_gpu": "Om GPU:n beställs som servertillverkarens egna artikel (Dell/Lenovo/Cisco-brandad) ligger listpriset på ca 260 000 kr för L40S (Atea eShop, Proshop), dvs. 2,5× retail. Begär i offerten att GPU:n levereras som NVIDIA-retail eller att ramavtalsrabatt tillämpas.",
+      "rekommendation": "RTX PRO 6000 96 GB kostar ca 25 000 kr mer än L40S men ger dubbla VRAM — full samtidighet för alla sex GPU-tjänster utan swappning och marginal för klotterprojektet utan att köpa ett andra kort. Bör vara förstahandsval."
+    },
+    {
+      "id": "alt2-tva-servrar",
+      "namn": "Alternativ 2 — Två fysiska servrar (CAPEX, redundans)",
+      "beskrivning": "När klotterprojektet pausats finns inget krav på fysisk separering. Motivet för två noder är då enbart redundans: en CPU-nod för verksamhetstjänster och databaser, en GPU-nod för AI-last. Underhåll på den ena stoppar inte den andra.",
+      "nod_a_verksamhetsdrift": {"roll": "~55 CPU-containrar, 8 PostgreSQL, 3 Qdrant, reverse proxy, FormA(I) app-sandbox", "gpu": "–", "cpu": "1 × 32 kärnor", "ram": "128 GB DDR5 ECC", "lagring": "2 × 1,92 TB NVMe RAID 1", "natverk": "2 × 10 GbE", "chassi": "1U/2U"},
+      "nod_b_ai": {"roll": "Ollama, Open WebUI, Whisper ×2, Fooocus, Skaparen-backend, Insiktsmotor", "gpu": "1 × L40S 48 GB eller RTX PRO 6000 96 GB (plats för 4)", "cpu": "2 × 24 kärnor", "ram": "256 GB DDR5 ECC", "lagring": "4 × 1,92 TB NVMe RAID 10", "natverk": "2 × 10 GbE", "chassi": "2U/4U"},
+      "fordelar": ["Verksamhetstjänster påverkas inte av GPU-drivrutinsuppdateringar eller AI-experiment", "Naturlig grund för Docker Swarm/k3s"],
+      "nackdelar": ["Högre CAPEX för i huvudsak samma kapacitet som Alternativ 1", "Två maskiner att patcha", "Motivet (separering) har försvagats kraftigt"],
+      "ekonomi": {
+        "nod_a": "130 000 – 180 000 kr",
+        "nod_b": "345 000 – 490 000 kr (som Alt 1)",
+        "kringutrustning": "ca 90 000 kr",
+        "totalt": "ca 565 000 – 760 000 kr",
+        "tco_36man_indikativt": "~630–840 tkr"
+      }
+    },
+    {
+      "id": "alt3-virtuell",
+      "namn": "Alternativ 3 — En stor virtuell GPU-server (OPEX)",
+      "beskrivning": "Hela driftsmiljön flyttas till en virtuell instans med dedikerad GPU. Två leverantörsspår är aktuella.",
+      "spar_3a_elastx": {
+        "beskrivning": "Elastx (svensk publik molnleverantör). Data garanterat inom Sverige (Stockholm, tre AZ).",
+        "flavors": [
+          {"namn": "g2-c6-m90-d800-g24", "gpu": "L4 24 GB", "vcpu": 6, "ram": "90 GB", "disk": "800 GB", "kr_man": 7147},
+          {"namn": "g3-c12-m180-d1.6k-g48", "gpu": "L40S 48 GB", "vcpu": 12, "ram": "180 GB", "disk": "1,6 TB", "kr_man": 16093},
+          {"namn": "g3-c12-m180-d1.6k-g96", "gpu": "RTX PRO 6000 96 GB", "vcpu": 12, "ram": "180 GB", "disk": "1,6 TB", "kr_man": 20305},
+          {"namn": "d3-c24-m240-d3.2k-g80", "gpu": "A100 80 GB", "vcpu": 24, "ram": "240 GB", "disk": "3,2 TB", "kr_man": 32923},
+          {"namn": "g1-c24-m380-d3.2k-g160", "gpu": "2× A100 80 GB (NVLink)", "vcpu": 24, "ram": "380 GB", "disk": "3,2 TB", "kr_man": 52800}
+        ],
+        "vald_konfiguration": "Med 48 GB som dimensionerande krav räcker en enda g3-…-g48-instans (L40S 48 GB) för 16 093 kr/mån. Instansen har dock bara 12 vCPU och 1,6 TB disk, så de ~55 CPU-containrarna behöver en separat CPU-instans (uppskattningsvis 8 000–12 000 kr/mån för 32 vCPU / 128 GB; exakt flavor offereras)."
+      },
+      "spar_3b_nutanix": {
+        "beskrivning": "Intern Nutanix AHV-VM med GPU passthrough. Stadens befintliga plattform. Kräver att driftteamet installerar ett GPU-kort i en AHV-host och aktiverar passthrough eller vGPU.",
+        "prislista": "749 kr/vCPU, 478 kr/GB RAM, 85 kr/GB disk, 16 781 kr drift per år — innehåller idag ingen GPU-post.",
+        "komponentkrav": {"gpu": "Motsvarande 48 GB VRAM dedikerat (inte delat vGPU-slice)", "vcpu": "Minst 48", "ram": "192–256 GB", "lagring": "2–4 TB NVMe-baserad blocklagring, snapshotbackup"}
+      },
+      "fordelar": ["Ingen initial investering", "Snabb uppstart", "Leverantören sköter hårdvara, ström och kyla", "Enkelt att skala ner om behovet minskar"],
+      "nackdelar": ["Löpande kostnad som ökar linjärt med hyrd VRAM", "Vid Elastx: data lämnar stadens egna hallar (dock inom Sverige)", "Vid Nutanix: GPU-kapacitet saknas idag och kräver ändå hårdvaruinköp"],
+      "ekonomi_tabell": [
+        {"spar": "3a Elastx", "konfiguration": "1 × g3-…-g48 (48 GB) + CPU-instans ~10 000", "kr_man": "~26 100", "kr_ar": "ca 313 000", "kr_36man": "ca 940 000"},
+        {"spar": "3a Elastx", "konfiguration": "1 × g3-…-g96 (96 GB) + CPU-instans ~10 000", "kr_man": "~30 300", "kr_ar": "ca 364 000", "kr_36man": "ca 1 090 000"},
+        {"spar": "3b Nutanix", "konfiguration": "48 vCPU + 192 GB + 2 TB enligt intern prislista (35 952 + 91 776 + 170 000 + 16 781), utan GPU", "kr_man": "~26 200", "kr_ar": "314 509", "kr_36man": "ca 944 000"}
+      ],
+      "kommentar": "Nutanix-spåret kostar lika mycket som Elastx redan innan GPU (diskpriset 85 kr/GB/år dominerar) och kräver dessutom att staden köper GPU-kort separat. Elastx g48 är det virtuella spår som är mest prisvärt — men över 36 månader kostar det fortfarande ca dubbelt så mycket som Alternativ 1."
+    }
+  ],
+
+  "jamforelsetabell": {
+    "rader": [
+      {"aspekt": "VRAM vid start", "alt1": "48 eller 96 GB", "alt2": "48 eller 96 GB", "alt3": "48 GB (hyrd)"},
+      {"aspekt": "Max VRAM utan ny server", "alt1": "192–384 GB (4 kort)", "alt2": "192–384 GB", "alt3": "obegränsat (kostnad)"},
+      {"aspekt": "Klotterprojekt kan återupptas genom", "alt1": "+1 GPU-kort (~100–140 tkr)", "alt2": "+1 GPU-kort", "alt3": "byte till större flavor (+4–16 tkr/mån)"},
+      {"aspekt": "Redundans vid underhåll", "alt1": "Nej", "alt2": "Ja (CPU/GPU separat)", "alt3": "Leverantörsberoende"},
+      {"aspekt": "Data i egen hall", "alt1": "Ja", "alt2": "Ja", "alt3": "Nej (3a) / Ja (3b)"},
+      {"aspekt": "Initial kostnad", "alt1": "~415–560 tkr", "alt2": "~565–760 tkr", "alt3": "~0"},
+      {"aspekt": "Löpande kostnad", "alt1": "El (~1,5–2 kW ≈ 13–20 tkr/år), support", "alt2": "El (~2,5 kW), support", "alt3": "313–364 tkr/år (Elastx)"},
+      {"aspekt": "TCO 36 mån (indikativt)", "alt1": "~455–620 tkr", "alt2": "~630–840 tkr", "alt3": "~940–1090 tkr"}
+    ],
+    "elkostnadsantagande": "Elkostnad räknad på 1,0–1,2 kr/kWh vid 50% medellast."
+  },
+
+  "nasta_steg": [
+    "1. Fastställ LLM-modell. Bestäm vilken 70B-klassmodell som ska ligga permanent (t.ex. Llama 3.3 70B Q4 ≈ 43 GB) så att valet L40S 48 GB kontra RTX PRO 6000 96 GB kan motiveras.",
+    "2. Offert Alternativ 1 och 2. Begär prisförslag från ramavtalsleverantör (Atea/Dustin) på specificerade konfigurationer med båda GPU-varianterna, inkl. 5 års NBD-support, UPS och backup-NAS. Kräv chassi med plats för 4 dubbelbreda GPU:er.",
+    "3. Offert Alternativ 3a. Begär pris från Elastx på g3-c12-m180-d1.6k-g48 plus CPU-instans (32 vCPU / 128 GB / 2 TB) samt Site-to-Site VPN.",
+    "4. Förfrågan Alternativ 3b. Fråga driftteamet om GPU-passthrough är möjligt på Nutanix AHV och till vilken kostnad.",
+    "5. TCO-kalkyl 36 månader som ställer CAPEX + el/support mot OPEX.",
+    "6. Förbered migrering enligt checklistan i Behovsspecifikation - Docker-tjänster.md § 5: prune (~9 GB), export av .env, pg_dump av 8 databaser, backup av 33 volymer, flytt av källkod från OneDrive till lokal disk, ompekning av Cloudflare Tunnel."
+  ],
+
+  "prisunderlag_kallor": [
+    {"komponent": "NVIDIA L40S 48 GB (retail)", "pris": "93 450 – 114 926 kr", "kalla": "prisjakt.nu, kontorsgiganten.se (Kontorsgiganten 98 861 kr)"},
+    {"komponent": "NVIDIA L40S 48 GB (Cisco-brandad, UCSC-GPU-L40S)", "pris": "264 613 kr", "kalla": "atea.se eShop"},
+    {"komponent": "NVIDIA L40S 48 GB (Lenovo-brandad)", "pris": "262 510 kr", "kalla": "proshop.se"},
+    {"komponent": "NVIDIA RTX PRO 6000 Blackwell Server Edition 96 GB", "pris": "120 492 – 137 970 kr", "kalla": "cdon.se, senetic.se, pricerunner.se"},
+    {"komponent": "Supermicro AS-4125GS-TNRT 4U, 8 GPU-platser, dual EPYC, 4×2000W (startpris barebone)", "pris": "16 309 USD ≈ 160 000 kr", "kalla": "store.supermicro.com"},
+    {"komponent": "Dell PowerEdge R760xa 2U, 2× Xeon 24c, 256 GB, 8×1,92 TB, 2×2800W (ny)", "pris": "25 700 – 27 900 GBP ≈ 330 000–360 000 kr", "kalla": "bytestock.com"},
+    {"komponent": "Dell R760xa grundkonfig 2× Xeon 32c, 384 GB", "pris": "25 329 USD ≈ 250 000 kr", "kalla": "serverbasket.net"},
+    {"komponent": "Elastx GPU-flavors", "pris": "se ekonomitabell", "kalla": "elastx.se/se/gpu, elastx.se/se/openstack"},
+    {"komponent": "Nutanix intern prislista", "pris": "749 kr/vCPU, 478 kr/GB RAM, 85 kr/GB disk, 16 781 kr drift/år", "kalla": "Bestallning Nutanix VM.md"}
+  ],
+  "valutaantaganden": "1 USD ≈ 9,8 kr, 1 GBP ≈ 12,8 kr. Serverpriser är listpriser från återförsäljare; ramavtalspris via Atea/Dustin förväntas ligga 10–25% lägre. UPS- och NAS-posten (70 000 kr) är en uppskattning baserad på 3 kVA rack-UPS (15 000–25 000 kr) plus 4-diskars rack-NAS med 4×8 TB (40 000–55 000 kr) och har inte offererats.",
+  "datumnot": "Siffror i behovsavsnittet är avlästa live 2026-09-02. Priser i alternativ- och prisunderlagsavsnitten är kontrollerade mot öppna listpriser samma dag; slutlig kostnad fastställs i offert."
+}
